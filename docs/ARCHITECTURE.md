@@ -14,7 +14,7 @@ Stand: 2026-12-21, nach den Entscheidungen des Nutzers: Monorepo mit npm workspa
 
 ## Ordnerstruktur
 
-```
+```text
 QuizzMe/
   package.json                  npm workspaces: apps/*, packages/*, packages/quizzes/*; Skripte für alle Pakete
   apps/
@@ -85,7 +85,7 @@ Der Reihe nach prüfen, die erste passende Antwort gilt:
 
 ### Wie die Pakete zusammenhängen
 
-```
+```text
 apps/web ──► ui, quizzes/*/view, quizzes/*/logic, quiz-core, geo-data, backend (nur die erzeugten API-Typen)
 backend  ──► quizzes/*/logic, quiz-core, geo-data
 quizzes/*/view  ──► ui, quiz-core (nur Typen wie PublicQuestion)
@@ -128,7 +128,7 @@ interface QuizView {
 
 ## Das Duell mit Convex
 
-```
+```text
 Spieler A ─┐   useQuery (live)      ┌──────────── Convex ─────────────────────────┐
            ├──────────────────────► │ Queries: öffentliche Sicht aufs Duell        │
 Spieler B ─┘   useMutation          │ Mutations: anlegen, beitreten, antworten     │

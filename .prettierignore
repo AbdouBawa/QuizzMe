@@ -3,7 +3,7 @@ node_modules/
 .local/
 .convex/
 **/_generated/**
-# Docs keep their hand-written layout; Markdown lint for docs/ comes with T3.
+# Docs keep their hand-written layout; markdownlint-cli2 checks them (npm run lint:docs).
 docs/
 package-lock.json
 packages/backend/AGENTS.md

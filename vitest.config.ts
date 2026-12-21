@@ -7,6 +7,7 @@ export default defineConfig({
       "apps/*/vitest.config.ts",
       "packages/*/vitest.config.ts",
       "packages/quizzes/*/vitest.config.ts",
+      "scripts/vitest.config.ts",
     ],
   },
 });

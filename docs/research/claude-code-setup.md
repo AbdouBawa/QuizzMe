@@ -254,7 +254,7 @@ jq -n --arg c "Branch: $branch. Befehle: npm run lint, npm run typecheck, npm te
 }
 ```
 
-- Bash: `Bash(npm run *)` (Leerzeichen vor `*` ist Teil der Regel; `Bash(ls *)` trifft `ls`, aber nicht `lsof`). `:*` am Ende ist äquivalent zu ` *` (`Bash(ls:*)` = `Bash(ls *)`), wird nur am Ende erkannt. Deny gewinnt immer gegen Allow. Argument-Muster sind fragil (Optionen können umgestellt werden): `--no-verify` kann z. B. auch vor dem Subcommand stehen, also zusätzlich den PreToolUse-Hook nutzen.
+- Bash: `Bash(npm run *)` (Leerzeichen vor `*` ist Teil der Regel; `Bash(ls *)` trifft `ls`, aber nicht `lsof`). `:*` am Ende ist äquivalent zu `" *"` (`Bash(ls:*)` = `Bash(ls *)`), wird nur am Ende erkannt. Deny gewinnt immer gegen Allow. Argument-Muster sind fragil (Optionen können umgestellt werden): `--no-verify` kann z. B. auch vor dem Subcommand stehen, also zusätzlich den PreToolUse-Hook nutzen.
 - Dateien: `Read(./.env)`, `Edit(docs/**)`. Pfade: `//abs`, `~/`, `/relativ-zum-Projekt`, `./`. `Write` zählt als `Edit`; `Grep`/`Glob` über `Read`-Regeln.
 - Ein bloßer Tool-Name im deny (`Bash`) entfernt das Tool ganz aus Claudes Kontext.
 

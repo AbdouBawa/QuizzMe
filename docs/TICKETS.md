@@ -9,10 +9,10 @@ Monorepo mit npm workspaces laut `docs/ARCHITECTURE.md` (`apps/*`, `packages/*`,
 ## T2 Linting und Regeln ✅
 ESLint 9 flat config: `eslint-config-next` (core-web-vitals, typescript), typescript-eslint `strictTypeChecked`, react-hooks, jsx-a11y, `i18next/no-literal-string`, `linterOptions.noInlineConfig: true` + `reportUnusedDisableDirectives: "error"`, `--max-warnings 0`, `ban-ts-comment`. Paketgrenzen laut `docs/ARCHITECTURE.md` (erlaubte Abhängigkeiten zwischen Paketen, keine Zirkelbezüge, `quiz-core`/`geo-data`/`*/logic` ohne React/Next/MUI/Convex/DOM, Backend nur Logik-Einstiege, MUI nur in `packages/ui`, keine Hex-Farben außerhalb `packages/ui/src/theme/`, keine Feature-Querimporte). oxlint als Vorab-Check mit `eslint-plugin-oxlint`, Größenregeln wie Lernplattform, kebab-case-Dateinamen. Test, der die Lint-Konfiguration selbst prüft (keine Lockerung). husky + lint-staged (pre-commit: lint, typecheck, prettier).
 
-## T3 KI-Setup und Hooks ⬜
+## T3 KI-Setup und Hooks ✅
 `CLAUDE.md` (kurz, verweist auf docs), `.claude/settings.json` nur mit Hooks und deny-Regeln. PreToolUse-Sperren: Bash (`--no-verify`, `git commit -n`, `HUSKY=0`, `core.hooksPath`, Lint-/TS-Konfig lockern), Edit/Write (`eslint-disable`, `@ts-ignore`, `@ts-nocheck`, `@ts-expect-error` ohne Begründung, `noInlineConfig: false`). PostToolUse: Lint + Typecheck der geänderten Datei bzw. des Workspaces, Fehler per Exit 2 zurück. Stop: alle Tests. Subagent-Definitionen in `.claude/agents/`. Allowlist und Auto Mode nur als Vorschlag in `docs/AI-SETUP.md`.
 
-## T4 Sperren testen ⬜
+## T4 Sperren testen ✅
 Jede Sperre einmal direkt (Skript mit stdin-JSON → Exit 2) und einmal über den echten Tool-Aufruf mit absichtlichem Verstoß. Ergebnisse in `docs/PROGRESS.md`. Erst danach beginnt T5.
 
 ## T5 Quiz-Kern und Daten ⬜

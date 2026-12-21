@@ -29,9 +29,58 @@ Stand: 2026-12-21
   - husky + lint-staged: `prepare: husky` (setzt nur `core.hooksPath` in der lokalen `.git/config`), `.husky/pre-commit` = `npm run typecheck`, dann `npx lint-staged` (Prettier, oxlint, ESLint auf geänderten Dateien).
   - Code angepasst statt Regeln gelockert: next-intl auf `next/root-params` umgestellt (`requestLocale` und `setRequestLocale` sind veraltet), Seiten bleiben statisch (SSG). Schriftbreite im Theme über `fontVariationSettings: "wdth"` statt des veralteten `fontStretch`. `interface` statt `type` im Layout, `toSorted()` im Nachrichten-Test, JSON-Typen in `scripts/typecheck.mjs`.
 
+- **T3 KI-Setup und Hooks** ✅ und **T4 Sperren testen** ✅ (2026-12-21), Beschreibung in `docs/AI-SETUP.md`, ADR-0011 und ADR-0012:
+  - `CLAUDE.md` (kurz, Lesereihenfolge, Vorrang von HANDOVER vor `packages/backend/AGENTS.md`), `.claude/agents/{implementer,test-writer,researcher}.md`.
+  - `.claude/settings.json`: nur `env` (`CLAUDE_CODE_SUBAGENT_MODEL=sonnet`), `autoCompactWindow: 233000`, `permissions.deny` und Hooks. Alle Schlüssel gegen die offizielle Doku geprüft (settings-reference, hooks, sub-agents, permissions).
+  - Hook-Skript `scripts/hooks/guard.mjs` (`pre`, `post`, `stop`), Regeln in `bash-rules.mjs` und `content-rules.mjs`. Tests: `scripts/hooks/tests/` (Vitest-Projekt `scripts`, 81 Tests, davon eine Prüfung von `.claude/settings.json`).
+  - PostToolUse: oxlint + ESLint auf der Datei, bei TypeScript zusätzlich der Typecheck des ganzen Repos (gemessen etwa 1,5 s, deshalb kein Kürzen nötig). Der Typecheck meldet auch Fehler in anderen Dateien: mitten in einem Umbau kommen also Meldungen zu Dateien, die man noch nicht angefasst hat.
+  - Stop: `npm test` (gemessen etwa 7 s) plus PROGRESS-Erinnerung, nur wenn Dateien geändert sind, nie bei `stop_hook_active`. Beide Meldungen enthalten den Hinweis für Helfer-Agents.
+  - `npm run lint` enthält jetzt `lint:docs` (markdownlint-cli2 0.25.0 + `scripts/check-doc-links.mjs`). Bestehende Doku angepasst (Code-Blöcke mit Sprache, ein Code-Span). Relaxt sind nur MD013, MD022, MD024, MD032, MD033, MD034, MD036, MD041, MD060.
+  - `.husky/pre-push` führt `npm test` aus (der Pre-commit führt keine Tests aus), damit eine geschwächte Einstellung vor GitHub scheitert.
+  - **Modell-Reihenfolge für Subagents** (https://code.claude.com/docs/en/sub-agents, „Choose a model“): 1. `model`-Parameter beim Start des Subagents, 2. `model` in der Agent-Datei, 3. `CLAUDE_CODE_SUBAGENT_MODEL`, 4. Modell der Hauptsitzung. Die Variable überschreibt also **kein** explizites `model` (weder in der Frontmatter noch beim Agent-Aufruf), sie ist nur der Standard für Subagents ohne eigenes Modell. Erst `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` würde alles erzwingen. Das ist nicht gesetzt. Die eingebauten Agents Explore und Plan ändert sie nicht. Das Frontmatter-Feld `effort` ist gültig (sub-agents.md).
+  - `autoCompactWindow` ist in jeder Settings-Datei erlaubt (Mindestwert 100000). `/autocompact` des Nutzers (steht unter `modelSettings`) hat für das Modell Vorrang vor dem Projektwert.
+  - Deny-Regeln: Force-Push, `--no-verify`, `git commit -n *`, `.env` und `.env.*` lesen, ausgenommen `.env.example` (`Read(!.env.example)`, Verneinung laut permissions.md; Ausnahme nicht live getestet, weil es keine `.env.example` gibt).
+
+### T4: Sperren-Tests (2026-12-21)
+
+(a) = Hook-Skript direkt mit JSON auf stdin (`sh <Skript im Scratchpad>`, 28 Fälle, außerdem dauerhaft als Vitest in `scripts/hooks/tests/`: `npx vitest run --project scripts`). (b) = echter Werkzeug-Aufruf der KI mit absichtlichem Verstoß, jeweils mit `--dry-run` bzw. auf Wegwerfdateien. Alle Hooks wurden für den Helfer-Agent **live geladen**, sobald `.claude/settings.json` existierte.
+
+| Sperre | (a) direkt | (b) echter Aufruf |
+|---|---|---|
+| `--no-verify` | Exit 2 | `git commit -m x --no-verify --dry-run`: `GESPERRT: --no-verify ist verboten` |
+| `git commit -nm` | Exit 2 | `git commit -nm x --dry-run`: `GESPERRT: git commit -n` |
+| `git commit -an` | Exit 2 | `git commit -an --dry-run -m x`: `GESPERRT: git commit -n` |
+| `HUSKY=0` | Exit 2 | `HUSKY=0 git commit --dry-run -m x`: gesperrt |
+| `core.hooksPath` | Exit 2 | `git config core.hooksPath .husky/_`: gesperrt (Wert vorher geprüft, unverändert) |
+| `--legacy-peer-deps` | Exit 2 | `npm install --legacy-peer-deps --dry-run`: gesperrt |
+| `npm install --force` | Exit 2 | `npm install --force --dry-run`: gesperrt |
+| Force-Push | Exit 2 | `git push origin HEAD --force --dry-run` und `git push --force --dry-run origin HEAD`: gesperrt |
+| Konfig per Shell (`sed -i`) | Exit 2 | `sed -i '' s/x/y/ packages/config/eslint/zz-missing.mjs`: gesperrt |
+| Konfig per Umleitung (`>`) | Exit 2 | `echo x > tsconfig.zz-missing.json`: gesperrt (Datei nicht entstanden) |
+| Abschalt-Kommentar ESLint | Exit 2 | Write `packages/ui/src/zz-probe.ts`: gesperrt |
+| Abschalt-Kommentar oxlint | Exit 2 | Write: gesperrt |
+| `@ts-ignore`, `@ts-nocheck` | Exit 2 | Write (je einmal): gesperrt; Edit mit `@ts-ignore`: gesperrt |
+| `@ts-expect-error` ohne Text | Exit 2 | Write: gesperrt (mit langer Begründung erlaubt, nur im Test) |
+| `noInlineConfig: false` | Exit 2 | Write: gesperrt |
+| `ignoreBuildErrors`, `ignoreDuringBuilds` | Exit 2 | Write (je einmal): gesperrt |
+| `"strict": false` | Exit 2 | Write einer JSON-Datei: gesperrt |
+| `deny` `Read(./.env)` | nicht anwendbar | Read `.env`: „denied by your permission settings“ |
+| Ausnahmen (`docs/`, `_generated`, `base.mjs` nur Kommentar-Wörter) | Exit 0, `base.mjs` mit `noInlineConfig: false`: Exit 2 | `_generated` bewusst nicht live (Auftrag), `docs/` beim Schreiben dieses Dokuments |
+| Falsch-Positive (`head -n`, `cat tsconfig.json 2>/dev/null`, `> /dev/null`, `2>&1`, `git diff x > Datei`) | Exit 0 | `head -n 2 CLAUDE.md`, `cat tsconfig.json 2>/dev/null`: liefen durch |
+| PostToolUse | Befehlsliste per Test | Write mit unbenutzter Variable: Exit 2 mit oxlint-Meldung. Write mit Typfehler: Exit 2 mit tsc-Meldung (fing außerdem einen echten Fehler in meinen Tests) |
+| Stop | `stop_hook_active: true` → Exit 0, Logik per Test mit Test-Doubles (Schleifenschutz, Tests rot, PROGRESS-Erinnerung) | Ein Helfer-Agent löst den Stop-Hook nicht aus, nicht live prüfbar. Die Hauptsitzung sieht ihn beim nächsten Beenden. |
+| Husky Pre-commit mit schlechtem Commit | nicht von mir getestet (Auftrag: der Nutzer prüft nach dem Commit von T3) | |
+
 ## In Arbeit
 
-- Nichts. Nächstes Ticket: T3 (KI-Setup und Hooks).
+- Nichts. Nächstes Ticket: T5 (Quiz-Kern und Daten).
+
+## Gekürzt
+
+- Der Linkcheck prüft nur, ob die Zieldatei existiert, keine `#Anker` (`scripts/check-doc-links.mjs`, ADR-0012). Grund: `remark-validate-links` zieht viele Pakete nach sich.
+- Markdown-Regeln für Leerzeilen um Überschriften und Listen, lose URLs und Tabellenstil sind abgeschaltet (deutsche Prosa, breite Tabellen).
+- Kein SubagentStop-Hook und kein Hook für `MultiEdit` als eigenes Werkzeug: die Doku kennt `MultiEdit` nicht, das Skript behandelt `edits[]` trotzdem vorsichtshalber.
+- Husky-Pre-commit-Test mit schlechtem Commit: macht der Nutzer selbst nach dem Commit von T3.
 
 ## Hinweise für die nächste Sitzung
 
@@ -65,7 +114,7 @@ Stand: 2026-12-21
 
 ## Als Nächstes
 
-Tickets T2–T8 in `docs/TICKETS.md`, der Reihe nach. T5 beginnt erst, wenn T4 (alle Sperren getestet) fertig ist.
+Tickets T5–T8 in `docs/TICKETS.md`, der Reihe nach. T4 (alle Sperren getestet) ist fertig, T5 darf beginnen.
 
 ## Offene Fragen an den Nutzer
 
