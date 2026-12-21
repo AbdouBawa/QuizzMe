@@ -27,26 +27,29 @@ Zuerst ganz lesen, dann `docs/PROGRESS.md` (sobald vorhanden) für den aktuellen
 - **UI-Regel**: Fertige Komponenten aus Bibliotheken nutzen (MUI = Material UI von Google), nichts nachbauen, was es schon gibt. Expressive-Formen kommen über **eine** freigegebene Wrapper-Schicht über MUI-Primitives. Farben kommen nur aus dem Theme.
 - Vor dem Festschreiben des Themes die Seiten zu M3 Expressive auf m3.material.io lesen. Die erste Recherche fand nur Seiten zu Wear OS. Außerdem prüfen, wie weit MUI M3 und Expressive tatsächlich abdeckt.
 
-## Technik (VORLÄUFIG, noch nicht vom Nutzer freigegeben)
+## Technik (Stack vom Nutzer auf Next.js umgestellt am 2026-12-21; Supabase und Realtime bleiben VORLÄUFIG)
 
-- Vite + React + TypeScript (strict). Die Lernplattform des Nutzers nutzt ebenfalls Vite, React, Supabase und Jest, dort steht `../uni/lernplattform`.
-- MUI mit eigenem M3-Expressive-Theme.
-- Monorepo (pnpm workspaces): `apps/web`, `apps/game-server`, `packages/quiz-core`, `packages/quizzes/*`, `packages/geo-data`.
-- Duell-Server: Node + WebSockets, serverseitig maßgeblich (wählt die Fragen, misst die Zeit, vergibt die Punkte).
-- Konten und Daten: Supabase (anonyme Auth, die später zum Konto wird; Postgres). **Auth, Speicherung und Echtzeit stehen hinter Interfaces.** Gebaut wird zuerst gegen lokale Adapter.
-- Quiz-Plugin-Schnittstelle: `QuizPlugin { id, items, buildRound(mix, n), answerMode(level), check(q, answer), QuestionView }`. Quiz (Inhalt) und Modus (Duell, Lernen, später Blitz und Tagesquiz) sind getrennt.
+Nutzer wörtlich: „warum vite und nicht next? ich glaube next wäre hier sehr sinnvoll. und passauf das es easy deployable ist“
+
+- **App:** Next.js (App Router) + TypeScript strict + MUI mit eigenem M3-Expressive-Theme. Deutsch und Englisch über `next-intl` mit Sprach-Routing (`/de`, `/en`) und Sprachschalter.
+- **Deploy-Ziel (später, nicht ohne den Nutzer):** nur zwei Dienste, beide mit Deploy per git push: Vercel für die Next-App, Supabase für Auth (anonym, später Konto), Postgres und Realtime. **Kein eigener dauerhaft laufender Spielserver** (Vercel-Funktionen halten keine WebSockets offen, ein dritter Dienst erschwert das Deployment).
+- **Duell ohne eigenen Server:** Next Route Handlers bzw. Server Actions sind maßgeblich. Sie erzeugen die Runde, speichern Fragen und Startzeit in der DB und schicken die Frage erst beim Rundenstart per Realtime Broadcast an beide. Antworten gehen an einen Route Handler, der mit der Serverzeit (`now()` in der DB) bewertet und Punkte vergibt. Eine Runde schließt, wenn beide geantwortet haben oder die Deadline vorbei ist; das prüft der Server bei der nächsten Anfrage, der Client fragt nach Ablauf nach. Die Lösung verlässt den Server erst nach dem Rundenende.
+- **Lokal ohne Accounts:** Auth, Speicherung und Echtzeit stehen hinter Interfaces. Lokale Adapter (In-Memory, lokaler Realtime-Ersatz) laufen ohne Supabase-Account und ohne Docker. Supabase-Adapter nur als Code ohne Keys.
+- **Capacitor später:** lädt die deployte Seite bzw. einen statischen Export des Client-Teils. Risiko: Apple lehnt reine Web-Hüllen manchmal ab (Richtlinie 4.2); Abhilfe sind native Extras wie Push und Haptik.
+- **Einladungslinks** wie `/d/K7P2` bekommen serverseitig Vorschaukarten (Open Graph) für WhatsApp und Co.
+- Quiz-Schnittstelle: Logik (`QuizDefinition`: items, buildRound, answerMode, check) getrennt von der Ansicht (`QuizView`), siehe `docs/ARCHITECTURE.md`. Quiz (Inhalt) und Modus (Duell, Lernen, später Blitz und Tagesquiz) sind getrennt.
 - Daten: Flaggen-SVGs aus einer freien Bibliothek (z. B. flag-icons), Ländergrenzen aus Natural Earth, eigene Liste mit Schwierigkeiten.
 
 ## Reihenfolge
 
 1. Prototyp ✅
-2. Architektur und Ordnerstruktur. Dafür vorher die Struktur in `../uni/lernplattform` ansehen und vergleichen; das Ergebnis kommt nach `docs/ARCHITECTURE.md`.
+2. Architektur und Ordnerstruktur ✅ (`docs/ARCHITECTURE.md`)
 3. Repo-Gerüst
 4. Linting und Regeln
 5. KI-Setup und Hooks
 6. Quiz-Kern und Daten
 7. Flaggen-Quiz
-8. Echtzeit-Duell
+8. Echtzeit-Duell (Route Handlers + Realtime, kein eigener Server)
 9. Karten-Quiz
 10. Lernmodus, Konten, weitere Quizze
 
