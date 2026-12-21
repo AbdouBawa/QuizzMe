@@ -1,0 +1,84 @@
+// Answer handling behind duels.submitAnswer (plain helpers, no endpoints).
+import { evaluateSubmission, scoreAnswer, shouldCloseEarly, type Answer } from "@quizzme/quiz-core";
+import { ConvexError } from "convex/values";
+import type { Doc, Id } from "./_generated/dataModel";
+import type { MutationCtx } from "./_generated/server";
+import { duelQuestion, type DuelQuestion } from "./registry";
+import { closeRound, findRound } from "./rounds";
+import { MAX_ANSWER_LENGTH } from "./validators";
+
+/** Rejects answers that do not fit the question: wrong kind, unknown option, overlong text. */
+function assertAnswerShape(question: DuelQuestion, answer: Answer): void {
+  const { mode, options } = question.publicQuestion;
+  if (answer.kind === "choice") {
+    if (mode.kind !== "choice" || !(options ?? []).includes(answer.itemId)) {
+      throw new ConvexError("invalid-answer");
+    }
+    return;
+  }
+  if (mode.kind !== "type" || answer.text.length > MAX_ANSWER_LENGTH) {
+    throw new ConvexError("invalid-answer");
+  }
+}
+
+async function hasAnswered(
+  ctx: MutationCtx,
+  roundId: Id<"rounds">,
+  playerId: Id<"players">,
+): Promise<boolean> {
+  const existing = await ctx.db
+    .query("answers")
+    .withIndex("by_round_player", (q) => q.eq("roundId", roundId).eq("playerId", playerId))
+    .first();
+  return existing !== null;
+}
+
+async function answerCount(ctx: MutationCtx, roundId: Id<"rounds">): Promise<number> {
+  const answers = await ctx.db
+    .query("answers")
+    .withIndex("by_round_player", (q) => q.eq("roundId", roundId))
+    .take(2);
+  return answers.length;
+}
+
+/** The current question of the round, rebuilt from the seed and checked against the stored id. */
+function roundQuestion(duel: Doc<"duels">, round: Doc<"rounds">): DuelQuestion {
+  const question = duelQuestion(duel, round.index);
+  if (question.itemId !== round.itemId) throw new Error("question-drift");
+  return question;
+}
+
+/** Validates timing and shape, scores with server time, stores, and closes early if both answered. */
+export async function submitAnswer(
+  ctx: MutationCtx,
+  duel: Doc<"duels">,
+  playerId: Id<"players">,
+  input: { roundIndex: number; answer: Answer },
+): Promise<void> {
+  const { _id: duelId } = duel;
+  const round = await findRound(ctx, duelId, input.roundIndex);
+  if (round === null) throw new ConvexError("not-open");
+  const { _id: roundId } = round;
+  const now = Date.now();
+  const verdict = evaluateSubmission({
+    round,
+    alreadyAnswered: await hasAnswered(ctx, roundId, playerId),
+    now,
+  });
+  if (!verdict.ok) throw new ConvexError(verdict.reason);
+  const question = roundQuestion(duel, round);
+  assertAnswerShape(question, input.answer);
+  const correct = question.check(input.answer);
+  const { elapsedMs } = verdict;
+  const points = scoreAnswer({ correct, elapsedMs, limitMs: duel.config.roundMs });
+  await ctx.db.insert("answers", {
+    duelId,
+    roundId,
+    playerId,
+    answer: input.answer,
+    correct,
+    points,
+    elapsedMs,
+  });
+  if (shouldCloseEarly(await answerCount(ctx, roundId))) await closeRound(ctx, round);
+}

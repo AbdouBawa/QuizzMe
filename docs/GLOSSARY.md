@@ -9,7 +9,8 @@ Feste Begriffe für Doku **und** Code. In Klammern der englische Name im Code.
 | Item | `QuizItem` | Ein abfragbares Ding, z. B. ein Land mit Flagge. Hat eine Schwierigkeit. |
 | Schwierigkeit | `Level` | `easy`, `medium` oder `hard`, vorab pro Item festgelegt. |
 | Mix | `Mix` | Anteil von leicht, mittel und schwer in einem Duell, z. B. 40/30/30. |
-| Antwortart | `AnswerMode` | `{ kind: "choice", optionCount }` (Standard: leicht 4, mittel 3) oder `{ kind: "type" }` (schwer, Tippen mit Autocomplete). Pro Stufe konfigurierbar. |
+| Antwortart | `AnswerMode` | `{ kind: "choice", optionCount }` (Standard: leicht 4, mittel 6) oder `{ kind: "type" }` (schwer, Tippen mit Autocomplete). Pro Stufe konfigurierbar. |
+| Ablenker | `distractor` | Falsche Antwort bei einer Auswahlfrage. Bevorzugt verwechselbare Items (`similar`, z. B. ähnliche Flaggen oder Nachbarländer), dann dieselbe Gruppe (`group`, z. B. Kontinent), sonst zufällig (ADR-0016). |
 | Antwort | `Answer` | Was ein Spieler abgibt: `{ kind: "choice", itemId }` oder `{ kind: "text", text }`. |
 | Frage | `Question` | Ein Item in einer Runde, mit Antwortart, Prompt und ggf. Auswahlmöglichkeiten (Item-IDs, gemischt). |
 | Prompt | `prompt` | Was gezeigt wird (z. B. die Flagge). Vom Quiz festgelegte, undurchsichtige Nutzlast. |
@@ -18,7 +19,11 @@ Feste Begriffe für Doku **und** Code. In Klammern der englische Name im Code.
 | Runde | `Round` | Eine Frage im Duell: Start, Deadline, Antworten, Punkte. |
 | Punkte | `score` | 500 für richtig plus bis zu 500 Zeitbonus, vom Server berechnet. |
 | Einladungscode | `inviteCode` | Kurzer Code im Link, z. B. `K7P2`. |
-| Gast | `guest` | Anonymer Account ohne Anmeldung. Kann später Konto werden. |
+| Gast | `guest` | Spieler ohne Anmeldung, erkannt am Gast-Token. Kann später Konto werden. |
+| Gast-Token | `guestToken` | Geheime Zufallszeichenkette im Browser, die einen Gast ausweist. Der Server speichert nur ihren Hash (ADR-0014). |
+| Duell-Phase | `DuelPhase` | Stand eines Duells: `lobby`, `countdown`, `round-open`, `round-closed`, `finished`. |
+| Duell-Schwierigkeit | `DuelDifficulty` | `leicht` (4 Antworten), `mittel` (6 Antworten), `schwer` (nur Tippen); legt auch den Mix fest. |
+| Draht-Prompt | `WirePrompt` | Der Prompt, wie ihn der Client bekommt, z. B. `{ kind: "flag-asset", asset }` mit undurchsichtiger Asset-ID (ADR-0015). |
 | Konto | `account` | Angemeldeter Nutzer mit Profil und Rangliste. |
 | Lernkarte | `ReviewItem` | Ein Item im Lernmodus mit Wiederholungsplan (verteilte Wiederholung). |
 | Alias | `alias` | Andere gültige Schreibweise, z. B. „Chad“ für „Tschad“. |

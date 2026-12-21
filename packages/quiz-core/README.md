@@ -6,7 +6,7 @@ Reine Spiellogik ohne React, ohne Browser-APIs und ohne Convex: Modell, Fragen b
 - **Hängt ab von:** nur `@quizzme/config` (keine Projektpakete)
 - **Inhalt:**
   - `src/model`: `Level`, `Mix`, `AnswerMode`, `Answer`, `Question`, `PublicQuestion` mit `toPublicQuestion` (einziger Weg zur öffentlichen Frage) und `QuizDefinition`.
-  - `src/questions`: `buildQuestions`. Fester Mix nach größtem Rest; fehlt einer Stufe ein Item, springt die nächste Stufe ein (leicht ↔ mittel ↔ schwer). Kein Item doppelt, Optionen sind Item-IDs in zufälliger Reihenfolge, falsche Optionen zufällig.
+  - `src/questions`: `buildQuestions`. Fester Mix nach größtem Rest; fehlt einer Stufe ein Item, springt die nächste Stufe ein (leicht ↔ mittel ↔ schwer). Kein Item doppelt, Optionen sind Item-IDs in zufälliger Reihenfolge. Falsche Optionen (Ablenker, `pickDistractors`) kommen zuerst aus `similar`, dann aus derselben `group`, sonst zufällig (ADR-0016). Standard: leicht 4, mittel 6 Antworten, schwer Tippen.
   - `src/answer`: `normalize`, `damerauLevenshtein`, `createNameIndex` (`match`, `search`) und `checkAnswer`. Toleranz nach Länge des Kandidaten: bis 4 Zeichen 0, bis 8 Zeichen 1, sonst 2 Tippfehler. Ein exakter Treffer gewinnt, ein Gleichstand zwischen zwei Items wird abgelehnt (Niger/Nigeria).
   - `src/scoring`: `scoreAnswer`, 500 Punkte plus bis zu 500 Zeitbonus (linear), falsch oder zu spät 0.
   - `src/ports`: `Rng` mit `createSeededRng` (mulberry32, gleicher Seed → gleiche Fragen), `Clock`, `ProgressStore`.

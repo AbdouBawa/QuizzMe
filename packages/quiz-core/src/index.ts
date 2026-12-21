@@ -9,6 +9,7 @@ export {
 export { toPublicQuestion, type PublicQuestion, type Question } from "./model/question";
 export type { QuestionConfig, QuizDefinition, QuizItem } from "./model/quiz-definition";
 export { buildQuestions, type BuildQuestionsInput } from "./questions/build-questions";
+export { pickDistractors, type DistractorSources } from "./questions/distractors";
 export { fitToAvailable, splitByMix, type LevelCounts } from "./questions/mix";
 export { normalize } from "./answer/normalize";
 export { damerauLevenshtein } from "./answer/distance";
@@ -24,3 +25,31 @@ export { CORRECT_POINTS, MAX_TIME_BONUS, scoreAnswer, type ScoreInput } from "./
 export { createSeededRng, randomInt, shuffle, type Rng } from "./ports/rng";
 export { createFixedClock, type Clock } from "./ports/clock";
 export type { ProgressStore, ReviewItem } from "./ports/progress-store";
+export {
+  DEFAULT_DUEL_CONFIG,
+  ROUND_COUNT_OPTIONS,
+  ROUND_MS_OPTIONS,
+  afterClose,
+  duelConfig,
+  evaluateSubmission,
+  scheduleRound,
+  shouldCloseEarly,
+  totals,
+  winner,
+  type AfterClose,
+  type DuelConfig,
+  type DuelPhase,
+  type RoundStatus,
+  type RoundTiming,
+  type ScoredAnswer,
+  type SubmissionInput,
+  type SubmissionRejection,
+  type SubmissionResult,
+} from "./duel/duel-machine";
+export {
+  DEFAULT_DUEL_DIFFICULTY,
+  DUEL_DIFFICULTIES,
+  DUEL_PRESETS,
+  type DuelDifficulty,
+  type QuestionSettings,
+} from "./duel/difficulty";

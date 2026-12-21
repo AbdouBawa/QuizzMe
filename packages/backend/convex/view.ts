@@ -1,0 +1,181 @@
+// What a client may see of a duel (behind duels.view). Built from an explicit allowlist:
+// no ids, no seed, no token hash; solution and answers only for closed rounds.
+import {
+  totals,
+  winner,
+  type Answer,
+  type DuelDifficulty,
+  type DuelPhase,
+  type PublicQuestion,
+} from "@quizzme/quiz-core";
+import type { Doc, Id } from "./_generated/dataModel";
+import type { QueryCtx } from "./_generated/server";
+import { isMember } from "./lobby";
+import { duelQuestion, type QuizId, type WirePrompt } from "./registry";
+import { findRound } from "./rounds";
+
+export interface AnswerResult {
+  readonly answer: Answer;
+  readonly correct: boolean;
+  readonly points: number;
+}
+
+export interface RoundView {
+  readonly index: number;
+  readonly status: Doc<"rounds">["status"];
+  readonly startsAt: number;
+  readonly deadline: number;
+  /** Null while the round is pending. */
+  readonly question: PublicQuestion<WirePrompt> | null;
+  readonly myAnswered: boolean;
+  readonly opponentAnswered: boolean;
+  /** Only for closed rounds. */
+  readonly result: {
+    readonly solutionItemId: string;
+    readonly mine: AnswerResult | null;
+    readonly theirs: AnswerResult | null;
+  } | null;
+}
+
+export interface PlayerView {
+  readonly name: string;
+  readonly score: number;
+}
+
+export interface MemberView {
+  readonly role: "member";
+  readonly phase: DuelPhase;
+  readonly quizId: QuizId;
+  readonly roundCount: number;
+  readonly difficulty: DuelDifficulty;
+  readonly isHost: boolean;
+  readonly me: PlayerView;
+  readonly opponent: PlayerView | null;
+  readonly round: RoundView | null;
+  /** Set when the duel is finished. */
+  readonly outcome: "won" | "lost" | "draw" | null;
+}
+
+export interface VisitorView {
+  readonly role: "visitor";
+  readonly phase: DuelPhase;
+  readonly hostName: string;
+  readonly joinable: boolean;
+}
+
+const toResult = (answer: Doc<"answers"> | undefined): AnswerResult | null =>
+  answer === undefined
+    ? null
+    : { answer: answer.answer, correct: answer.correct, points: answer.points };
+
+function roundView(
+  duel: Doc<"duels">,
+  round: Doc<"rounds">,
+  mine: Doc<"answers"> | undefined,
+  theirs: Doc<"answers"> | undefined,
+): RoundView {
+  const closed = round.status === "closed";
+  const question =
+    round.status === "pending" ? null : duelQuestion(duel, round.index).publicQuestion;
+  return {
+    index: round.index,
+    status: round.status,
+    startsAt: round.startsAt,
+    deadline: round.deadline,
+    question,
+    myAnswered: mine !== undefined,
+    opponentAnswered: theirs !== undefined,
+    result: closed
+      ? { solutionItemId: round.itemId, mine: toResult(mine), theirs: toResult(theirs) }
+      : null,
+  };
+}
+
+async function closedRoundIds(ctx: QueryCtx, duelId: Id<"duels">): Promise<Set<Id<"rounds">>> {
+  const rounds = await ctx.db
+    .query("rounds")
+    .withIndex("by_duel_index", (q) => q.eq("duelId", duelId))
+    .collect();
+  return new Set(rounds.filter((round) => round.status === "closed").map(({ _id: id }) => id));
+}
+
+function outcome(
+  phase: DuelPhase,
+  me: Id<"players">,
+  scores: Readonly<Record<string, number>>,
+  opponent: Id<"players"> | null,
+): MemberView["outcome"] {
+  if (phase !== "finished" || opponent === null) return null;
+  const result = winner(
+    { playerId: me, score: scores[me] ?? 0 },
+    { playerId: opponent, score: scores[opponent] ?? 0 },
+  );
+  if (result === "draw") return "draw";
+  return result === me ? "won" : "lost";
+}
+
+const sameRound =
+  ({ _id: roundId }: Doc<"rounds">) =>
+  (answer: Doc<"answers">): boolean =>
+    answer.roundId === roundId;
+
+export async function memberView(
+  ctx: QueryCtx,
+  duel: Doc<"duels">,
+  me: Doc<"players">,
+): Promise<MemberView> {
+  const { _id: duelId, hostId, guestId } = duel;
+  const { _id: myId } = me;
+  const opponentId = hostId === myId ? guestId : hostId;
+  const opponent = opponentId === null ? null : await ctx.db.get("players", opponentId);
+  const answers = await ctx.db
+    .query("answers")
+    .withIndex("by_duel", (q) => q.eq("duelId", duelId))
+    .collect();
+  const closed = await closedRoundIds(ctx, duelId);
+  const scores = totals(
+    answers.map((answer) => ({
+      playerId: answer.playerId,
+      points: answer.points,
+      roundClosed: closed.has(answer.roundId),
+    })),
+  );
+  const round = await findRound(ctx, duelId, duel.roundIndex);
+  const roundAnswers = round === null ? [] : answers.filter(sameRound(round));
+  const forPlayer = (playerId: Id<"players"> | null) =>
+    roundAnswers.find((answer) => answer.playerId === playerId);
+  return {
+    role: "member",
+    phase: duel.phase,
+    quizId: duel.quizId,
+    roundCount: duel.config.roundCount,
+    difficulty: duel.difficulty,
+    isHost: hostId === myId,
+    me: { name: me.name, score: scores[myId] ?? 0 },
+    opponent:
+      opponent === null || opponentId === null
+        ? null
+        : { name: opponent.name, score: scores[opponentId] ?? 0 },
+    round: round === null ? null : roundView(duel, round, forPlayer(myId), forPlayer(opponentId)),
+    outcome: outcome(duel.phase, myId, scores, opponentId),
+  };
+}
+
+export async function visitorView(ctx: QueryCtx, duel: Doc<"duels">): Promise<VisitorView> {
+  const host = await ctx.db.get("players", duel.hostId);
+  return {
+    role: "visitor",
+    phase: duel.phase,
+    hostName: host?.name ?? "",
+    joinable: duel.phase === "lobby" && duel.guestId === null,
+  };
+}
+
+export async function duelView(
+  ctx: QueryCtx,
+  duel: Doc<"duels">,
+  me: Doc<"players">,
+): Promise<MemberView | VisitorView> {
+  const { _id: myId } = me;
+  return isMember(duel, myId) ? await memberView(ctx, duel, me) : await visitorView(ctx, duel);
+}

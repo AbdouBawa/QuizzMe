@@ -27,6 +27,7 @@
     "react": "^19.3.1"
   },
   "scripts": {
-    "generate": "node ../../../scripts/generate-map-ids.mjs"
+    "generate": "node ../../../scripts/generate-map-ids.mjs",
+    "generate:neighbors": "node ../../../scripts/map-neighbors.mjs"
   }
 }

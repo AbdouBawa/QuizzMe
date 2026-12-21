@@ -7,7 +7,10 @@ Zuerst ganz lesen, dann `docs/PROGRESS.md` (sobald vorhanden) für den aktuellen
 
 - **1-gegen-1-Quiz-Duelle**: Flaggen, Karte (Land markiert, Namen eintippen), später viele weitere Quizze. Die Software muss flexibel erweiterbar sein.
 - **Schwierigkeit**: Jedes Item ist vorab als leicht, mittel oder schwer eingestuft. Ein Duell hat einen festen, ausgeglichenen Mix, z. B. 40/30/30.
-- **Antwortart nach Stufe**: leicht = 4 Antworten zur Auswahl, mittel = 3 Antworten, schwer = selbst tippen mit Autocomplete. Die Anzahl ist konfigurierbar.
+- **Antwortart nach Stufe**: leicht = 4 Antworten zur Auswahl, mittel = 6 Antworten, schwer = selbst tippen mit Autocomplete. Die Anzahl ist konfigurierbar. Die falschen Antworten sind Länder, die man leicht verwechselt (ähnliche Flagge, Nachbarland), siehe ADR-0016.
+- **Schwierigkeit beim Duell** (Nutzer am 2026-12-21): Wählbar sind nur **Leicht / Mittel / Schwer** (Englisch Easy / Medium / Hard, nie „knifflig“). Leicht = 4 Antworten, Mittel = 6 Antworten, Schwer = nur selbst tippen. Der Bot wird mit jeder Stufe stärker. Ein Duell wählt nur **Quiz + Schwierigkeit**, fest sind 10 Fragen und 15 Sekunden pro Frage, damit Gegner mit gleichen Einstellungen leicht zusammenfinden. Die Duell-Einrichtung soll wie ein Spiel aussehen, nicht wie ein Formular.
+- **Antworten tippen** (Nutzer am 2026-12-21): Enter schickt den markierten Vorschlag, standardmäßig den ersten, nicht den halb getippten Text.
+- **Nach dem Antworten** (Nutzer am 2026-12-21): Gegen den Bot sieht man das eigene Ergebnis sofort. Im Online-Duell sieht man sofort die eigene Wahl, richtig oder falsch erst nach Rundenende. Der „Weiter“-Knopf zeigt als Füllbalken die Zeit bis zur nächsten Frage.
 - **Autocomplete**: ignoriert Akzente und Groß-/Kleinschreibung, toleriert kleine Tippfehler und erkennt Aliase in mehreren Sprachen (Tschad, Chad, Tchad).
 - **Duell-Wertung**: Beide bekommen dieselbe Frage gleichzeitig. Richtig gibt 500 Punkte plus bis zu 500 Zeitbonus. Die Zeit misst der Server. „Wer zuerst richtig antwortet, gewinnt“ kommt später als eigener Blitz-Modus.
 - **Lernmodus**: Training allein pro Kategorie mit verteilter Wiederholung. Fehler aus Duellen fließen ein.

@@ -22,9 +22,9 @@ test("follows the mix, never repeats an item, numbers the questions", () => {
   expect(questions.map((q) => q.index)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
 });
 
-test("answer modes per level: 4 options, 3 options, typing", () => {
+test("answer modes per level: 4 options, 6 options, typing", () => {
   for (const question of build(3)) {
-    const expected = { easy: 4, medium: 3, hard: null }[question.level];
+    const expected = { easy: 4, medium: 6, hard: null }[question.level];
     expect(question.options?.length ?? null).toBe(expected);
     if (question.options) {
       expect(question.options).toContain(question.itemId);

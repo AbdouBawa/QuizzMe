@@ -8,11 +8,13 @@
   },
   "dependencies": {
     "@quizzme/quiz-core": "*",
+    "@quizzme/quiz-flags": "*",
     "convex": "^1.52.0"
   },
   "devDependencies": {
     "@edge-runtime/vm": "^5.0.0",
     "@quizzme/config": "*",
+    "@quizzme/geo-data": "*",
     "convex-test": "^0.0.76"
   }
 }

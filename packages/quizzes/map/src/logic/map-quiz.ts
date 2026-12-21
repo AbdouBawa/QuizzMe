@@ -7,6 +7,7 @@ import {
   type QuizDefinition,
 } from "@quizzme/quiz-core";
 import { isOnMap } from "./map-countries";
+import { mapNeighbors } from "./map-neighbors";
 
 /** Prompt of a map question: the country to highlight (ISO alpha-2, upper case). */
 export interface MapPrompt {
@@ -40,12 +41,21 @@ const mapCountries: readonly Country[] = countries.filter((country) => isOnMap(c
 
 const mapPrompt = (item: Country): MapPrompt => ({ kind: "map", countryId: item.id });
 
-/** The map quiz: highlight a country on the world map, name it. */
+const byContinent = (item: Country): string => item.continent;
+
+/** The map quiz: highlight a country on the world map, name it. Wrong options are neighbors. */
 export const mapQuiz: QuizDefinition<Country, MapPrompt> = {
   id: MAP_QUIZ_ID,
   items: mapCountries,
   prompt: mapPrompt,
   buildQuestions: (config, rng) =>
-    buildQuestions({ items: mapCountries, config, rng, prompt: mapPrompt }),
+    buildQuestions({
+      items: mapCountries,
+      config,
+      rng,
+      prompt: mapPrompt,
+      similar: mapNeighbors,
+      group: byContinent,
+    }),
   check: (question, answer) => checkAnswer(question, answer, names()),
 };

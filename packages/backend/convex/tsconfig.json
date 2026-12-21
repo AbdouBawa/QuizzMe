@@ -1,5 +1,8 @@
 {
   "extends": "@quizzme/config/tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2023", "webworker"]
+  },
   "include": ["./**/*"],
   "exclude": ["./_generated"]
 }

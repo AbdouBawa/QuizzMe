@@ -6,6 +6,7 @@ import {
   type NameIndex,
   type QuizDefinition,
 } from "@quizzme/quiz-core";
+import { similarFlags } from "./similar-flags";
 
 /** Prompt of a flag question: the flag asset code (ISO alpha-2, lower case). */
 export interface FlagPrompt {
@@ -36,12 +37,21 @@ function names(): NameIndex {
 
 const flagPrompt = (item: Country): FlagPrompt => ({ kind: "flag", code: item.id.toLowerCase() });
 
-/** The flags quiz: show a flag, name the country. */
+const byContinent = (item: Country): string => item.continent;
+
+/** The flags quiz: show a flag, name the country. Wrong options are look-alike flags. */
 export const flagsQuiz: QuizDefinition<Country, FlagPrompt> = {
   id: FLAGS_QUIZ_ID,
   items: countries,
   prompt: flagPrompt,
   buildQuestions: (config, rng) =>
-    buildQuestions({ items: countries, config, rng, prompt: flagPrompt }),
+    buildQuestions({
+      items: countries,
+      config,
+      rng,
+      prompt: flagPrompt,
+      similar: similarFlags,
+      group: byContinent,
+    }),
   check: (question, answer) => checkAnswer(question, answer, names()),
 };

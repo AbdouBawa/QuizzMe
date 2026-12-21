@@ -2,5 +2,32 @@
 
 Das Convex-Backend: Schema, Queries, Mutations und Scheduler in `convex/`, Tests mit `convex-test` in `tests/`; `convex/_generated` wird committet.
 
-- **Exportiert:** die erzeugte Convex-`api` (für die Web-App, ab T7)
-- **Hängt ab von:** `@quizzme/quiz-core`, `@quizzme/config`; später Logik-Einstiege der Quizze und `@quizzme/geo-data`
+- **Exportiert:** die erzeugte Convex-`api` (für die Web-App über `apps/web/src/convex`)
+- **Hängt ab von:** `@quizzme/quiz-core`, `@quizzme/quiz-flags` (Logik-Einstieg), `@quizzme/config`; in Tests `@quizzme/geo-data`
+
+## Öffentliche Funktionen
+
+Jede Funktion bekommt den Gast-Token (`token`, ADR-0014) und prüft zuerst mit `requirePlayer`, wer aufruft.
+
+| Funktion             | Argumente                                                                   | Ergebnis                                                                                             |
+| -------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `players.ensure`     | `token`, `name`                                                             | `{ name }`; legt den Gast an oder benennt ihn um                                                     |
+| `duels.create`       | `token`, `quizId: "flags"`, `difficulty?: "leicht" \| "mittel" \| "schwer"` | `{ inviteCode }` (6 Zeichen)                                                                         |
+| `duels.join`         | `token`, `inviteCode`                                                       | `null`; erneutes Beitreten ändert nichts, ein Dritter bekommt `duel-full`                            |
+| `duels.start`        | `token`, `inviteCode`                                                       | `null`; nur der Gastgeber, nur mit Gegner                                                            |
+| `duels.submitAnswer` | `token`, `inviteCode`, `roundIndex`, `answer`                               | `{ accepted: true }`; sonst Fehler `not-open`, `late`, `duplicate`, `invalid-answer`, `not-a-member` |
+| `duels.view`         | `token`, `inviteCode`                                                       | Live-Ansicht (`role: "member"`) oder Vorschau (`role: "visitor"`), `null` ohne Duell                 |
+
+## Aufbau
+
+- `duels.ts`: die öffentlichen Duell-Funktionen, dünn. Logik in `lobby.ts`, `play.ts`, `view.ts`.
+- `rounds.ts`: interne Funktionen `open` und `close` für den Scheduler. Beide tun nichts, wenn die Runde schon weiter ist.
+- `registry.ts`: baut die Fragen eines Duells aus dem Seed neu und macht aus dem Flaggen-Prompt den `WirePrompt` mit Asset-ID (ADR-0015).
+- `assets.ts`: erzeugt von `scripts/flag-assets.mjs`, nicht von Hand ändern.
+- `guest.ts`, `players.ts`, `validators.ts`: Gast-Token, Spieler, Eingabeprüfung.
+
+Fehler kommen als `ConvexError` mit einem kurzen Code (z. B. `"late"`); die Web-App übersetzt sie.
+
+## Lokal
+
+`npm run backend:dev` startet ein lokales Convex ohne Account (ADR-0008). `node scripts/convex-local.mjs dev --once` erzeugt `convex/_generated` neu.

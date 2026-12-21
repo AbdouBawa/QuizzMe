@@ -7,10 +7,10 @@ export type AnswerMode =
 /** Answer mode per level. */
 export type AnswerModes = Readonly<Record<Level, AnswerMode>>;
 
-/** Default: easy = 4 options, medium = 3 options, hard = typing with autocomplete. */
+/** Default: easy = 4 options, medium = 6 options, hard = typing with autocomplete. */
 export const DEFAULT_ANSWER_MODES: AnswerModes = {
   easy: { kind: "choice", optionCount: 4 },
-  medium: { kind: "choice", optionCount: 3 },
+  medium: { kind: "choice", optionCount: 6 },
   hard: { kind: "type" },
 };
 
