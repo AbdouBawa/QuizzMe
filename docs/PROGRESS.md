@@ -10,12 +10,18 @@ Stand: 2026-12-22. Kurz halten (etwa eine Bildschirmseite). Ältere Details: Git
 
 ## In Arbeit
 
-- Aufräum-Ticket: Platzhalter `examples` weg, nur noch ein Duell-Format (10 Fragen à 15 s), Spielerzahl 2 als Konstante.
-- T6 abschließen: alle drei Quizze in der Auswahl, Nepal-Flagge ganz sichtbar, „Aufgeben“-Knopf.
+Aufräumen (T5c) und T6 sind fertig (Commit 26bc68c): drei Quizze gegen den Bot, Aufgeben, Neuladen behält das Spiel, Israel raus. Offene Punkte aus der unabhängigen Prüfung, vor T6c erledigen:
+
+1. Spiel verlassen per Zurück-Knopf oder Kopfzeilen-Link lässt den Spielstand gespeichert. Beim Verlassen der Seite (Unmount) löschen, nur echtes Neuladen stellt wieder her.
+2. `local-duel-storage.ts`: beim Wiederherstellen prüfen, dass `results[i].itemId`/`index` zu den neu gebauten Fragen passen, sonst ignorieren.
+3. Test „normal beendetes Spiel → nach Neuladen Ergebnis“ (der jetzige Test nutzt einen aufgegebenen Stand, den die App nie speichert).
+4. `packages/backend/README.md`: Schwierigkeit heißt jetzt `easy|medium|hard`.
+5. Schwache Tests: Abbrechen/Bestätigen von „Aufgeben“ in der Oberfläche, Restzeit am Weiter-Knopf, Enter im Tippfeld (Autocomplete), Israel-Test muss prüfen, dass die Nachbarländer überhaupt vorkommen, `rejects.toThrow` mit erwarteter Meldung, `DUEL_CONFIG` statt Zahl 10.
+6. Spielstand nur bei echten Änderungen speichern, nicht bei jedem Timer-Tick.
 
 ## Als Nächstes
 
-T7 Teil B (Online-Duell im Browser mit Einladungslink), danach Tickets in der Reihenfolge von `docs/TICKETS.md`.
+T6c Hinweis-Knopf (Plan steht im Ticket), dann T7 Teil B (Online-Duell mit Einladungslink). Danach dem Nutzer sagen, dass er deployen kann (Vercel Hobby + Convex Free, er legt die Konten an), danach Tickets in der Reihenfolge von `docs/TICKETS.md`.
 
 ## Offene Fragen an den Nutzer
 
