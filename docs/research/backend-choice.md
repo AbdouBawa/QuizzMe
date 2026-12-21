@@ -1,5 +1,7 @@
 # Backend-Wahl: Ist Supabase wirklich die beste Idee?
 
+> **Erledigt:** Der Nutzer hat am 2026-12-21 Convex gewählt, ohne Spike. Dieses Dokument ist nur noch Hintergrund.
+
 Stand: 2026-12-21. Die Bewertung ist neutral und beruht auf Wissen, das nicht live geprüft wurde. **Preise und Limits vor der Entscheidung auf den Anbieterseiten aktuell prüfen.** Der Nutzer entscheidet vor T8 (Duell).
 
 ## Was QuizzMe vom Backend braucht

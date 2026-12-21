@@ -27,14 +27,15 @@ Zuerst ganz lesen, dann `docs/PROGRESS.md` (sobald vorhanden) für den aktuellen
 - **UI-Regel**: Fertige Komponenten aus Bibliotheken nutzen (MUI = Material UI von Google), nichts nachbauen, was es schon gibt. Expressive-Formen kommen über **eine** freigegebene Wrapper-Schicht über MUI-Primitives. Farben kommen nur aus dem Theme.
 - Vor dem Festschreiben des Themes die Seiten zu M3 Expressive auf m3.material.io lesen. Die erste Recherche fand nur Seiten zu Wear OS. Außerdem prüfen, wie weit MUI M3 und Expressive tatsächlich abdeckt.
 
-## Technik (Stack vom Nutzer auf Next.js umgestellt am 2026-12-21; Supabase und Realtime bleiben VORLÄUFIG)
+## Technik (Next.js am 2026-12-21 vom Nutzer gewählt, Backend Convex am 2026-12-21 vom Nutzer gewählt; Details in `docs/ARCHITECTURE.md`)
 
 Nutzer wörtlich: „warum vite und nicht next? ich glaube next wäre hier sehr sinnvoll. und passauf das es easy deployable ist“
 
-- **App:** Next.js (App Router) + TypeScript strict + MUI mit eigenem M3-Expressive-Theme. Deutsch und Englisch über `next-intl` mit Sprach-Routing (`/de`, `/en`) und Sprachschalter.
-- **Deploy-Ziel (später, nicht ohne den Nutzer):** nur zwei Dienste, beide mit Deploy per git push: Vercel für die Next-App, Supabase für Auth (anonym, später Konto), Postgres und Realtime. **Kein eigener dauerhaft laufender Spielserver** (Vercel-Funktionen halten keine WebSockets offen, ein dritter Dienst erschwert das Deployment).
-- **Duell ohne eigenen Server:** Next Route Handlers bzw. Server Actions sind maßgeblich. Sie erzeugen die Runde, speichern Fragen und Startzeit in der DB und schicken die Frage erst beim Rundenstart per Realtime Broadcast an beide. Antworten gehen an einen Route Handler, der mit der Serverzeit (`now()` in der DB) bewertet und Punkte vergibt. Eine Runde schließt, wenn beide geantwortet haben oder die Deadline vorbei ist; das prüft der Server bei der nächsten Anfrage, der Client fragt nach Ablauf nach. Die Lösung verlässt den Server erst nach dem Rundenende.
-- **Lokal ohne Accounts:** Auth, Speicherung und Echtzeit stehen hinter Interfaces. Lokale Adapter (In-Memory, lokaler Realtime-Ersatz) laufen ohne Supabase-Account und ohne Docker. Supabase-Adapter nur als Code ohne Keys.
+- **App:** Next.js (App Router) + TypeScript strict + MUI mit eigenem M3-Expressive-Theme in `apps/web`. Deutsch und Englisch über `next-intl` mit Sprach-Routing (`/de`, `/en`) und Sprachschalter.
+- **Backend: Convex** in `packages/backend` (Datenbank, Server-Funktionen, Live-Abfragen, Scheduler, Convex Auth). **Kein eigener dauerhaft laufender Spielserver.**
+- **Deploy-Ziel (später, nicht ohne den Nutzer):** Vercel (Root Directory `apps/web`) per git push, im Build `npx convex deploy`.
+- **Duell:** Convex-Mutations sind maßgeblich. Sie bauen die Runde, setzen Start und Deadline mit der Serverzeit und werten Antworten. Der Scheduler schließt jede Frage zur Deadline. Beide Clients sehen das Duell über eine Live-Query, die nur die öffentliche Frage enthält. Die Lösung verlässt den Server erst nach dem Ende der Frage.
+- **Lokal ohne Account:** Tests mit Vitest und `convex-test` ohne Backend. Für echtes Spielen startet `npm run backend:dev` ein lokales Convex-Backend ohne Account (Daten im Projekt unter `.local/`).
 - **Capacitor später:** lädt die deployte Seite bzw. einen statischen Export des Client-Teils. Risiko: Apple lehnt reine Web-Hüllen manchmal ab (Richtlinie 4.2); Abhilfe sind native Extras wie Push und Haptik.
 - **Einladungslinks** wie `/d/K7P2` bekommen serverseitig Vorschaukarten (Open Graph) für WhatsApp und Co.
 - Quiz-Schnittstelle: Logik (`QuizDefinition`: items, buildRound, answerMode, check) getrennt von der Ansicht (`QuizView`), siehe `docs/ARCHITECTURE.md`. Quiz (Inhalt) und Modus (Duell, Lernen, später Blitz und Tagesquiz) sind getrennt.
@@ -44,13 +45,13 @@ Nutzer wörtlich: „warum vite und nicht next? ich glaube next wäre hier sehr 
 
 Nutzer wörtlich: „monorepo immer du musst sicherstellen das es sauber und übersichtlich bleibt npm nutzen ich nutze kein pnpm vitest sind viel besser und das neuste Typscript da es mit go geschrieben wurde und ich weißt nich ob eslint 9 besser ist als oxlint und bitte nicht vergessen ein git repo zu erstellen und es in gitlab (github) zu veröffentlichen.“
 
-- **Monorepo, immer.** npm workspaces: `apps/web` (Next.js), `packages/*` (z. B. `quiz-core`, `quizzes/flags`, `quizzes/map`, `geo-data`, `ui` für Theme und Expressive-Wrapper, `config` für geteilte ESLint- und TS-Konfiguration). Es muss sauber und übersichtlich bleiben: klare Paketgrenzen, die der Linter prüft, keine Zirkelbezüge, jedes Paket mit eigener README in einem Satz. Vercel bekommt als Root Directory `apps/web`. `docs/ARCHITECTURE.md` beschreibt noch „eine App im Root“ und muss als erster Teil von T1 auf das Monorepo umgeschrieben werden.
+- **Monorepo, immer.** npm workspaces: `apps/web` (Next.js), `packages/*` (z. B. `quiz-core`, `quizzes/flags`, `quizzes/map`, `geo-data`, `ui` für Theme und Expressive-Wrapper, `config` für geteilte ESLint- und TS-Konfiguration). Es muss sauber und übersichtlich bleiben: klare Paketgrenzen, die der Linter prüft, keine Zirkelbezüge, jedes Paket mit eigener README in einem Satz. Vercel bekommt als Root Directory `apps/web`. `docs/ARCHITECTURE.md` ist seit 2026-12-21 auf das Monorepo umgeschrieben.
 - **npm**, kein pnpm.
 - **Vitest** statt Jest.
 - **Neuestes TypeScript (7.x, der Go-Compiler)** für Typecheck und Build (`tsc` aus `typescript@7`). Weil typescript-eslint und eslint-config-next nur `typescript <6.1` unterstützen, läuft TS 6.0 zusätzlich **nur als Bibliothek für das Linting** mit, z. B. über einen npm-Alias. Sobald typescript-eslint TS 7 unterstützt, fällt TS 6 weg. Das so in `docs/ARCHITECTURE.md` begründen.
 - **Linter:** ESLint 9 (Flat Config) ist der Schiedsrichter: `noInlineConfig`, typbewusste Regeln, Paketgrenzen, Next-Regeln. **oxlint** kommt zusätzlich als schneller Vorab-Check in den Hook nach jeder Änderung (mit `eslint-plugin-oxlint`, damit Regeln nicht doppelt laufen). Ein eigener Check sperrt jede Disable-Kommentarform (`eslint-disable`, `oxlint-disable`, `@ts-ignore`, `@ts-nocheck`, `@ts-expect-error` ohne Begründung). Der Nutzer war unsicher. Wenn sich die Kombination als zu kompliziert erweist, bleibt nur ESLint 9: begründen und in PROGRESS festhalten.
 - **GitHub:** Das Repo ist **privat** auf GitHub veröffentlicht, Remote `origin`. Pushen auf `main` ist erlaubt, wenn Lint, Typecheck und Tests grün sind. Kein Force-Push.
-- **Backend: Convex** (entschieden vom Nutzer am 2026-12-21, wörtlich: „ok du kansnt gerne convex nutzen“). Es gibt keinen Spike mehr und kein Supabase. Convex übernimmt Datenbank, Server-Funktionen, Live-Abfragen, Scheduler für Rundenende und Auth (Convex Auth mit anonymem Gast, später Konto). Autorisierung prüft jede Funktion selbst, bei Bedarf mit `convex-helpers`. Deploy: Vercel (`apps/web`) plus `npx convex deploy`. Lokal arbeiten nach Möglichkeit ohne Account, z. B. mit einer lokalen Convex-Deployment-Option, falls verfügbar, sonst mit lokalen Adaptern hinter den Ports. Braucht es einen Account oder Keys, legt die der Nutzer selbst an: in PROGRESS unter „Offene Fragen“ vermerken. Alle Stellen in `docs/ARCHITECTURE.md`, `docs/TICKETS.md` und weiter unten in diesem Dokument, die Supabase nennen, beim ersten Ticket auf Convex umstellen.
+- **Backend: Convex** (entschieden vom Nutzer am 2026-12-21, wörtlich: „ok du kansnt gerne convex nutzen“). Es gibt keinen Spike mehr und kein Supabase. Convex übernimmt Datenbank, Server-Funktionen, Live-Abfragen, Scheduler für Rundenende und Auth (Convex Auth mit anonymem Gast, später Konto). Autorisierung prüft jede Funktion selbst, bei Bedarf mit `convex-helpers`. Deploy: Vercel (`apps/web`) plus `npx convex deploy`. Lokal arbeiten nach Möglichkeit ohne Account, z. B. mit einer lokalen Convex-Deployment-Option, falls verfügbar, sonst mit lokalen Adaptern hinter den Ports. Braucht es einen Account oder Keys, legt die der Nutzer selbst an: in PROGRESS unter „Offene Fragen“ vermerken. Alle Supabase-Stellen in `docs/ARCHITECTURE.md`, `docs/TICKETS.md` und diesem Dokument sind am 2026-12-21 auf Convex umgestellt.
 - **Der Nutzer programmiert nicht selbst.** Die KI schreibt den gesamten Code und trifft technische Entscheidungen selbst. Dem Nutzer erklärt sie Ergebnisse und Entscheidungen in einfachem Deutsch, ohne Fachjargon.
 - **Weiterarbeit ab jetzt in VS Code** (Claude-Code-Erweiterung) in diesem Ordner.
 
@@ -63,7 +64,7 @@ Nutzer wörtlich: „monorepo immer du musst sicherstellen das es sauber und üb
 5. KI-Setup und Hooks
 6. Quiz-Kern und Daten
 7. Flaggen-Quiz
-8. Echtzeit-Duell (Route Handlers + Realtime, kein eigener Server)
+8. Echtzeit-Duell (Convex: Mutations, Scheduler, Live-Queries; kein eigener Server)
 9. Karten-Quiz
 10. Lernmodus, Konten, weitere Quizze
 
@@ -79,6 +80,6 @@ Nutzer wörtlich: „monorepo immer du musst sicherstellen das es sauber und üb
 
 ## Nicht ohne den Nutzer (solange er weg ist)
 
-- Keine Accounts oder API-Keys anlegen (Supabase, Hosting usw.), kein Deploy, kein Force-Push. Ein normaler Push zum eigenen privaten GitHub-Repo ist erlaubt (siehe oben).
+- Keine Accounts oder API-Keys anlegen (Convex, Vercel, Hosting usw.), kein Deploy, kein Force-Push. Ein normaler Push zum eigenen privaten GitHub-Repo ist erlaubt (siehe oben).
 - In `.claude/settings.json` keine Erlaubnis-Regeln und keinen Permission-Modus für die KI selbst eintragen. Hooks und **deny**-Regeln sind erlaubt. Eine Allowlist kommt nur als Vorschlag in die Doku.
 - Nichts außerhalb von `/Users/abdullah/workspace/repos/QuizzMe` ändern. Lernplattform nur lesen.
