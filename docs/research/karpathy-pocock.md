@@ -70,4 +70,4 @@ Annahme: Vite + React + TypeScript; Skriptnamen wie `typecheck`, `test`, `lint` 
 5. **Test-first für Logik.** Quiz-Logik (Punktezählung, Fragenauswahl, Mischen) per TDD mit Vitest, eine Scheibe nach der anderen. Bei Bugs zuerst ein roter Regressionstest, dann der Fix.
 6. **`GLOSSARY.md` für Fachbegriffe.** Einheitliche Wörter für Quiz, Frage, Antwort, Runde, Kategorie usw.; ADRs nur für echte Architekturentscheidungen. Der Skill `domain-modeling` ist bereits verfügbar.
 7. **Kleine Diffs und Review-Pflicht.** CLAUDE.md-Regel: kleine, prüfbare Änderungen, nichts mergen, was man nicht erklären kann; vor dem Commit Diff lesen (Karpathy: Leash, Verstehen nicht auslagern).
-8. **Kontext-Hygiene und Retro.** Pro Ticket frische Session (`/clear`) und bei Bedarf Handoff-Notiz in HANDOVER.md (existiert schon, Pfad im Projekt prüfen); am Ende kurze Retro, ob eine wiederkehrende Korrektur in Hook, Lint-Regel oder CLAUDE.md gehört.
+8. **Kontext-Hygiene und Retro.** Pro Ticket frische Session (`/clear`) und bei Bedarf Handoff-Notiz in `docs/HANDOVER.md` (existiert schon); am Ende kurze Retro, ob eine wiederkehrende Korrektur in Hook, Lint-Regel oder CLAUDE.md gehört.
