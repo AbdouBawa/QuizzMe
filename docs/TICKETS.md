@@ -16,13 +16,13 @@ ESLint 9 flat config: `eslint-config-next` (core-web-vitals, typescript), typesc
 Jede Sperre einmal direkt (Skript mit stdin-JSON → Exit 2) und einmal über den echten Tool-Aufruf mit absichtlichem Verstoß. Ergebnisse in `docs/PROGRESS.md`. Erst danach beginnt T5.
 
 ## T5 Quiz-Kern und Daten ⬜
-`packages/quiz-core`: Modell, Rundenbau mit festem Mix (Standard 40/30/30, konfigurierbar), Antwortarten (4/3/tippen, konfigurierbar), Antwortprüfung (Akzente, Groß/klein, Tippfehler per Damerau-Levenshtein, Aliase), Wertung (500 + bis zu 500 Zeitbonus), Ports. `packages/geo-data`: Länderliste mit Schwierigkeit, Aliase DE/EN/FR, Namen per `Intl.DisplayNames`, Autocomplete-Suche.
+`packages/quiz-core`: Modell, Fragen bauen mit festem Mix (Standard 40/30/30, konfigurierbar), Antwortarten (4/3/tippen, konfigurierbar), Antwortprüfung (Akzente, Groß/klein, Tippfehler per Damerau-Levenshtein, Aliase), Wertung (500 + bis zu 500 Zeitbonus), Ports. `packages/geo-data`: Länderliste mit Schwierigkeit, Aliase DE/EN/FR, Namen per `Intl.DisplayNames`, Autocomplete-Suche.
 
 ## T6 Flaggen-Quiz ⬜
 `packages/quizzes/flags` (logic + view mit `flag-icons`), Screens Start, Duell einrichten, Frage (4/3 Optionen, Tippen mit Autocomplete), Ergebnis nach Prototyp, lokal gegen einen Bot.
 
 ## T7 Echtzeit-Duell ⬜
-Duell-Zustandsautomat in `packages/quiz-core/src/duel`, Convex-Funktionen in `packages/backend/convex` (Mutations mit Serverzeit, Scheduler schließt Fragen zur Deadline, Live-Query nur mit `PublicQuestion`, Lösung erst nach Ende der Frage), Convex Auth mit anonymem Gast, Tests mit `convex-test`, Einladungslink `/d/[code]` mit Open-Graph-Vorschau. Kein Deploy.
+Duell-Zustandsautomat in `packages/quiz-core/src/duel`, Convex-Funktionen in `packages/backend/convex` (Mutations mit Serverzeit, Scheduler schließt Runden zur Deadline, Live-Query nur mit `PublicQuestion`, Lösung erst nach Ende der Runde), Convex Auth mit anonymem Gast, Tests mit `convex-test`, Einladungslink `/d/[code]` mit Open-Graph-Vorschau. Kein Deploy.
 
 ## T8 Karten-Quiz ⬜
 `packages/quizzes/map` mit `world-atlas` + `d3-geo`, markiertes Land, Namen eintippen.

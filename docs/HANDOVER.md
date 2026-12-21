@@ -34,11 +34,11 @@ Nutzer wörtlich: „warum vite und nicht next? ich glaube next wäre hier sehr 
 - **App:** Next.js (App Router) + TypeScript strict + MUI mit eigenem M3-Expressive-Theme in `apps/web`. Deutsch und Englisch über `next-intl` mit Sprach-Routing (`/de`, `/en`) und Sprachschalter.
 - **Backend: Convex** in `packages/backend` (Datenbank, Server-Funktionen, Live-Abfragen, Scheduler, Convex Auth). **Kein eigener dauerhaft laufender Spielserver.**
 - **Deploy-Ziel (später, nicht ohne den Nutzer):** Vercel (Root Directory `apps/web`) per git push, im Build `npx convex deploy`.
-- **Duell:** Convex-Mutations sind maßgeblich. Sie bauen die Runde, setzen Start und Deadline mit der Serverzeit und werten Antworten. Der Scheduler schließt jede Frage zur Deadline. Beide Clients sehen das Duell über eine Live-Query, die nur die öffentliche Frage enthält. Die Lösung verlässt den Server erst nach dem Ende der Frage.
+- **Duell:** Convex-Mutations sind maßgeblich. Sie bauen die Fragen des Duells, setzen Start und Deadline jeder Runde mit der Serverzeit und werten Antworten. Der Scheduler schließt jede Runde zur Deadline. Beide Clients sehen das Duell über eine Live-Query, die nur die öffentliche Frage enthält. Die Lösung verlässt den Server erst nach dem Ende der Runde.
 - **Lokal ohne Account:** Tests mit Vitest und `convex-test` ohne Backend. Für echtes Spielen startet `npm run backend:dev` ein lokales Convex-Backend ohne Account (Daten im Projekt unter `.local/`).
 - **Capacitor später:** lädt die deployte Seite bzw. einen statischen Export des Client-Teils. Risiko: Apple lehnt reine Web-Hüllen manchmal ab (Richtlinie 4.2); Abhilfe sind native Extras wie Push und Haptik.
 - **Einladungslinks** wie `/d/K7P2` bekommen serverseitig Vorschaukarten (Open Graph) für WhatsApp und Co.
-- Quiz-Schnittstelle: Logik (`QuizDefinition`: items, buildRound, answerMode, check) getrennt von der Ansicht (`QuizView`), siehe `docs/ARCHITECTURE.md`. Quiz (Inhalt) und Modus (Duell, Lernen, später Blitz und Tagesquiz) sind getrennt.
+- Quiz-Schnittstelle: Logik (`QuizDefinition`: items, buildQuestions, answerMode, check) getrennt von der Ansicht (`QuizView`), siehe `docs/ARCHITECTURE.md`. Quiz (Inhalt) und Modus (Duell, Lernen, später Blitz und Tagesquiz) sind getrennt.
 - Daten: Flaggen-SVGs aus einer freien Bibliothek (z. B. flag-icons), Ländergrenzen aus Natural Earth, eigene Liste mit Schwierigkeiten.
 
 ## Entscheidungen des Nutzers vom 2026-12-21 (verbindlich, gehen vor ältere Aussagen)

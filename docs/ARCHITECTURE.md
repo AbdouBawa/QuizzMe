@@ -7,7 +7,7 @@ Stand: 2026-12-21, nach den Entscheidungen des Nutzers: Monorepo mit npm workspa
 1. QuizzMe ist ein **Monorepo** (npm workspaces): eine Next.js-App in `apps/web`, das Convex-Backend in `packages/backend` und kleine Pakete für Logik, Daten, Quizze und Oberfläche unter `packages/`.
 2. Die App läuft im Browser, ist als PWA installierbar und wird später mit Capacitor als iOS- und Android-App verpackt. Es gibt nur Web-Code, der auf kleinen Bildschirmen gut funktioniert.
 3. **Convex ist das Backend**: Datenbank, Server-Funktionen, Live-Abfragen, Zeitplaner (Scheduler) und Anmeldung (Convex Auth, Gast zuerst). Es gibt **keinen eigenen Spielserver** und keine Route Handlers fürs Duell.
-4. Im Duell ist **der Server maßgeblich**: Convex-Mutations bauen die Runde, messen die Zeit mit der Serveruhr, prüfen Antworten und vergeben Punkte. Der Scheduler schließt jede Frage pünktlich. Die Lösung verlässt den Server erst nach dem Ende der Frage.
+4. Im Duell ist **der Server maßgeblich**: Convex-Mutations bauen die Fragen des Duells, messen die Zeit mit der Serveruhr, prüfen Antworten und vergeben Punkte. Der Scheduler schließt jede Runde (eine Frage im Duell, siehe `docs/GLOSSARY.md`) pünktlich. Die Lösung verlässt den Server erst nach dem Ende der Runde.
 5. Die **Spiellogik** liegt in `packages/quiz-core` **ohne React, ohne Browser-APIs und ohne Convex**. Dieselbe Logik läuft in Convex (Duell) und im Browser (Lernmodus).
 6. **Jedes Quiz ist ein eigenes Paket** (`packages/quizzes/flags`, `…/map`) mit zwei getrennten Einstiegen: Logik (für Server und Browser) und Ansicht (nur Browser).
 7. **Deploy ist einfach:** `git push` → Vercel baut `apps/web` und ruft dabei `npx convex deploy` auf. Das passiert erst mit dem Nutzer; bis dahin läuft alles lokal ohne Account.
@@ -38,14 +38,14 @@ QuizzMe/
       convex/
         schema.ts               Tabellen: duels, rounds, answers, players, progress, …
         duels.ts                öffentliche Queries und Mutations fürs Duell
-        rounds.ts               interne Funktionen: Frage starten, Frage schließen (Scheduler)
+        rounds.ts               interne Funktionen: Runde starten, Runde schließen (Scheduler)
         auth.ts                 Convex Auth (anonymer Gast, später Konto)
         _generated/             von Convex erzeugt, wird committet
       tests/                    Vitest mit convex-test (läuft ohne Backend-Prozess)
     quiz-core/                  @quizzme/quiz-core: reine Logik
       src/
         model/                  Typen: Item, Schwierigkeit, Frage, öffentliche Frage, Antwortart, Mix
-        round/                  Runde bauen (fester Mix, z. B. 40/30/30), Antwortoptionen ziehen
+        questions/              Fragen fürs Duell bauen (fester Mix, z. B. 40/30/30), Antwortoptionen ziehen
         answer/                 Antwort prüfen: Akzente, Groß/klein, Tippfehler, Aliase
         scoring/                500 Punkte + bis zu 500 Zeitbonus
         duel/                   Duell-Zustandsautomat (Phasen, Deadlines) als reine Funktionen
@@ -99,6 +99,8 @@ ui, config ──► nichts aus dem Projekt
 
 ## Die Quiz-Schnittstelle
 
+Begriffe wie in `docs/GLOSSARY.md`: Eine **Runde** ist eine Frage im Duell (Start, Deadline, Antworten, Punkte).
+
 Logik und Ansicht sind getrennt, weil der Server nur die Logik braucht und die Lösung nie zum Client darf.
 
 ```ts
@@ -106,8 +108,8 @@ Logik und Ansicht sind getrennt, weil der Server nur die Logik braucht und die L
 interface QuizDefinition<TItem extends QuizItem = QuizItem> {
   id: string                                       // "flags", "map", …
   items: readonly TItem[]                          // alle Länder mit Schwierigkeit
-  answerMode(level: Difficulty): AnswerMode        // leicht: 4 Optionen, mittel: 3, schwer: tippen (konfigurierbar)
-  buildRound(config: RoundConfig, rng: Rng): Question[]
+  answerMode(level: Level): AnswerMode             // leicht: 4 Optionen, mittel: 3, schwer: tippen (konfigurierbar)
+  buildQuestions(config: QuestionConfig, rng: Rng): Question[]
   check(question: Question, answer: Answer, locale: string): boolean
 }
 
@@ -118,7 +120,7 @@ interface QuizView {
 }
 ```
 
-- `Question` enthält die richtige Antwort, `PublicQuestion` nicht. Im Duell bekommt der Client nur `PublicQuestion`, die Lösung erst nach dem Ende der Frage.
+- `Question` enthält die richtige Antwort, `PublicQuestion` nicht. Im Duell bekommt der Client nur `PublicQuestion`, die Lösung erst nach dem Ende der Runde.
 - Quiz (Inhalt) und Modus (Duell, Lernen, später Blitz und Tagesquiz) sind getrennt: Ein Modus arbeitet mit jeder `QuizDefinition`.
 - Zufall (`Rng`) und Uhr (`Clock`) werden hineingegeben: Tests sind wiederholbar, im Duell bestimmt der Server die Zeit.
 
@@ -133,15 +135,15 @@ Spieler B ─┘   useMutation          │ Mutations: anlegen, beitreten, antwo
                                     └─────────────────────────────────────────────┘
 ```
 
-1. **Anlegen:** A ruft die Mutation `duels.create` auf. Der Server baut mit `quiz-core` die ganze Runde (Fragen mit Lösung), speichert sie und gibt einen Code zurück (`/d/K7P2`).
-2. **Beitreten:** B öffnet den Link und ruft `duels.join` auf. Sind beide da, setzt der Server Startzeit und Deadline der ersten Frage (`Date.now()` in einer Mutation ist die Serverzeit) und plant mit `ctx.scheduler.runAt(deadline, internal.rounds.close, …)` das Ende.
+1. **Anlegen:** A ruft die Mutation `duels.create` auf. Der Server baut mit `quiz-core` alle Fragen des Duells (mit Lösung), speichert sie und gibt einen Code zurück (`/d/K7P2`).
+2. **Beitreten:** B öffnet den Link und ruft `duels.join` auf. Sind beide da, setzt der Server Startzeit und Deadline der ersten Runde (`Date.now()` in einer Mutation ist die Serverzeit) und plant mit `ctx.scheduler.runAt(deadline, internal.rounds.close, …)` das Ende.
 3. **Live-Ansicht:** Beide Clients hängen an einer Query `duels.view`. Sie gibt nur `PublicQuestion` zurück und aktualisiert sich bei jeder Änderung von selbst. Es gibt kein Polling und keinen eigenen Realtime-Kanal.
 4. **Antworten:** `duels.answer` prüft mit `check`, misst die Zeit mit der Serveruhr und vergibt 500 Punkte plus bis zu 500 Zeitbonus. Antworten nach der Deadline zählen nicht.
-5. **Schließen:** Eine Frage schließt, wenn beide geantwortet haben (sofort in der Mutation) oder wenn der Scheduler zur Deadline läuft. Mutations laufen transaktional, deshalb kann eine Frage nicht doppelt geschlossen werden. Erst eine geschlossene Frage zeigt in `duels.view` Lösung und Punkte. Danach startet die nächste Frage.
+5. **Schließen:** Eine Runde schließt, wenn beide geantwortet haben (sofort in der Mutation) oder wenn der Scheduler zur Deadline läuft. Mutations laufen transaktional, deshalb kann eine Runde nicht doppelt geschlossen werden. Erst eine geschlossene Runde zeigt in `duels.view` Lösung und Punkte. Danach startet die nächste Runde.
 
-**Sicherheitsregel:** Keine öffentliche Query gibt eine Lösung oder `Question` einer offenen Frage zurück. Jede öffentliche Funktion prüft selbst, wer aufruft und ob er zum Duell gehört (bei Bedarf mit `convex-helpers`). Rechenintensive oder geheime Schritte laufen als `internal`-Funktionen.
+**Sicherheitsregel:** Keine öffentliche Query gibt eine Lösung oder `Question` einer offenen Runde zurück. Jede öffentliche Funktion prüft selbst, wer aufruft und ob er zum Duell gehört (bei Bedarf mit `convex-helpers`). Rechenintensive oder geheime Schritte laufen als `internal`-Funktionen.
 
-Der Zustandsautomat (Phasen, Deadlines, wann schließt eine Frage) ist eine reine Funktion in `quiz-core/src/duel` und wird ohne Convex getestet. Die Convex-Funktionen werden mit `convex-test` und Vitest getestet, ebenfalls ohne laufendes Backend.
+Der Zustandsautomat (Phasen, Deadlines, wann schließt eine Runde) ist eine reine Funktion in `quiz-core/src/duel` und wird ohne Convex getestet. Die Convex-Funktionen werden mit `convex-test` und Vitest getestet, ebenfalls ohne laufendes Backend.
 
 ## Was die Interfaces („Ports“) jetzt noch abdecken
 
@@ -149,7 +151,7 @@ Convex übernimmt Speichern, Live-Updates und die Serverzeit. Eigene Interfaces 
 
 | Port (in `quiz-core/src/ports`) | Wofür | Umsetzungen |
 |---|---|---|
-| `Rng` | Zufall beim Rundenbau | Server: aus einem Seed pro Duell; Tests: fester Seed |
+| `Rng` | Zufall beim Bauen der Fragen | Server: aus einem Seed pro Duell; Tests: fester Seed |
 | `Clock` | aktuelle Zeit für die reine Logik | Convex-Mutation: `Date.now()` (Serverzeit); Tests: Testuhr |
 | `ProgressStore` | Lernstand und Fehler aus Duellen | Gast ohne Verbindung: `localStorage`; mit Konto: Convex |
 
