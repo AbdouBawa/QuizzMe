@@ -34,6 +34,6 @@ Tickets T1–T8 in `docs/TICKETS.md`, der Reihe nach. T5 beginnt erst, wenn T4 (
 
 Beantwortet am 2026-12-21, siehe `docs/HANDOVER.md`, Abschnitt „Entscheidungen des Nutzers“: Monorepo mit npm workspaces, Vitest, TypeScript 7 (TS 6 nur fürs Linting), ESLint 9 plus oxlint als Vorab-Check, privates GitHub-Repo.
 
-Noch offen: **Backend** (Supabase, Convex oder Firebase), Bewertung in `docs/research/backend-choice.md`. Die Entscheidung fällt vor T8.
+**Backend entschieden: Convex** (Nutzer, 2026-12-21). Supabase-Erwähnungen in ARCHITECTURE und TICKETS beim ersten Ticket umstellen.
 
-**Nächster Schritt:** T1. Zuerst `docs/ARCHITECTURE.md` auf das Monorepo umschreiben, dann das Gerüst bauen.
+**Nächster Schritt:** T1. Zuerst `docs/ARCHITECTURE.md` auf Monorepo und Convex umschreiben, dann das Gerüst bauen.
