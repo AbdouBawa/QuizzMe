@@ -58,11 +58,13 @@ QuizzMe/
     ui/                         @quizzme/ui: DIE eine Wrapper-Schicht über MUI
       src/theme/                M3-Expressive-Theme: Farben, Formen, Schrift, Bewegung
       src/components/           Expressive-Formen, Pillen-Buttons, …
-    config/                     @quizzme/config: geteilte tsconfig, ESLint- und Vitest-Basis
+    config/                     @quizzme/config: geteilte tsconfig und die ESLint-Konfiguration (eslint/), Tests der Lint-Regeln (tests/)
   docs/                         Übergabe, Fortschritt, Architektur, Tickets, Recherche
   scripts/                      typecheck.mjs (TS 7 für alle Pakete), convex-local.mjs (lokales Convex ohne Account); später Hook-Skripte
   .claude/                      Claude-Code-Setup
-  eslint.config.mjs, vitest.config.ts, tsconfig.json   Root: eine ESLint-Konfiguration, Vitest-Projekte, Typprüfung der Root-Skripte
+  eslint.config.mjs, vitest.config.ts, tsconfig.json   Root: ruft die ESLint-Konfiguration aus @quizzme/config auf, Vitest-Projekte, Typprüfung der Root-Skripte
+  .oxlintrc.json                oxlint-Regeln und die gemeinsame Ignore-Liste beider Linter
+  .husky/pre-commit             Typecheck + lint-staged vor jedem Commit
   .local/                       (ignoriert) lokale Laufzeitdaten, z. B. das lokale Convex-Backend
 ```
 
@@ -201,14 +203,14 @@ Mit `npm view` geprüft am 2026-12-21.
 | Backend | **Convex** 1.52, Convex Auth 2.1, `convex-helpers`, Tests mit `convex-test` | Entscheidung des Nutzers. Live-Abfragen, transaktionale Mutations und Scheduler passen genau zum Duell. |
 | Sprache | **TypeScript 7.1** (Go-Compiler) für `npm run typecheck`, `strict` | Entscheidung des Nutzers: das neueste TypeScript. |
 | Zweites TypeScript | **TypeScript 6.0.3 unter dem Namen `typescript`**, TS 7 als npm-Alias `typescript-7` | `typescript-eslint` 8.76 und `eslint-config-next` 16.5 verlangen `typescript <6.1`, und das Paket `typescript@7` bietet die alte Programmier-Schnittstelle nicht mehr an. Werkzeuge, die TypeScript als Bibliothek laden (ESLint, die Typprüfung in `next build`, `convex codegen`), bekommen deshalb TS 6. Das Typecheck-Skript `scripts/typecheck.mjs` ruft TS 7 ausdrücklich auf: erst `next typegen` für `apps/web` (erzeugt `next-env.d.ts` und die Routen-Typen, ohne zu bauen), dann `tsc -p` für das Root und jedes Paket mit `tsconfig.json`. Alle Pakete erben von `packages/config/tsconfig.base.json` (nur Optionen, die TS 6 und TS 7 beide kennen: kein `baseUrl`, `moduleResolution: bundler`, `types` ausdrücklich). `npm install` läuft damit ohne `--legacy-peer-deps` (geprüft). Sobald `typescript-eslint` TS 7 unterstützt, fällt TS 6 weg. |
-| Linter | **ESLint 9** (flat config, bewusst nicht 10) + typescript-eslint `strictTypeChecked` + `eslint-config-next`; **oxlint** als schneller Vorab-Check mit `eslint-plugin-oxlint` | ESLint ist der Schiedsrichter, weil nur er `linterOptions.noInlineConfig` kennt. ESLint 10 geht noch nicht, weil `eslint-plugin-react`, `jsx-a11y` und `unicorn` ≥66 noch nicht freigegeben sind. oxlint macht den Hook nach jeder Änderung schnell. Wird die Kombination zu kompliziert, bleibt nur ESLint 9 (dann in PROGRESS begründen). |
+| Linter | **ESLint 9** (flat config, bewusst nicht 10) + typescript-eslint `strictTypeChecked` + `eslint-config-next`; **oxlint** als schneller Vorab-Check mit `eslint-plugin-oxlint` | ESLint ist der Schiedsrichter, weil nur er `linterOptions.noInlineConfig` kennt. ESLint 10 geht noch nicht, weil `eslint-plugin-react`, `jsx-a11y` und `unicorn` ≥66 noch nicht freigegeben sind. oxlint macht den Hook nach jeder Änderung schnell. Wird die Kombination zu kompliziert, bleibt nur ESLint 9 (dann in PROGRESS begründen). Umsetzung (T2): Die Regeln liegen in `packages/config/eslint/` (`@quizzme/config/eslint`), das Root-`eslint.config.mjs` ruft nur `createEslintConfig` auf. `npm run lint` = `next typegen` (Routen- und `next/root-params`-Typen) + oxlint + ESLint; `npm run lint:fast` = nur oxlint. Siehe ADR-0009 (Grenzen) und ADR-0010 (oxlint). |
 | Tests | **Vitest** | Entscheidung des Nutzers. ESM und TypeScript ohne Zusatz, eine Konfiguration pro Paket. |
 | UI | MUI 9 + `@mui/material-nextjs` | HANDOVER. Abdeckung von M3 Expressive: `docs/research/m3-expressive-mui.md`. |
 | Sprachen | `next-intl` 4 | Routing `/de`, `/en`, Server- und Client-Komponenten. |
 | Flaggen | `flag-icons` (MIT) | SVGs aller Länder, offline. |
 | Karte | `world-atlas` (Natural Earth) + `d3-geo` | Grenzen ohne Kartendienst und ohne Key. |
 | Node | 22 oder neuer (`.nvmrc`) | Convex verlangt Node ≥ 22. |
-| Qualität | Prettier, husky + lint-staged, Claude-Code-Hooks | Plus Sperren gegen das Umgehen (HANDOVER). |
+| Qualität | Prettier, husky + lint-staged, Claude-Code-Hooks | Plus Sperren gegen das Umgehen (HANDOVER). Pre-commit: `npm run typecheck`, dann lint-staged (Prettier, oxlint, ESLint auf den geänderten Dateien). |
 
 ## Grenzen, die der Linter prüft
 
@@ -220,6 +222,9 @@ Mit `npm view` geprüft am 2026-12-21.
 - Farben nur aus dem Theme: keine Hex-Farben außerhalb von `packages/ui/src/theme/`.
 - Features importieren keine anderen Features.
 - Kein Text direkt im JSX, Dateinamen in kebab-case (außer Next- und Convex-Konventionen wie `page.tsx` und `_generated`), Größen- und Komplexitätsgrenzen wie in der Lernplattform.
+- Innerhalb eines Features nur `./` für Nachbardateien, sonst der `@/`-Alias (keine relativen Importe nach oben).
+
+Umsetzung (T2, ADR-0009): eine zusammengeführte Import-Sperre pro Bereich (`packages/config/eslint/boundaries.mjs`), `import-x` für Zirkelbezüge und relative Pfade in andere Pakete, `no-restricted-globals` für Browser-Objekte, `no-restricted-syntax` für Hex-Farben, `eslint-plugin-check-file` für Dateinamen, `eslint-plugin-i18next` für Text im JSX. Größen: 250 Zeilen pro Datei, 80 pro Funktion (ohne Leer- und Kommentarzeilen), Komplexität 12. Keine Inline-Abschaltung (`noInlineConfig`), Kommentare wie `eslint-disable`/`oxlint-disable` sind selbst Fehler, `@ts-ignore`/`@ts-nocheck` verboten, `@ts-expect-error` nur mit Begründung. `packages/config/tests/` prüft das mit absichtlichen Verstößen.
 
 ## Vergleich mit der Lernplattform
 
@@ -231,7 +236,7 @@ Mit `npm view` geprüft am 2026-12-21.
 | Feature-Ordner | `src/features/<funktion>/` (Bulletproof React) | gleich, in `apps/web` | Bewährt, der Nutzer kennt es. |
 | UI-Bibliothek | shadcn/ui + Tailwind + Radix | MUI mit eigenem Theme | Vorgabe M3 Expressive. |
 | Eigenbau-Sperre | Radix nur über `components/ui` | MUI nur über `@quizzme/ui`, keine Hex-Farben außerhalb des Themes | Gleiches Prinzip: eine freigegebene Schicht. |
-| Linter | oxlint (TS 7) | ESLint 9 als Schiedsrichter + oxlint als Vorab-Check | `noInlineConfig` ist Pflicht und geht nur mit ESLint. |
+| Linter | oxlint (TS 7) | ESLint 9 als Schiedsrichter + oxlint als Vorab-Check (ADR-0010) | `noInlineConfig` ist Pflicht und geht nur mit ESLint. |
 | TypeScript | 7 | 7 für den Typecheck, 6 nur als Bibliothek fürs Linting | Siehe Tabelle oben. |
 | Tests | Jest in `tests/<feature>/` | Vitest in `tests/` je Paket | Entscheidung des Nutzers, Ordner-Konvention übernommen. |
 | Texte | Deutsch in `<funktion>-texts.ts` | `messages/de.json` + `en.json` | Zwei Sprachen sind Pflicht. |

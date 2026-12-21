@@ -14,21 +14,35 @@
     "dev": "npm run dev -w @quizzme/web",
     "build": "npm run build -w @quizzme/web",
     "start": "npm run start -w @quizzme/web",
-    "lint": "eslint . --max-warnings 0",
+    "typegen": "npm run typegen -w @quizzme/web --silent",
+    "lint": "npm run typegen && npm run lint:fast && eslint . --max-warnings 0",
+    "lint:fast": "oxlint --deny-warnings",
     "typecheck": "node scripts/typecheck.mjs",
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "backend:dev": "npm run dev -w @quizzme/backend"
+    "backend:dev": "npm run dev -w @quizzme/backend",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@types/node": "^22.19.0",
     "eslint": "^9.39.0",
     "eslint-config-next": "16.5.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "oxlint": "1.98.0",
     "prettier": "^3.6.0",
     "typescript": "6.0.3",
     "typescript-7": "npm:typescript@7.1.2",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}": [
+      "prettier --write",
+      "oxlint --deny-warnings",
+      "eslint --max-warnings 0 --no-warn-ignored"
+    ],
+    "*.{json,md,yml,yaml,css}": "prettier --write --ignore-unknown"
   }
 }

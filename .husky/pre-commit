@@ -1,0 +1,3 @@
+# Typecheck first: it also runs next typegen, which the lint of apps/web needs.
+npm run typecheck
+npx lint-staged

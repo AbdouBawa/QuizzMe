@@ -21,11 +21,27 @@ Stand: 2026-12-21
   - Prettier, `.editorconfig`, `.nvmrc` (22).
   - Geprüft mit `rm -rf node_modules && npm ci`, danach `lint`, `typecheck`, `test`, `build` und `format:check` grün, `next start` liefert `/de` und `/en`.
 
+- **T2 Linting und Regeln** ✅ (2026-12-21):
+  - ESLint-Konfiguration liegt in `packages/config/eslint/` (`@quizzme/config/eslint`), das Root-`eslint.config.mjs` ruft nur `createEslintConfig` auf. Inhalt: typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` (projectService), `eslint-config-next` (core-web-vitals + typescript, nur `apps/web`), react-hooks und jsx-a11y für alle UI-Dateien (auch `packages/ui`, Quiz-Ansichten), `i18next/no-literal-string` (Text im JSX), `noInlineConfig` + `reportUnusedDisableDirectives: "error"`, `--max-warnings 0`, `ban-ts-comment` streng, `no-warning-comments` gegen `eslint-disable`/`oxlint-disable`, `max-lines` 250, `max-lines-per-function` 80, `complexity` 12, kebab-case über `eslint-plugin-check-file`.
+  - Paketgrenzen (ADR-0009): eine zusammengeführte `no-restricted-imports`-Regel pro Bereich, `import-x/no-cycle` und `no-relative-packages`, Browser-Objekte gesperrt in Logik und Backend, Hex-Farben nur im Theme, Feature-Querimporte und `../` in Features gesperrt.
+  - oxlint 1.98 als Vorab-Check (ADR-0010): `npm run lint:fast`. `npm run lint` = `next typegen` + oxlint + ESLint.
+  - Tests in `packages/config/tests/` (53 Tests insgesamt im Repo): Wächter-Regeln in der fertigen Konfiguration auf „error“, keine strenge typescript-eslint-Regel geht verloren, jede Abschalt-Kommentarform scheitert, jede Grenze mit absichtlichem Verstoß (React/Convex in `quiz-core`, `document` in Quiz-Logik, Wert- vs. Typ-Import `geo-data → quiz-core`, `/view` im Backend, MUI und `convex/react` in einem Feature, Querimport, Hex-Farbe, Text im JSX, Zirkelbezug über Fixture).
+  - husky + lint-staged: `prepare: husky` (setzt nur `core.hooksPath` in der lokalen `.git/config`), `.husky/pre-commit` = `npm run typecheck`, dann `npx lint-staged` (Prettier, oxlint, ESLint auf geänderten Dateien).
+  - Code angepasst statt Regeln gelockert: next-intl auf `next/root-params` umgestellt (`requestLocale` und `setRequestLocale` sind veraltet), Seiten bleiben statisch (SSG). Schriftbreite im Theme über `fontVariationSettings: "wdth"` statt des veralteten `fontStretch`. `interface` statt `type` im Layout, `toSorted()` im Nachrichten-Test, JSON-Typen in `scripts/typecheck.mjs`.
+
 ## In Arbeit
 
-- Nichts. Nächstes Ticket: T2 (Linting und Regeln).
+- Nichts. Nächstes Ticket: T3 (KI-Setup und Hooks).
 
 ## Hinweise für die nächste Sitzung
+
+- **Aus T2:**
+  - `npm run lint` braucht die von `next typegen` erzeugten Typen (`apps/web/.next/types/root-params.d.ts`), sonst ist `next/root-params` untypisiert. Deshalb ruft `lint` zuerst `npm run typegen` auf und der Pre-commit-Hook zuerst `typecheck`. Der T3-Hook nach jeder Änderung muss das auch beachten (oder `.next/types` liegt schon vor).
+  - Der TypeScript-Projektdienst von typescript-eslint merkt sich den zuletzt gesehenen Text einer Datei. Die Lint-Tests linten Beispielcode unter echten Pfaden und linten danach den echten Inhalt erneut (`lintAs` in `packages/config/tests/lint-helpers.ts`).
+  - `eslint-config-next` liefert eine eigene, umhüllte Kopie von `jsx-a11y`. Für `packages/ui` und Quiz-Ansichten nimmt `react.mjs` deshalb die Plugin-Objekte aus `eslint-config-next`, sonst meldet ESLint „Cannot redefine plugin“.
+  - `import-x` braucht die Einstellungen `import-x/extensions` und `import-x/parsers` aus seiner TypeScript-Vorlage, sonst findet `no-cycle` in `.ts`-Dateien nichts. Der Fixture-Test fängt das ab.
+  - Für T3/T4: Wächter-Ausnahmen (Inhalts-Blocker) brauchen auch `packages/config/tests/` (die Tests enthalten absichtlich `eslint-disable`, `@ts-ignore` usw. als Text) und `packages/config/eslint/base.mjs` (Liste der verbotenen Kommentare). Außerdem `.oxlintrc.json` und `packages/config/eslint/**` als Lint-Konfiguration vor Lockerung schützen.
+  - `oxlint` und `eslint-plugin-oxlint` sind beide fest auf 1.98.0 und nur gemeinsam zu heben.
 
 - **Abweichungen vom Plan in T1:**
   - `docs/` steht in `.prettierignore`. Sonst würde `npm run format` alle Dokumente (Tabellen) umformatieren. Markdown-Lint für `docs/` kommt mit T3.

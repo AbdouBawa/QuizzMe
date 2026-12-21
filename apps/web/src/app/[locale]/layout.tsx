@@ -2,7 +2,7 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { QuizzMeThemeProvider } from "@quizzme/ui";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Roboto_Flex } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -15,10 +15,10 @@ const robotoFlex = Roboto_Flex({
   display: "swap",
 });
 
-type LocaleLayoutProps = {
+interface LocaleLayoutProps {
   children: ReactNode;
   params: Promise<{ locale: string }>;
-};
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -36,7 +36,6 @@ export async function generateMetadata({
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
 
   return (
     <html lang={locale} className={robotoFlex.variable}>

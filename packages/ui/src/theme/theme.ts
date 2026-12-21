@@ -18,8 +18,9 @@ export const theme = createTheme({
   shape: { borderRadius: 16 },
   typography: {
     fontFamily,
-    h1: { fontWeight: 900, fontStretch: "125%" },
-    h2: { fontWeight: 800, fontStretch: "115%" },
+    // Width via the variable-font axis: font-stretch is deprecated (renamed font-width in CSS Fonts 4).
+    h1: { fontWeight: 900, fontVariationSettings: '"wdth" 125' },
+    h2: { fontWeight: 800, fontVariationSettings: '"wdth" 115' },
     button: { fontWeight: 700, textTransform: "none" },
   },
   transitions: { easing: { easeOut: springEasing } },

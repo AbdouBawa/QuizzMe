@@ -12,6 +12,6 @@ function keyPaths(value: unknown, prefix = ""): string[] {
 
 describe("messages", () => {
   test("de.json and en.json have the same keys", () => {
-    expect(keyPaths(en).sort()).toEqual(keyPaths(de).sort());
+    expect(keyPaths(en).toSorted()).toEqual(keyPaths(de).toSorted());
   });
 });
