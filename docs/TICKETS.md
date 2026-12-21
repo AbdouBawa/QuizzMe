@@ -3,7 +3,7 @@
 Status: ⬜ offen · 🔄 in Arbeit · ✅ fertig. Fertig heißt: `npm run lint`, `npm run typecheck`, `npm test` und `npm run build` sind grün (im Repo-Root, für alle Pakete), `docs/PROGRESS.md` ist aktuell, committet und gepusht (kein Force-Push).
 Ablauf je Ticket: Subagent (sonnet oder opus, effort medium) liefert erst einen kurzen Plan → Advisor-Review → derselbe Agent setzt um.
 
-## T1 Repo-Gerüst 🔄
+## T1 Repo-Gerüst ✅
 Monorepo mit npm workspaces laut `docs/ARCHITECTURE.md` (`apps/*`, `packages/*`, `packages/quizzes/*`), Paketnamen `@quizzme/*`, Pakete als TS-Quellcode, jedes Paket mit README in einem Satz. `apps/web`: Next.js 16 (App Router, `src/`), MUI + `@mui/material-nextjs`, `next-intl` mit `/de` und `/en` und Sprachschalter, Startseite mit „QuizzMe“ und übersetztem Begrüßungstext. `packages/ui`: Theme (Farben aus HANDOVER, Roboto Flex über `next/font` in der App). `packages/backend`: Convex mit Platzhalter-Schema, einer Beispiel-Query, Test mit `convex-test`, `convex/_generated` committet, Skript `backend:dev` (lokal ohne Account, `HOME` in `.local/`). Übrige Pakete (`quiz-core`, `geo-data`, `quizzes/flags`, `quizzes/map`, `config`) nur mit Platzhaltern, Fachlogik kommt in T5. TypeScript 7 für `typecheck`, TS 6.0.3 als `typescript` für Werkzeuge. Vitest, Prettier, `.editorconfig`, `.nvmrc`. Grundlegende ESLint-9-Konfiguration, damit `lint` existiert und grün ist (die vollen Regeln kommen in T2). Skripte im Root: `dev`, `build`, `start`, `lint`, `typecheck`, `test`, `format`, `backend:dev`. `npm run build` läuft ohne Keys und ohne Accounts.
 
 ## T2 Linting und Regeln ⬜

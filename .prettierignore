@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.local/
+.convex/
+**/_generated/**
+# Docs keep their hand-written layout; Markdown lint for docs/ comes with T3.
+docs/
+package-lock.json
+packages/backend/AGENTS.md
+packages/backend/CLAUDE.md

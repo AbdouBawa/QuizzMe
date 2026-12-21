@@ -1,0 +1,13 @@
+{
+  "name": "@quizzme/quiz-flags",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/logic/index.ts",
+    "./view": "./src/view/index.ts"
+  },
+  "devDependencies": {
+    "@quizzme/config": "*"
+  }
+}

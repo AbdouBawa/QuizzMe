@@ -29,7 +29,8 @@ QuizzMe/
         features/               fachliche Bereiche der Oberfläche, je ein Ordner
           home/  duel-setup/  duel/  result/  learn/  settings/
         convex/                 Convex-Client und Provider (die einzige Stelle, die die Convex-URL kennt)
-        i18n/                   next-intl: routing.ts, request.ts, Navigation
+        i18n/                   next-intl: routing.ts, request.ts, navigation.ts
+        proxy.ts                Sprachwahl beim ersten Besuch (Next 16: „Proxy“, früher Middleware)
       messages/                 de.json, en.json (alle Texte der Oberfläche)
       tests/                    Vitest für die App
   packages/
@@ -59,7 +60,9 @@ QuizzMe/
       src/components/           Expressive-Formen, Pillen-Buttons, …
     config/                     @quizzme/config: geteilte tsconfig, ESLint- und Vitest-Basis
   docs/                         Übergabe, Fortschritt, Architektur, Tickets, Recherche
-  .claude/  scripts/            Claude-Code-Setup und Hook-Skripte
+  scripts/                      typecheck.mjs (TS 7 für alle Pakete), convex-local.mjs (lokales Convex ohne Account); später Hook-Skripte
+  .claude/                      Claude-Code-Setup
+  eslint.config.mjs, vitest.config.ts, tsconfig.json   Root: eine ESLint-Konfiguration, Vitest-Projekte, Typprüfung der Root-Skripte
   .local/                       (ignoriert) lokale Laufzeitdaten, z. B. das lokale Convex-Backend
 ```
 
@@ -157,7 +160,9 @@ Gast und Konto laufen über **Convex Auth**: Der Gast bekommt einen anonymen Nut
 - **Tests** (Logik und Convex-Funktionen) laufen ganz ohne Backend: Vitest plus `convex-test`.
 - **Lokales Convex-Backend:** `CONVEX_AGENT_MODE=anonymous npx convex dev` startet ein lokales Backend ohne Account (geprüft mit Convex 1.52 am 2026-12-21: Port 3210, schreibt `.env.local` mit `CONVEX_URL`). Es lädt ein Programm von etwa 170 MB nach `~/.cache/convex`. Weil nichts außerhalb des Projekts geändert werden darf, setzt das Skript `npm run backend:dev` dafür `HOME` auf den ignorierten Ordner `.local/convex-home/`. Ob das Programm stattdessen normal im Benutzerordner liegen darf, entscheidet der Nutzer (Offene Frage in `docs/PROGRESS.md`).
 - **`npm run build` braucht keine Keys:** Der Ordner `convex/_generated` wird committet. Die Web-App liest die Convex-URL nur im Convex-Provider. Fehlt sie beim Build, bricht der Build nicht ab.
-- Achtung: `convex dev` legt im Paketordner `CLAUDE.md` und `AGENTS.md` mit Convex-Hinweisen an. Sie bleiben in `packages/backend` und verweisen auf die Convex-Doku in `node_modules`.
+- Achtung: `convex dev` legt im Paketordner `CLAUDE.md` und `AGENTS.md` mit Convex-Hinweisen an. Sie bleiben in `packages/backend` und verweisen auf die Convex-Doku in `node_modules`. `convex dev` schreibt dort außerdem `.gitignore` (mit `.env.local`), `.env.local` (lokale URL) und den Ordner `.convex/` (lokale Daten). Beide sind ignoriert; `convex dev` legt die Dateien bei jedem Lauf wieder an.
+- Stand T1: Die Web-App spricht Convex noch nicht an. Den Convex-Provider in `apps/web/src/convex/` gibt es erst ab T7.
+- Die Schrift Roboto Flex kommt über `next/font/google`. `next build` lädt sie beim Bauen einmal herunter, braucht dafür also Internet (Vercel hat das).
 
 ## Deploy (später, nur mit dem Nutzer)
 
@@ -179,7 +184,7 @@ Gast und Konto laufen über **Convex Auth**: Der Gast bekommt einen anonymen Nut
 ## Sprachen
 
 - Alle Texte der Oberfläche stehen in `apps/web/messages/de.json` und `en.json`. Ein Test prüft, dass beide dieselben Schlüssel haben.
-- Routen: `/de/…` und `/en/…` (`next-intl`, die Middleware wählt die Sprache beim ersten Besuch). Der Sprachschalter oben auf der Startseite und in den Einstellungen wechselt die Route.
+- Routen: `/de/…` und `/en/…` (`next-intl`; die Datei `apps/web/src/proxy.ts` wählt die Sprache beim ersten Besuch. Next.js 16 nennt die frühere „Middleware“ jetzt „Proxy“). Der Sprachschalter oben auf der Startseite und in den Einstellungen wechselt die Route.
 - Der Linter verbietet Text direkt im JSX, damit nichts unübersetzt bleibt.
 - Ländernamen kommen aus `Intl.DisplayNames` (CLDR, in Node, Convex und Browser eingebaut). Die Alias-Liste in `geo-data` ergänzt „USA“, „Holland“, „Tchad“.
 
@@ -193,7 +198,7 @@ Mit `npm view` geprüft am 2026-12-21.
 | Framework | Next.js 16.5 (App Router), React 19.3 | Entscheidung des Nutzers: einfacher Deploy, Open-Graph-Vorschau. |
 | Backend | **Convex** 1.52, Convex Auth 2.1, `convex-helpers`, Tests mit `convex-test` | Entscheidung des Nutzers. Live-Abfragen, transaktionale Mutations und Scheduler passen genau zum Duell. |
 | Sprache | **TypeScript 7.1** (Go-Compiler) für `npm run typecheck`, `strict` | Entscheidung des Nutzers: das neueste TypeScript. |
-| Zweites TypeScript | **TypeScript 6.0.3 unter dem Namen `typescript`**, TS 7 als npm-Alias `typescript-7` | `typescript-eslint` 8.76 und `eslint-config-next` 16.5 verlangen `typescript <6.1`, und das Paket `typescript@7` bietet die alte Programmier-Schnittstelle nicht mehr an. Werkzeuge, die TypeScript als Bibliothek laden (ESLint, die Typprüfung in `next build`, `convex codegen`), bekommen deshalb TS 6. Das Typecheck-Skript ruft TS 7 ausdrücklich auf. `npm install` läuft damit ohne `--legacy-peer-deps` (geprüft). Sobald `typescript-eslint` TS 7 unterstützt, fällt TS 6 weg. |
+| Zweites TypeScript | **TypeScript 6.0.3 unter dem Namen `typescript`**, TS 7 als npm-Alias `typescript-7` | `typescript-eslint` 8.76 und `eslint-config-next` 16.5 verlangen `typescript <6.1`, und das Paket `typescript@7` bietet die alte Programmier-Schnittstelle nicht mehr an. Werkzeuge, die TypeScript als Bibliothek laden (ESLint, die Typprüfung in `next build`, `convex codegen`), bekommen deshalb TS 6. Das Typecheck-Skript `scripts/typecheck.mjs` ruft TS 7 ausdrücklich auf: erst `next typegen` für `apps/web` (erzeugt `next-env.d.ts` und die Routen-Typen, ohne zu bauen), dann `tsc -p` für das Root und jedes Paket mit `tsconfig.json`. Alle Pakete erben von `packages/config/tsconfig.base.json` (nur Optionen, die TS 6 und TS 7 beide kennen: kein `baseUrl`, `moduleResolution: bundler`, `types` ausdrücklich). `npm install` läuft damit ohne `--legacy-peer-deps` (geprüft). Sobald `typescript-eslint` TS 7 unterstützt, fällt TS 6 weg. |
 | Linter | **ESLint 9** (flat config, bewusst nicht 10) + typescript-eslint `strictTypeChecked` + `eslint-config-next`; **oxlint** als schneller Vorab-Check mit `eslint-plugin-oxlint` | ESLint ist der Schiedsrichter, weil nur er `linterOptions.noInlineConfig` kennt. ESLint 10 geht noch nicht, weil `eslint-plugin-react`, `jsx-a11y` und `unicorn` ≥66 noch nicht freigegeben sind. oxlint macht den Hook nach jeder Änderung schnell. Wird die Kombination zu kompliziert, bleibt nur ESLint 9 (dann in PROGRESS begründen). |
 | Tests | **Vitest** | Entscheidung des Nutzers. ESM und TypeScript ohne Zusatz, eine Konfiguration pro Paket. |
 | UI | MUI 9 + `@mui/material-nextjs` | HANDOVER. Abdeckung von M3 Expressive: `docs/research/m3-expressive-mui.md`. |

@@ -1,0 +1,4 @@
+{
+  "extends": "@quizzme/config/tsconfig.base.json",
+  "include": ["src"]
+}

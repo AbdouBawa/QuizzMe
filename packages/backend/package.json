@@ -1,0 +1,18 @@
+{
+  "name": "@quizzme/backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../scripts/convex-local.mjs dev"
+  },
+  "dependencies": {
+    "@quizzme/quiz-core": "*",
+    "convex": "^1.52.0"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@quizzme/config": "*",
+    "convex-test": "^0.0.76"
+  }
+}

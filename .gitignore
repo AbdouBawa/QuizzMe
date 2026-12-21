@@ -10,3 +10,7 @@ coverage/
 *.log
 .vercel/
 .claude/settings.local.json
+.local/
+.convex/
+next-env.d.ts
+*.tsbuildinfo

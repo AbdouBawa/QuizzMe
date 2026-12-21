@@ -1,0 +1,14 @@
+{
+  "Metadata": {
+    "title": "QuizzMe",
+    "description": "Quiz duels about flags, maps and more."
+  },
+  "Home": {
+    "title": "QuizzMe",
+    "greeting": "Hi! Challenge your friends to a quiz duel."
+  },
+  "LanguageSwitcher": {
+    "label": "Change language",
+    "switchTo": "Deutsch"
+  }
+}
