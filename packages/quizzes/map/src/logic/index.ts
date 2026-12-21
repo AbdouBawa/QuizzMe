@@ -1,2 +1,3 @@
-// Placeholder until T8: logic entry (server and browser).
-export const MAP_QUIZ_ID = "map" as const;
+// Logic entry of the map quiz (server and browser).
+export { MAP_QUIZ_ID, isMapPrompt, mapQuiz, type MapPrompt } from "./map-quiz";
+export { EXCLUDED_FROM_MAP, MAP_SHAPE_KEYS, isOnMap, mapShapeKey } from "./map-countries";

@@ -1,6 +1,9 @@
 # @quizzme/quiz-map
 
-Das Karten-Quiz: `src/logic` (QuizDefinition, für Server und Browser, Einstieg `@quizzme/quiz-map`) und `src/view` (React, nur Browser, Einstieg `@quizzme/quiz-map/view`); bis T8 nur ein Platzhalter.
+Das Karten-Quiz: Ein Land ist auf der Weltkarte markiert, die Spielerin nennt es (Auswahl oder Eingabe).
 
-- **Exportiert:** `.` → `src/logic/index.ts`, `./view` → `src/view/index.ts`
-- **Hängt ab von:** `@quizzme/config`; später `@quizzme/quiz-core`, `@quizzme/geo-data`, `@quizzme/ui` (nur die Ansicht)
+- **Exportiert:** `.` → `src/logic/index.ts` (für Server und Browser): `MAP_QUIZ_ID`, `mapQuiz`, `MapPrompt`, `isMapPrompt`, `isOnMap`, `mapShapeKey`, `MAP_SHAPE_KEYS`, `EXCLUDED_FROM_MAP`. `./view` → `src/view/index.ts` (React, nur Browser): `MapQuestionPrompt` und `mapView` für die Registry der Duell-Ansichten.
+- **Hängt ab von:** `@quizzme/quiz-core`, `@quizzme/geo-data` (Logik), `@quizzme/ui` (Ansicht); fremd: `world-atlas` (Karte 1:50 Mio.), `topojson-client`, `d3-geo`.
+- **Frage:** Prompt ist nur `{ kind: "map", countryId }`. Gefragt werden nur Länder mit Umriss auf der Karte; Tuvalu (`TV`) ist zu klein und steht in `EXCLUDED_FROM_MAP`.
+- **Kartendaten:** `src/data/map-countries.json` ordnet jedem Land den Schlüssel seiner Form in `world-atlas/countries-50m.json` zu (ISO-Nummer, beim Kosovo der Name). Neu erzeugen mit `npm run generate -w @quizzme/quiz-map` (Skript `scripts/generate-map-ids.mjs` im Repo-Wurzelordner). Bewusst ohne Land: Somaliland, Nordzypern, Indian Ocean Ter., Siachen-Gletscher.
+- **Ansicht:** Die Karte wird erst im Browser nachgeladen (eigener Chunk, `import()`), mit `geoNaturalEarth1` projiziert und auf das größte Teilstück des Ziellands gezoomt (`zoom.ts`, 4:3, mindestens 12 % der Weltbreite). Ein Ring markiert das Land. Farben nur über Theme-Variablen (`map-colors.ts`).

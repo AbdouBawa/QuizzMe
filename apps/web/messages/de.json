@@ -10,5 +10,10 @@
   "LanguageSwitcher": {
     "label": "Sprache wechseln",
     "switchTo": "English"
+  },
+  "QuizMap": {
+    "title": "Karten-Quiz",
+    "mapLabel": "Markiertes Land auf der Weltkarte",
+    "question": "Welches Land ist markiert?"
   }
 }
