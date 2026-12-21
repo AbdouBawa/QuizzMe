@@ -1,5 +1,11 @@
 // Answer handling behind duels.submitAnswer (plain helpers, no endpoints).
-import { evaluateSubmission, scoreAnswer, shouldCloseEarly, type Answer } from "@quizzme/quiz-core";
+import {
+  PLAYERS_PER_DUEL,
+  evaluateSubmission,
+  scoreAnswer,
+  shouldCloseEarly,
+  type Answer,
+} from "@quizzme/quiz-core";
 import { ConvexError } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { MutationCtx } from "./_generated/server";
@@ -37,7 +43,7 @@ async function answerCount(ctx: MutationCtx, roundId: Id<"rounds">): Promise<num
   const answers = await ctx.db
     .query("answers")
     .withIndex("by_round_player", (q) => q.eq("roundId", roundId))
-    .take(2);
+    .take(PLAYERS_PER_DUEL);
   return answers.length;
 }
 

@@ -1,4 +1,4 @@
-import { NAME_LOCALES, type NameLocale } from "@quizzme/geo-data";
+import { getCountry, NAME_LOCALES, type NameLocale } from "@quizzme/geo-data";
 import type { NameEntry } from "@quizzme/quiz-core";
 import table from "../data/capitals.json";
 
@@ -31,9 +31,11 @@ export function parseCapitals(rows: Readonly<Record<string, RawCapital>>): Capit
   });
 }
 
-/** Capitals of all countries in @quizzme/geo-data, keyed by country id. */
+/** Capitals of all countries in @quizzme/geo-data (excluded countries are left out), by country id. */
 export const CAPITALS: ReadonlyMap<string, Capital> = new Map(
-  parseCapitals(table).map((capital) => [capital.countryId, capital]),
+  parseCapitals(table)
+    .filter((capital) => getCountry(capital.countryId) !== undefined)
+    .map((capital) => [capital.countryId, capital]),
 );
 
 function toNameLocale(locale: string): NameLocale {

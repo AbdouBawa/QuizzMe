@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 import {
-  DEFAULT_DUEL_CONFIG,
+  DUEL_CONFIG,
+  PLAYERS_PER_DUEL,
   afterClose,
-  duelConfig,
   evaluateSubmission,
   scheduleRound,
   shouldCloseEarly,
@@ -11,17 +11,12 @@ import {
 } from "../src/duel/duel-machine";
 import { createFixedClock } from "../src/ports/clock";
 
-const config = DEFAULT_DUEL_CONFIG;
+const config = DUEL_CONFIG;
 
-describe("duelConfig", () => {
-  test("defaults to 10 questions of 15 s and accepts only allowlisted values", () => {
-    expect(duelConfig({})).toEqual(DEFAULT_DUEL_CONFIG);
-    expect(duelConfig({ roundCount: 5, roundMs: 20_000 })).toMatchObject({
-      roundCount: 5,
-      roundMs: 20_000,
-    });
-    expect(() => duelConfig({ roundCount: 7 })).toThrow(RangeError);
-    expect(() => duelConfig({ roundMs: 1 })).toThrow(RangeError);
+describe("duel format", () => {
+  test("every duel has 10 questions of 15 s, 3 s reveal and 2 players", () => {
+    expect(DUEL_CONFIG).toMatchObject({ roundCount: 10, roundMs: 15_000, revealMs: 3_000 });
+    expect(PLAYERS_PER_DUEL).toBe(2);
   });
 });
 
@@ -85,7 +80,7 @@ describe("round flow", () => {
   test("closes early only when both players answered", () => {
     expect(shouldCloseEarly(0)).toBe(false);
     expect(shouldCloseEarly(1)).toBe(false);
-    expect(shouldCloseEarly(2)).toBe(true);
+    expect(shouldCloseEarly(PLAYERS_PER_DUEL)).toBe(true);
   });
 
   test("afterClose moves to the next round and finishes after the last", () => {

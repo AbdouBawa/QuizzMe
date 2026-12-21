@@ -1,16 +1,23 @@
 import { describe, expect, test } from "vitest";
-import { countries, getCountry, parseCountries } from "../src/countries";
+import { countries, EXCLUDED_COUNTRY_IDS, getCountry, parseCountries } from "../src/countries";
 import { countryName, countryNameEntries } from "../src/names";
 import de from "../src/data/names/de.json";
 import en from "../src/data/names/en.json";
 import fr from "../src/data/names/fr.json";
 
 describe("countries", () => {
-  test("197 unique countries with valid ids, levels and continents", () => {
-    expect(countries).toHaveLength(197);
-    expect(new Set(countries.map((c) => c.id)).size).toBe(197);
+  test("196 unique countries with valid ids, levels and continents", () => {
+    expect(countries).toHaveLength(196);
+    expect(new Set(countries.map((c) => c.id)).size).toBe(196);
     const regions = new Intl.DisplayNames(["en"], { type: "region", fallback: "none" });
     for (const country of countries) expect(regions.of(country.id), country.id).toBeTruthy();
+  });
+
+  test("Israel is excluded from the country list (user decision)", () => {
+    expect(EXCLUDED_COUNTRY_IDS).toEqual(["IL"]);
+    expect(getCountry("IL")).toBeUndefined();
+    expect(countries.some((c) => c.id === "IL")).toBe(false);
+    expect(countryNameEntries().some((entry) => entry.id === "IL")).toBe(false);
   });
 
   test("every level has enough countries for a duel", () => {
@@ -34,7 +41,9 @@ describe("countries", () => {
 describe("names", () => {
   test("static tables cover every country in de, en and fr", () => {
     for (const table of [de, en, fr] as Record<string, string>[]) {
-      expect(Object.keys(table).toSorted()).toEqual(countries.map((c) => c.id));
+      // The generated tables still list excluded countries; they are never read (see countries.ts).
+      const ids = Object.keys(table).filter((id) => !EXCLUDED_COUNTRY_IDS.includes(id));
+      expect(ids.toSorted()).toEqual(countries.map((c) => c.id));
     }
   });
 

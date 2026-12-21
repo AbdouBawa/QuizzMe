@@ -39,9 +39,9 @@ const modeValidator = v.union(
 );
 
 export const difficultyValidator = v.union(
-  v.literal("leicht"),
-  v.literal("mittel"),
-  v.literal("schwer"),
+  v.literal("easy"),
+  v.literal("medium"),
+  v.literal("hard"),
 );
 
 /** Level mix and answer mode per level, fixed when the duel is created. */

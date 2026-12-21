@@ -1,24 +1,27 @@
 "use client";
 
 import { useTranslations, useLocale } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getQuizEntry } from "@/features/duel/registry";
 import { ResultScreen } from "@/features/duel/result/result-screen";
 import { QuestionScreen } from "@/features/duel/question/question-screen";
 import { SetupScreen } from "@/features/duel/setup/setup-screen";
 import { DEFAULT_SETTINGS, type DuelSettings } from "@/features/duel/types";
+import { initLocalDuel } from "./local-duel-reducer";
+import {
+  browserStorage,
+  clearGame,
+  loadGame,
+  restoreLocalDuel,
+  saveGame,
+  type GameId,
+} from "./local-duel-storage";
 import { useLocalDuel } from "./use-local-duel";
 
-interface Game {
-  readonly settings: DuelSettings;
-  readonly seed: number;
-  readonly startedAt: number;
-}
-
-/** Local duel against the bot: setup → questions → result. */
+/** Local duel against the bot: setup → questions → result. A reload brings the game back. */
 export function LocalDuelPage() {
-  const [settings, setSettings] = useState<DuelSettings>(DEFAULT_SETTINGS);
-  const [game, setGame] = useState<Game | null>(null);
+  const [game, setGame] = useState<GameId | null>(() => loadGame(browserStorage())?.game ?? null);
+  const [settings, setSettings] = useState<DuelSettings>(game?.settings ?? DEFAULT_SETTINGS);
 
   const start = (chosen: DuelSettings) => {
     const now = Date.now();
@@ -38,17 +41,36 @@ export function LocalDuelPage() {
   );
 }
 
-function LocalDuel({ game, onRematch }: { game: Game; onRematch: () => void }) {
+function LocalDuel({ game, onRematch }: { game: GameId; onRematch: () => void }) {
   const t = useTranslations("Setup");
   const locale = useLocale();
   const entry = getQuizEntry(game.settings.quizId);
-  const duel = useLocalDuel({
-    definition: entry.definition,
-    settings: game.settings,
-    locale,
-    seed: game.seed,
-    now: game.startedAt,
+  const [initial] = useState(() => {
+    const saved = loadGame(browserStorage());
+    const resumable = saved?.game.seed === game.seed ? saved : null;
+    return resumable
+      ? restoreLocalDuel({
+          saved: resumable,
+          definition: entry.definition,
+          locale,
+          now: Date.now(),
+        })
+      : initLocalDuel({
+          definition: entry.definition,
+          settings: game.settings,
+          locale,
+          seed: game.seed,
+          now: game.startedAt,
+        });
   });
+  const duel = useLocalDuel(initial);
+  const { state } = duel;
+
+  // Keep the game for a reload; giving up ends it for good.
+  useEffect(() => {
+    if (state.forfeited) clearGame(browserStorage());
+    else saveGame(browserStorage(), game, state);
+  }, [game, state]);
 
   if (duel.phase === "finished" || !duel.question) {
     return (
@@ -57,7 +79,11 @@ function LocalDuel({ game, onRematch }: { game: Game; onRematch: () => void }) {
         results={duel.results}
         scores={duel.scores}
         opponentName={t("bot")}
+        forfeited={duel.forfeited}
         onRematch={onRematch}
+        onHome={() => {
+          clearGame(browserStorage());
+        }}
       />
     );
   }
@@ -74,8 +100,10 @@ function LocalDuel({ game, onRematch }: { game: Game; onRematch: () => void }) {
       own={duel.own}
       difficulty={game.settings.difficulty}
       reveal={duel.reveal}
+      revealMsLeft={duel.revealMsLeft}
       onAnswer={duel.answer}
       onNext={duel.next}
+      onForfeit={duel.forfeit}
     />
   );
 }

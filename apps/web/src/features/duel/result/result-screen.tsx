@@ -12,7 +12,11 @@ export interface ResultScreenProps {
   readonly results: readonly RoundResult[];
   readonly scores: Scores;
   readonly opponentName: string;
+  /** The player gave up: always a loss, marked as given up. */
+  readonly forfeited?: boolean;
   readonly onRematch: () => void;
+  /** Called when the player leaves for the start page. */
+  readonly onHome?: () => void;
 }
 
 type Outcome = "won" | "lost" | "draw";
@@ -67,11 +71,13 @@ export function ResultScreen({
   results,
   scores,
   opponentName,
+  forfeited = false,
   onRematch,
+  onHome,
 }: ResultScreenProps) {
   const t = useTranslations("Result");
   const q = useTranslations("Question");
-  const result = outcome(scores);
+  const result = forfeited ? "lost" : outcome(scores);
   return (
     <Container component="main" maxWidth="sm" sx={{ py: 3 }}>
       <Stack spacing={2.5}>
@@ -87,6 +93,7 @@ export function ResultScreen({
           <Typography variant="h1" sx={{ fontSize: "2.5rem" }}>
             {t(result)}
           </Typography>
+          {forfeited ? <Typography>{t("forfeited")}</Typography> : null}
           <Typography
             sx={{ fontSize: "2rem", fontWeight: 850, fontVariationSettings: '"wdth" 120' }}
           >
@@ -101,7 +108,13 @@ export function ResultScreen({
         <Button variant="contained" onClick={onRematch} sx={{ minHeight: 56, fontWeight: 800 }}>
           {t("rematch")}
         </Button>
-        <Button component={Link} href="/" variant="outlined" sx={{ minHeight: 56 }}>
+        <Button
+          component={Link}
+          href="/"
+          variant="outlined"
+          onClick={onHome}
+          sx={{ minHeight: 56 }}
+        >
           {t("home")}
         </Button>
       </Stack>

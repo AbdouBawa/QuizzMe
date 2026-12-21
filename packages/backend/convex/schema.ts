@@ -10,9 +10,6 @@ import {
 } from "./validators";
 
 export default defineSchema({
-  examples: defineTable({
-    text: v.string(),
-  }),
   /** A guest, identified by the SHA-256 hash of a secret token kept in the browser (ADR-0014). */
   players: defineTable({
     tokenHash: v.string(),

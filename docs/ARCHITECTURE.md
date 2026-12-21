@@ -161,7 +161,7 @@ Convex übernimmt Speichern, Live-Updates und die Serverzeit. Eigene Interfaces 
 | `Clock` | aktuelle Zeit für die reine Logik | Convex-Mutation: `Date.now()` (Serverzeit); Tests: Testuhr |
 | `ProgressStore` | Lernstand und Fehler aus Duellen | Gast ohne Verbindung: `localStorage`; mit Konto: Convex |
 
-Gast und Konto laufen über **Convex Auth**: Der Gast bekommt einen anonymen Nutzer, der später zum Konto wird und den Fortschritt behält.
+Gäste bekommen ein eigenes Gast-Token (ADR-0014), weil Convex Auth 2.1 keinen anonymen Gast mehr kennt. Konten kommen später.
 
 ## Lokal arbeiten ohne Account
 
@@ -229,6 +229,21 @@ Mit `npm view` geprüft am 2026-12-21.
 - Innerhalb eines Features nur `./` für Nachbardateien, sonst der `@/`-Alias (keine relativen Importe nach oben).
 
 Umsetzung (T2, ADR-0009): eine zusammengeführte Import-Sperre pro Bereich (`packages/config/eslint/boundaries.mjs`), `import-x` für Zirkelbezüge und relative Pfade in andere Pakete, `no-restricted-globals` für Browser-Objekte, `no-restricted-syntax` für Hex-Farben, `eslint-plugin-check-file` für Dateinamen, `eslint-plugin-i18next` für Text im JSX. Größen: 250 Zeilen pro Datei, 80 pro Funktion (ohne Leer- und Kommentarzeilen), Komplexität 12. Keine Inline-Abschaltung (`noInlineConfig`), Kommentare wie `eslint-disable`/`oxlint-disable` sind selbst Fehler, `@ts-ignore`/`@ts-nocheck` verboten, `@ts-expect-error` nur mit Begründung. `packages/config/tests/` prüft das mit absichtlichen Verstößen.
+
+## Fallen beim Arbeiten
+
+Aus T1–T7 gesammelt (früher in `docs/PROGRESS.md`):
+
+- `npm run lint` braucht die Typen von `next typegen` (`next/root-params`). Deshalb ruft `lint` zuerst `typegen` auf, der Pre-commit zuerst `typecheck`.
+- Convex-Codegen: `node scripts/convex-local.mjs dev --once` (lokal, ohne Account). `npm run backend:dev -- --once` reicht `--once` nicht durch.
+- `convex dev` schreibt `packages/backend/{AGENTS.md,CLAUDE.md,.gitignore}` bei jedem Lauf neu. `_generated` beginnt mit `/* eslint-disable */` und ist deshalb von Lint und Inhalts-Sperre ausgenommen.
+- ESLint flat config: Zwei Blöcke mit `no-restricted-imports` für dieselbe Datei überschreiben sich. Deshalb baut `boundaries.mjs` pro Bereich eine zusammengeführte Regel.
+- `eslint-config-next` bringt eine eigene Kopie von `jsx-a11y` mit. `react.mjs` nimmt die Plugin-Objekte daraus, sonst „Cannot redefine plugin“.
+- `import-x/no-cycle` braucht `import-x/extensions` und `import-x/parsers`, sonst findet es in `.ts` nichts.
+- Der typescript-eslint-Projektdienst merkt sich den letzten Text einer Datei. Lint-Tests linten deshalb danach den echten Inhalt erneut (`lintAs`).
+- `oxlint` und `eslint-plugin-oxlint` nur gemeinsam heben. `eslint-plugin-unicorn` bleibt auf 65 (66 verlangt ESLint 10).
+- Helfer-Worktrees unter `.claude/worktrees/` werden von `eslint .` mitgeprüft (Absturz bei mehreren). Nach dem Zusammenführen entfernen.
+- npm 11 führt Install-Skripte nur nach Freigabe aus. Alles läuft auch ohne, deshalb gibt es keine Freigabeliste.
 
 ## Vergleich mit der Lernplattform
 

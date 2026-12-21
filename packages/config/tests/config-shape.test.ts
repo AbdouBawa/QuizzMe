@@ -29,7 +29,7 @@ const AREAS: [path: string, extra: string[]][] = [
   ],
   ["packages/ui/src/theme-provider.tsx", ["no-restricted-syntax", "i18next/no-literal-string"]],
   ["packages/ui/src/theme/colors.ts", ["i18next/no-literal-string"]],
-  ["packages/backend/convex/examples.ts", ["no-restricted-syntax", "no-restricted-globals"]],
+  ["packages/backend/convex/duels.ts", ["no-restricted-syntax", "no-restricted-globals"]],
   [
     "apps/web/src/features/home/home-screen.tsx",
     ["no-restricted-syntax", "i18next/no-literal-string"],

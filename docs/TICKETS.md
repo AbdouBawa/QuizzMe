@@ -19,8 +19,14 @@ Jede Sperre einmal direkt (Skript mit stdin-JSON → Exit 2) und einmal über de
 `packages/quiz-core`: Modell, Fragen bauen mit festem Mix (Standard 40/30/30, konfigurierbar), Antwortarten (4/3/tippen, konfigurierbar), Antwortprüfung (Akzente, Groß/klein, Tippfehler per Damerau-Levenshtein, Aliase), Wertung (500 + bis zu 500 Zeitbonus), Ports. `packages/geo-data`: Länderliste mit Schwierigkeit, Aliase DE/EN/FR, Namen per `Intl.DisplayNames`, Autocomplete-Suche.
 Umgesetzt mit zwei Abweichungen (ADR-0013): Suche und Prüfung liegen in `quiz-core` (`createNameIndex`), `geo-data` liefert nur Daten. Die Namen stehen als feste Tabellen in `geo-data`, einmalig aus `Intl.DisplayNames` erzeugt.
 
+## T5c Aufräumen 🔄
+Nutzerauftrag vom 2026-12-22: Platzhalter-Tabelle `examples` und Beispiel-Query weg. Nur ein Duell-Format (10 Fragen à 15 s), keine Wahl 5/10/15 bzw. 10/15/20 s. Spielerzahl 2 als Konstante. Ursache des ESLint-Absturzes in `.claude/worktrees` klären (Vorschlag an den Nutzer). Node-Version gegen `.nvmrc` prüfen. GitHub-Actions-Workflow für Push auf `main` und Pull Requests.
+
 ## T6 Flaggen-Quiz 🔄
 `packages/quizzes/flags` (logic + view mit `flag-icons`), Screens Start, Duell einrichten, Frage (4/6 Optionen, Tippen mit Autocomplete), Ergebnis nach Prototyp, lokal gegen einen Bot.
+
+## T6c Hinweis-Knopf ⬜
+Nutzeridee vom 2026-12-22, Reihenfolge vom Nutzer an die KI übergeben: direkt nach T6. Ein Hinweis pro Frage. Leicht und Mittel: zwei falsche Antworten verschwinden. Schwer: der Anfangsbuchstabe wird gezeigt. Mit Hinweis gibt es höchstens die halbe Punktzahl. Beide Spieler sehen, wer einen Hinweis genommen hat (auch der Bot nimmt manchmal einen). Logik in `quiz-core`, Duell-Backend bekommt den Hinweis gleich mit, damit T7 Teil B ihn ohne Zusatzarbeit hat.
 
 ## T7 Echtzeit-Duell 🔄 (Teil A Backend ✅, Teil B Web offen)
 Duell-Zustandsautomat in `packages/quiz-core/src/duel`, Convex-Funktionen in `packages/backend/convex` (Mutations mit Serverzeit, Scheduler schließt Runden zur Deadline, Live-Query nur mit `PublicQuestion`, Lösung erst nach Ende der Runde), Gast-Token statt Convex Auth (ADR-0014), Tests mit `convex-test`, Einladungslink `/d/[code]` mit Open-Graph-Vorschau. Kein Deploy.
@@ -28,11 +34,13 @@ Duell-Zustandsautomat in `packages/quiz-core/src/duel`, Convex-Funktionen in `pa
 ## T8 Karten-Quiz ✅
 `packages/quizzes/map` mit `world-atlas` + `d3-geo`, markiertes Land, Namen eintippen.
 
-## Später
-Lernmodus (Leitner), Konten (Convex Auth: Gast wird Konto), Rangliste, Blitz-Modus, weitere Quizze, Capacitor.
-
 ## T8b Hauptstädte-Quiz ✅
 Nutzeridee vom 2026-12-21: `packages/quizzes/capitals`, Land gezeigt, Hauptstadt nennen, de/en/fr mit Aliasen.
 
 ## T6b Verwechselbare Antworten ✅
 Nutzerwunsch vom 2026-12-21: falsche Antworten aus ähnlichen Flaggen, Nachbarländern, gleichem Kontinent (ADR-0016).
+
+## Später (nur Vorschläge, erst nach Rückfrage)
+- Lernmodus (Leitner), Konten (Gast wird Konto), Rangliste, Blitz-Modus, weitere Quizze, Capacitor.
+- „Schnelles Spiel“: zufälliger Gegner mit gleichem Quiz und gleicher Schwierigkeit (offene Frage).
+- Spaß-Effekte aus der Recherche: Farbe und Ton bei der Auflösung, Punkte-Popup, Anzeige „Gegner hat geantwortet“, pulsierender Countdown, Serie (nur Anzeige), Konfetti und Rückblick am Ende, Ergebnis teilen wie bei Wordle, Revanche-Knopf.

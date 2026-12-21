@@ -17,6 +17,7 @@ const SUGGESTION_LIMIT = 5;
 /** Free text with autocomplete (accents, typos and aliases in other languages are fine). */
 export function TypeAnswer({ entry, disabled, onSubmit }: TypeAnswerProps) {
   const t = useTranslations("Question");
+  const texts = useTranslations(entry.messages);
   const locale = useLocale();
   const [input, setInput] = useState("");
   const options = entry.search(input, locale, SUGGESTION_LIMIT);
@@ -49,7 +50,7 @@ export function TypeAnswer({ entry, disabled, onSubmit }: TypeAnswerProps) {
         renderInput={(params) => (
           <TextField
             {...params}
-            label={t("typeLabel")}
+            label={texts("typeLabel")}
             helperText={t("typeHint")}
             autoComplete="off"
           />

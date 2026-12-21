@@ -40,14 +40,23 @@ export function parseCountries(continent: Continent, rows: readonly RawCountry[]
   });
 }
 
-/** All 197 countries (193 UN members plus XK, PS, TW, VA), sorted by id. */
+/**
+ * Countries that are deliberately not part of the quizzes (product decision of the user,
+ * 2026-12-22). They are dropped here, in the one place every quiz, option list and name index
+ * reads from, so they are never asked and never offered as a wrong option.
+ */
+export const EXCLUDED_COUNTRY_IDS: readonly string[] = ["IL"];
+
+/** All 196 countries (the 197 in the data files minus EXCLUDED_COUNTRY_IDS), sorted by id. */
 export const countries: readonly Country[] = [
   ...parseCountries("africa", africa),
   ...parseCountries("americas", americas),
   ...parseCountries("asia", asia),
   ...parseCountries("europe", europe),
   ...parseCountries("oceania", oceania),
-].toSorted((a, b) => a.id.localeCompare(b.id));
+]
+  .filter((country) => !EXCLUDED_COUNTRY_IDS.includes(country.id))
+  .toSorted((a, b) => a.id.localeCompare(b.id));
 
 const byId = new Map(countries.map((country) => [country.id, country]));
 

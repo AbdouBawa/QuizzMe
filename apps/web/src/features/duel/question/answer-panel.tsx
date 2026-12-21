@@ -1,6 +1,6 @@
 "use client";
 
-import { DUEL_DEFAULTS, type Answer } from "@quizzme/quiz-core";
+import type { Answer } from "@quizzme/quiz-core";
 import { Paper, Stack, Typography } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
 import type { QuizEntry } from "@/features/duel/registry";
@@ -14,6 +14,8 @@ export interface AnswerPanelProps {
   readonly reveal: RoundResult | null;
   readonly opponentName: string;
   readonly isLast: boolean;
+  /** Time until the next question starts by itself. */
+  readonly revealMs: number;
   readonly onNext: () => void;
 }
 
@@ -91,6 +93,7 @@ export function AnswerPanel({
   reveal,
   opponentName,
   isLast,
+  revealMs,
   onNext,
 }: AnswerPanelProps) {
   const t = useTranslations("Question");
@@ -105,7 +108,7 @@ export function AnswerPanel({
       {reveal ? (
         <NextButton
           label={isLast ? t("toResult") : t("next")}
-          durationMs={DUEL_DEFAULTS.revealSeconds * 1000}
+          durationMs={revealMs}
           onNext={onNext}
         />
       ) : null}

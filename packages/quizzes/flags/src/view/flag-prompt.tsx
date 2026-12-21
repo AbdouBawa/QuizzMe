@@ -45,9 +45,10 @@ export function FlagPrompt({ question, label }: FlagPromptProps) {
         width: "100%",
         maxWidth: 320,
         aspectRatio: "4 / 3",
-        objectFit: "cover",
-        borderRadius: 3,
-        boxShadow: 3,
+        // Whole flag, never cropped: some flags (Nepal) are not rectangular, so the shadow follows
+        // the shape of the image instead of a rounded frame.
+        objectFit: "contain",
+        filter: "drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3))",
         mx: "auto",
       }}
     />

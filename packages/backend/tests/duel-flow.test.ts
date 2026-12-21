@@ -31,17 +31,19 @@ describe("lobby", () => {
     expect(preview).toEqual({ role: "visitor", phase: "lobby", hostName: "Ada", joinable: false });
   });
 
-  test("question count and time are optional and allowlisted", async () => {
+  test("every duel has the fixed format: 10 questions, medium difficulty by default", async () => {
     const t = newConvex();
     await t.mutation(api.players.ensure, { token: HOST, name: "Ada" });
-    const create = (extra: { roundCount?: number; roundMs?: number }) =>
-      t.mutation(api.duels.create, { token: HOST, quizId: "flags", ...extra });
-    await expect(create({ roundCount: 7 })).rejects.toThrow("invalid-config");
-    await expect(create({ roundMs: 999_999 })).rejects.toThrow("invalid-config");
-    const { inviteCode } = await create({ roundCount: 5 });
+    const { inviteCode } = await t.mutation(api.duels.create, { token: HOST, quizId: "flags" });
     expect(await t.query(api.duels.view, { token: HOST, inviteCode })).toMatchObject({
-      roundCount: 5,
+      roundCount: 10,
+      difficulty: "medium",
     });
+    // Count and time cannot be chosen any more: unknown arguments are rejected.
+    const removedOption = { roundCount: 5 };
+    await expect(
+      t.mutation(api.duels.create, { token: HOST, quizId: "flags", ...removedOption }),
+    ).rejects.toThrow();
   });
 
   test("only the host starts, and only with an opponent", async () => {

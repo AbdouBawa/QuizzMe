@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { DUEL_DIFFICULTIES, DUEL_PRESETS } from "@quizzme/quiz-core";
 import { api } from "../convex/_generated/api";
+import { duelQuestions } from "../convex/registry";
 import {
   GUEST,
   HOST,
@@ -173,5 +174,22 @@ describe("answer checks", () => {
     }
     await submit(answer);
     await expect(submit(answer)).rejects.toThrow("duplicate");
+  });
+});
+
+describe("Israel (IL) is not in the pool (user decision)", () => {
+  test.each(DUEL_DIFFICULTIES)("%s: the duel never asks or offers IL", (difficulty) => {
+    for (let seed = 0; seed < 25; seed++) {
+      const questions = duelQuestions({
+        quizId: "flags",
+        seed,
+        config: { roundCount: 10 },
+        settings: DUEL_PRESETS[difficulty],
+      });
+      for (const question of questions) {
+        expect(question.itemId).not.toBe("IL");
+        expect(question.publicQuestion.options ?? []).not.toContain("IL");
+      }
+    }
   });
 });

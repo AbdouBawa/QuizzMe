@@ -1,6 +1,6 @@
 "use client";
 
-import { DUEL_DEFAULTS } from "@quizzme/quiz-core";
+import { DUEL_CONFIG } from "@quizzme/quiz-core";
 import { Button, Chip, Container, Stack, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -25,7 +25,7 @@ function SectionTitle({ children }: { children: string }) {
   );
 }
 
-/** Pick a quiz and a difficulty, then play. Length and round time are fixed (DUEL_DEFAULTS). */
+/** Pick a quiz and a difficulty, then play. Length and round time are fixed (DUEL_CONFIG). */
 export function SetupScreen({ initial, onStart }: SetupScreenProps) {
   const t = useTranslations("Setup");
   const [settings, setSettings] = useState(initial);
@@ -63,7 +63,7 @@ export function SetupScreen({ initial, onStart }: SetupScreenProps) {
           />
         </Stack>
         <Typography color="text.secondary" sx={{ textAlign: "center" }}>
-          {t("rules", { count: DUEL_DEFAULTS.questionCount, seconds: DUEL_DEFAULTS.roundSeconds })}
+          {t("rules", { count: DUEL_CONFIG.roundCount, seconds: DUEL_CONFIG.roundMs / 1000 })}
         </Typography>
         <Stack spacing={1.5}>
           <Button

@@ -1,14 +1,18 @@
-import { countries } from "@quizzme/geo-data";
+import { countries, EXCLUDED_COUNTRY_IDS } from "@quizzme/geo-data";
 import { createSeededRng, DEFAULT_ANSWER_MODES, DEFAULT_MIX } from "@quizzme/quiz-core";
 import { expect, test } from "vitest";
 import { isOnMap, mapNeighbors, mapQuiz } from "../src/logic";
 
 const mapIds = countries.filter((country) => isOnMap(country.id)).map((country) => country.id);
 
-test("every map country has at least 8 nearby map countries, never itself", () => {
+// The generated lists have 8 entries; excluded countries are dropped when the list is loaded.
+const MIN_NEIGHBORS = 8 - EXCLUDED_COUNTRY_IDS.length;
+
+test("every map country has enough nearby map countries, never itself or an excluded one", () => {
   for (const id of mapIds) {
     const list = mapNeighbors(id);
-    expect(list.length).toBeGreaterThanOrEqual(8);
+    expect(list.length).toBeGreaterThanOrEqual(MIN_NEIGHBORS);
+    expect(list.some((other) => EXCLUDED_COUNTRY_IDS.includes(other))).toBe(false);
     expect(list).not.toContain(id);
     expect(list.every((other) => isOnMap(other))).toBe(true);
     expect(new Set(list).size).toBe(list.length);

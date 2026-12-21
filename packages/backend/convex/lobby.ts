@@ -1,5 +1,5 @@
 // Lobby logic behind duels.create, duels.join and duels.start (plain helpers, no endpoints).
-import { DUEL_PRESETS, duelConfig, type DuelConfig, type DuelDifficulty } from "@quizzme/quiz-core";
+import { DUEL_CONFIG, DUEL_PRESETS, type DuelDifficulty } from "@quizzme/quiz-core";
 import { ConvexError } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
@@ -35,21 +35,12 @@ export function isMember(duel: Doc<"duels">, playerId: Id<"players">): boolean {
   return duel.hostId === playerId || duel.guestId === playerId;
 }
 
-function safeConfig(choice: { roundCount?: number; roundMs?: number }): DuelConfig {
-  try {
-    return duelConfig(choice);
-  } catch {
-    throw new ConvexError("invalid-config");
-  }
-}
-
 export async function createDuel(
   ctx: MutationCtx,
   hostId: Id<"players">,
-  options: { quizId: QuizId; difficulty: DuelDifficulty; roundCount?: number; roundMs?: number },
+  options: { quizId: QuizId; difficulty: DuelDifficulty },
 ): Promise<{ inviteCode: string }> {
   const { quizId, difficulty } = options;
-  const config = safeConfig(options);
   for (let attempt = 0; attempt < MAX_CODE_ATTEMPTS; attempt++) {
     const inviteCode = randomCode();
     const taken = await ctx.db
@@ -65,7 +56,7 @@ export async function createDuel(
       phase: "lobby",
       // Independent of the invite code: knowing the link does not reveal the questions.
       seed: Math.floor(Math.random() * 2 ** 32),
-      config,
+      config: DUEL_CONFIG,
       difficulty,
       settings: DUEL_PRESETS[difficulty],
       roundIndex: 0,

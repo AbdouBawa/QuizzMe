@@ -16,7 +16,8 @@
   },
   "Quizzes": {
     "flags": "Flags",
-    "map": "Map"
+    "map": "Map",
+    "capitals": "Capitals"
   },
   "Levels": {
     "easy": "Easy",
@@ -40,10 +41,7 @@
   "Question": {
     "progress": "Question {round} of {total}",
     "you": "You",
-    "prompt": "Which country is this?",
-    "flagLabel": "Flag",
     "timeLeft": "Time left",
-    "typeLabel": "Type the country",
     "typeHint": "Accents and small typos don't matter.",
     "submit": "Answer",
     "correct": "Correct!",
@@ -55,7 +53,12 @@
     "toResult": "See result",
     "opponentAnswering": "{name} is answering …",
     "yourAnswer": "Your answer: {answer}",
-    "countdown": "({seconds})"
+    "countdown": "({seconds})",
+    "giveUp": "Give up",
+    "giveUpTitle": "Really give up?",
+    "giveUpText": "The duel counts as lost.",
+    "giveUpCancel": "Cancel",
+    "giveUpConfirm": "Give up"
   },
   "Result": {
     "won": "You won!",
@@ -67,15 +70,22 @@
     "missed": "Worth practicing",
     "noMissed": "All correct, great!",
     "rematch": "Rematch",
-    "home": "Home"
+    "home": "Home",
+    "forfeited": "You gave up."
   },
   "QuizMap": {
-    "title": "Map quiz",
-    "mapLabel": "Highlighted country on the world map",
-    "question": "Which country is highlighted?"
+    "question": "Which country is highlighted?",
+    "typeLabel": "Type the country",
+    "promptLabel": "Highlighted country on the world map"
   },
   "QuizCapitals": {
-    "title": "Capitals",
-    "question": "What is the capital?"
+    "question": "What is the capital?",
+    "typeLabel": "Type the capital",
+    "promptLabel": "Country whose capital is asked"
+  },
+  "QuizFlags": {
+    "question": "Which country is this?",
+    "typeLabel": "Type the country",
+    "promptLabel": "Flag"
   }
 }

@@ -16,8 +16,8 @@ Feste Begriffe für Doku **und** Code. In Klammern der englische Name im Code.
 | Prompt | `prompt` | Was gezeigt wird (z. B. die Flagge). Vom Quiz festgelegte, undurchsichtige Nutzlast. |
 | Öffentliche Frage | `PublicQuestion` | Was der Client sieht, **ohne** Lösung. Entsteht nur über `toPublicQuestion`. |
 | Duell | `Duel` | Ein 1-gegen-1-Spiel mit fester Fragenanzahl. |
-| Duell-Format | `DUEL_DEFAULTS` | Fest für alle Duelle: 10 Fragen, 15 Sekunden pro Frage, 3 Sekunden Pause nach jeder Runde. Gleiches Format macht Gegner leichter zu finden. |
-| Duell-Schwierigkeit | `DifficultyId` | Die eine Einstellung im Setup: Leicht (4 Antworten), Mittel (6 Antworten), Schwer (nur Tippen). Legt Mix, Antwortart und Stärke des Bots fest (`DIFFICULTY_PRESETS`). Nicht verwechseln mit der Schwierigkeit eines Items. |
+| Duell-Format | `DUEL_CONFIG` | Fest für alle Duelle: 10 Fragen, 15 Sekunden pro Frage, 3 Sekunden Pause nach jeder Runde. Gleiches Format macht Gegner leichter zu finden. |
+| Duell-Schwierigkeit | `DuelDifficulty` (Web: `DifficultyId`) | Die eine Einstellung im Setup: Leicht (4 Antworten), Mittel (6 Antworten), Schwer (nur Tippen). Legt Mix, Antwortart und Stärke des Bots fest (`DUEL_PRESETS`). Nicht verwechseln mit der Schwierigkeit eines Items. |
 | Bot | `planBot` | Lokaler Gegner ohne Netz. Wird mit der Duell-Schwierigkeit genauer und schneller. |
 | Eigene Antwort | `OwnAnswerState` | Was der Spieler vor Rundenende über seine Antwort sieht: gegen den Bot sofort richtig/falsch (`judged`), online nur die gesperrte Auswahl (`locked`). |
 | Runde | `Round` | Eine Frage im Duell: Start, Deadline, Antworten, Punkte. |
@@ -26,7 +26,6 @@ Feste Begriffe für Doku **und** Code. In Klammern der englische Name im Code.
 | Gast | `guest` | Spieler ohne Anmeldung, erkannt am Gast-Token. Kann später Konto werden. |
 | Gast-Token | `guestToken` | Geheime Zufallszeichenkette im Browser, die einen Gast ausweist. Der Server speichert nur ihren Hash (ADR-0014). |
 | Duell-Phase | `DuelPhase` | Stand eines Duells: `lobby`, `countdown`, `round-open`, `round-closed`, `finished`. |
-| Duell-Schwierigkeit | `DuelDifficulty` | `leicht` (4 Antworten), `mittel` (6 Antworten), `schwer` (nur Tippen); legt auch den Mix fest. |
 | Draht-Prompt | `WirePrompt` | Der Prompt, wie ihn der Client bekommt, z. B. `{ kind: "flag-asset", asset }` mit undurchsichtiger Asset-ID (ADR-0015). |
 | Konto | `account` | Angemeldeter Nutzer mit Profil und Rangliste. |
 | Lernkarte | `ReviewItem` | Ein Item im Lernmodus mit Wiederholungsplan (verteilte Wiederholung). |

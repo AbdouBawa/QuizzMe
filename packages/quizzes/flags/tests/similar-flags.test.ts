@@ -40,7 +40,7 @@ describe("similarFlags", () => {
 
 test("flag options are look-alikes: Norway gets Nordic crosses", () => {
   const config = {
-    count: 197,
+    count: 196,
     mix: DEFAULT_MIX,
     answerModes: { ...DEFAULT_ANSWER_MODES, hard: DEFAULT_ANSWER_MODES.easy },
   };

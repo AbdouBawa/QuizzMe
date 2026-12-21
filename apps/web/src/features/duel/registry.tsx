@@ -1,5 +1,12 @@
 import { countryName, countryNameEntries, type Country } from "@quizzme/geo-data";
 import {
+  capitalName,
+  capitalNameIndex,
+  capitalsQuiz,
+  isCapitalPrompt,
+} from "@quizzme/quiz-capitals";
+import { capitalsView } from "@quizzme/quiz-capitals/view";
+import {
   createNameIndex,
   type NameIndex,
   type PublicQuestion,
@@ -7,6 +14,8 @@ import {
 } from "@quizzme/quiz-core";
 import { flagsQuiz } from "@quizzme/quiz-flags";
 import { flagsView, isFlagViewPrompt } from "@quizzme/quiz-flags/view";
+import { isMapPrompt, mapQuiz } from "@quizzme/quiz-map";
+import { mapView } from "@quizzme/quiz-map/view";
 import type { ComponentType } from "react";
 
 /** Props of a quiz prompt component: the open question and a neutral accessible label. */
@@ -29,11 +38,20 @@ export interface Suggestion {
   readonly label: string;
 }
 
+export type QuizMessages = "QuizFlags" | "QuizMap" | "QuizCapitals";
+
 /** Everything the duel screens need about one quiz; the prompt type is erased here. */
 export interface QuizEntry {
+  /**
+   * Messages namespace with this quiz's texts: `question` (heading above the answers),
+   * `typeLabel` (label of the typing field) and `promptLabel` (neutral accessible label).
+   */
+  readonly messages: QuizMessages;
   readonly definition: QuizDefinition;
   readonly Prompt: ComponentType<PromptProps>;
   readonly Preview: ComponentType | null;
+  /** Accessible label of the prompt: the neutral text unless the quiz names the question's subject. */
+  promptLabel(question: PublicQuestion, locale: string, neutral: string): string;
   itemLabel(id: string, locale: string): string;
   search(input: string, locale: string, limit: number): Suggestion[];
 }
@@ -66,21 +84,42 @@ function countrySearch(input: string, locale: string, limit: number): Suggestion
 
 /** A quiz whose items are countries. */
 function countryEntry<P>(
+  messages: QuizMessages,
   definition: QuizDefinition<Country>,
   view: QuizView<P>,
   isPrompt: (prompt: unknown) => prompt is P,
 ): QuizEntry {
   return {
+    messages,
     definition,
     Prompt: erasePrompt(view, isPrompt),
     Preview: view.Preview ?? null,
+    promptLabel: (_question, _locale, neutral) => neutral,
     itemLabel: (id, locale) => countryName(id, locale),
     search: countrySearch,
   };
 }
 
+/** Capitals: items are countries, but answers (options, typing, suggestions) are capital names. */
+const capitalsEntry: QuizEntry = {
+  messages: "QuizCapitals",
+  definition: capitalsQuiz,
+  Prompt: erasePrompt(capitalsView, isCapitalPrompt),
+  Preview: capitalsView.Preview,
+  // The prompt shows the country, so its label is the localized country name.
+  promptLabel: ({ prompt }, locale, neutral) =>
+    isCapitalPrompt(prompt) ? countryName(prompt.countryId, locale) : neutral,
+  itemLabel: (id, locale) => capitalName(id, locale),
+  search: (input, locale, limit) =>
+    capitalNameIndex()
+      .search(input, limit)
+      .map((hit) => ({ id: hit.id, label: capitalName(hit.id, locale) })),
+};
+
 export const QUIZ_REGISTRY = {
-  flags: countryEntry(flagsQuiz, flagsView, isFlagViewPrompt),
+  flags: countryEntry("QuizFlags", flagsQuiz, flagsView, isFlagViewPrompt),
+  map: countryEntry("QuizMap", mapQuiz, mapView, isMapPrompt),
+  capitals: capitalsEntry,
 } as const satisfies Record<string, QuizEntry>;
 
 export type QuizId = keyof typeof QUIZ_REGISTRY;

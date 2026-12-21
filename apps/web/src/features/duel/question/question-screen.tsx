@@ -1,12 +1,13 @@
 "use client";
 
-import type { Answer, PublicQuestion } from "@quizzme/quiz-core";
+import { DUEL_CONFIG, type Answer, type PublicQuestion } from "@quizzme/quiz-core";
 import { Container, Paper, Stack, Typography } from "@quizzme/ui";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { QuizEntry } from "@/features/duel/registry";
 import type { DifficultyId, RoundResult, Scores } from "@/features/duel/types";
 import { AnswerPanel } from "./answer-panel";
 import { ChoiceOptions } from "./choice-options";
+import { GiveUp } from "./give-up";
 import { ownAnswer, ownAnswerFromReveal, type OwnAnswerState } from "./own-answer";
 import { ScoreHeader } from "./score-header";
 import { TypeAnswer } from "./type-answer";
@@ -28,12 +29,17 @@ export interface QuestionScreenProps {
   /** Set after the round closed: solution and both answers. */
   readonly reveal: RoundResult | null;
   readonly onAnswer: (answer: Answer) => void;
+  /** Time until the next question starts by itself (default: the full reveal pause). */
+  readonly revealMsLeft?: number;
   readonly onNext: () => void;
+  /** Give up the duel (after the player confirmed). */
+  readonly onForfeit: () => void;
 }
 
 export function QuestionScreen(props: QuestionScreenProps) {
-  const t = useTranslations("Question");
   const { entry, question, reveal } = props;
+  const texts = useTranslations(entry.messages);
+  const locale = useLocale();
   const own = reveal ? ownAnswerFromReveal(reveal) : props.own;
   const answer = ownAnswer(own);
   const locked = answer !== null || reveal !== null;
@@ -53,10 +59,13 @@ export function QuestionScreen(props: QuestionScreenProps) {
           limitMs={props.limitMs}
         />
         <Paper elevation={0} sx={{ p: 2, borderRadius: "36px 36px 36px 12px" }}>
-          <Prompt question={question} label={t("flagLabel")} />
+          <Prompt
+            question={question}
+            label={entry.promptLabel(question, locale, texts("promptLabel"))}
+          />
         </Paper>
         <Typography variant="h2" component="h1" sx={{ fontSize: "1.5rem", textAlign: "center" }}>
-          {t("prompt")}
+          {texts("question")}
         </Typography>
         {question.options ? (
           <ChoiceOptions
@@ -85,8 +94,10 @@ export function QuestionScreen(props: QuestionScreenProps) {
           reveal={reveal}
           opponentName={props.opponentName}
           isLast={props.round >= props.total}
+          revealMs={props.revealMsLeft ?? DUEL_CONFIG.revealMs}
           onNext={props.onNext}
         />
+        <GiveUp onForfeit={props.onForfeit} />
       </Stack>
     </Container>
   );

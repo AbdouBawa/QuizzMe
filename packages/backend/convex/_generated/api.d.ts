@@ -10,7 +10,6 @@
 
 import type * as assets from "../assets.js";
 import type * as duels from "../duels.js";
-import type * as examples from "../examples.js";
 import type * as guest from "../guest.js";
 import type * as lobby from "../lobby.js";
 import type * as play from "../play.js";
@@ -29,7 +28,6 @@ import type {
 declare const fullApi: ApiFromModules<{
   assets: typeof assets;
   duels: typeof duels;
-  examples: typeof examples;
   guest: typeof guest;
   lobby: typeof lobby;
   play: typeof play;

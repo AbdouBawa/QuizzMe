@@ -1,20 +1,18 @@
 "use client";
 
-import { toPublicQuestion, type Answer } from "@quizzme/quiz-core";
+import { DUEL_CONFIG, toPublicQuestion, type Answer } from "@quizzme/quiz-core";
 import { NO_ANSWER, type OwnAnswerState } from "@/features/duel/question/own-answer";
 import { useCallback, useEffect, useMemo, useReducer } from "react";
-import {
-  initLocalDuel,
-  localDuelReducer,
-  totalScores,
-  type LocalDuelInit,
-} from "./local-duel-reducer";
+import { localDuelReducer, totalScores, type LocalDuelState } from "./local-duel-reducer";
 
 const TICK_MS = 200;
 
-/** Runs a local duel against the bot: reducer plus a clock that ticks while a question is open. */
-export function useLocalDuel(init: LocalDuelInit) {
-  const [state, dispatch] = useReducer(localDuelReducer, init, initLocalDuel);
+/**
+ * Runs a local duel against the bot: reducer plus a clock that ticks while a question is open.
+ * `initial` is a new game (initLocalDuel) or a restored one (restoreLocalDuel).
+ */
+export function useLocalDuel(initial: LocalDuelState) {
+  const [state, dispatch] = useReducer(localDuelReducer, initial);
   const { phase } = state;
 
   useEffect(() => {
@@ -34,9 +32,15 @@ export function useLocalDuel(init: LocalDuelInit) {
     dispatch({ type: "next", now: Date.now() });
   }, []);
 
+  const forfeit = useCallback(() => {
+    dispatch({ type: "forfeit", now: Date.now() });
+  }, []);
+
   const question = state.questions[state.round];
   const publicQuestion = useMemo(() => (question ? toPublicQuestion(question) : null), [question]);
   const timeLeftMs = Math.max(0, state.limitMs - (state.now - state.roundStartedAt));
+  // Time left of the reveal; the state's clock is frozen during it, so this stays stable.
+  const revealMsLeft = Math.max(0, DUEL_CONFIG.revealMs - (state.now - state.revealStartedAt));
   const reveal = phase === "reveal" ? (state.results.at(-1) ?? null) : null;
   // Bot mode: the own result is shown right away, before the bot has answered.
   const own: OwnAnswerState =
@@ -53,9 +57,13 @@ export function useLocalDuel(init: LocalDuelInit) {
     timeLeftMs,
     own,
     reveal,
+    revealMsLeft,
+    state,
     results: state.results,
     scores: totalScores(state.results),
     answer,
     next,
+    forfeit,
+    forfeited: state.forfeited,
   };
 }

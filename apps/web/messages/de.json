@@ -16,7 +16,8 @@
   },
   "Quizzes": {
     "flags": "Flaggen",
-    "map": "Karte"
+    "map": "Karte",
+    "capitals": "Hauptstädte"
   },
   "Levels": {
     "easy": "Leicht",
@@ -40,10 +41,7 @@
   "Question": {
     "progress": "Frage {round} von {total}",
     "you": "Du",
-    "prompt": "Welches Land ist das?",
-    "flagLabel": "Flagge",
     "timeLeft": "Verbleibende Zeit",
-    "typeLabel": "Land eintippen",
     "typeHint": "Akzente und kleine Tippfehler sind egal.",
     "submit": "Antworten",
     "correct": "Richtig!",
@@ -55,7 +53,12 @@
     "toResult": "Zum Ergebnis",
     "opponentAnswering": "{name} antwortet …",
     "yourAnswer": "Deine Antwort: {answer}",
-    "countdown": "({seconds})"
+    "countdown": "({seconds})",
+    "giveUp": "Aufgeben",
+    "giveUpTitle": "Wirklich aufgeben?",
+    "giveUpText": "Das Duell zählt als verloren.",
+    "giveUpCancel": "Abbrechen",
+    "giveUpConfirm": "Aufgeben"
   },
   "Result": {
     "won": "Gewonnen!",
@@ -67,15 +70,22 @@
     "missed": "Das übst du noch",
     "noMissed": "Alles richtig, stark!",
     "rematch": "Revanche",
-    "home": "Zum Start"
+    "home": "Zum Start",
+    "forfeited": "Du hast aufgegeben."
   },
   "QuizMap": {
-    "title": "Karten-Quiz",
-    "mapLabel": "Markiertes Land auf der Weltkarte",
-    "question": "Welches Land ist markiert?"
+    "question": "Welches Land ist markiert?",
+    "typeLabel": "Land eintippen",
+    "promptLabel": "Markiertes Land auf der Weltkarte"
   },
   "QuizCapitals": {
-    "title": "Hauptstädte",
-    "question": "Wie heißt die Hauptstadt?"
+    "question": "Wie heißt die Hauptstadt?",
+    "typeLabel": "Hauptstadt eintippen",
+    "promptLabel": "Land, dessen Hauptstadt gesucht ist"
+  },
+  "QuizFlags": {
+    "question": "Welches Land ist das?",
+    "typeLabel": "Land eintippen",
+    "promptLabel": "Flagge"
   }
 }

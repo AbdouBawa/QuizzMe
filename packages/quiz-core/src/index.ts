@@ -1,6 +1,5 @@
 // Public API of @quizzme/quiz-core: pure quiz logic without React, browser APIs or Convex.
 export { DEFAULT_MIX, LEVELS, isLevel, type Level, type Mix } from "./model/level";
-export { DUEL_DEFAULTS } from "./model/duel-defaults";
 export {
   DEFAULT_ANSWER_MODES,
   type Answer,
@@ -27,11 +26,9 @@ export { createSeededRng, randomInt, shuffle, type Rng } from "./ports/rng";
 export { createFixedClock, type Clock } from "./ports/clock";
 export type { ProgressStore, ReviewItem } from "./ports/progress-store";
 export {
-  DEFAULT_DUEL_CONFIG,
-  ROUND_COUNT_OPTIONS,
-  ROUND_MS_OPTIONS,
+  DUEL_CONFIG,
+  PLAYERS_PER_DUEL,
   afterClose,
-  duelConfig,
   evaluateSubmission,
   scheduleRound,
   shouldCloseEarly,

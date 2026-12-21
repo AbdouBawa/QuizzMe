@@ -20,9 +20,8 @@ export function FlagsPreview() {
             top: i % 2 === 0 ? 4 : 12,
             width: 52,
             aspectRatio: "4 / 3",
-            objectFit: "cover",
-            borderRadius: 1.5,
-            boxShadow: 2,
+            objectFit: "contain",
+            filter: "drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3))",
             transform: `rotate(${String((i - 1) * 8)}deg)`,
           }}
         />

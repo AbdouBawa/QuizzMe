@@ -14,14 +14,11 @@ export const create = mutation({
     token: tokenValidator,
     quizId: v.literal("flags"),
     difficulty: v.optional(difficultyValidator),
-    /** Optional, allowlisted (ROUND_COUNT_OPTIONS / ROUND_MS_OPTIONS); default 10 x 15 s. */
-    roundCount: v.optional(v.number()),
-    roundMs: v.optional(v.number()),
   },
-  handler: async (ctx, { token, difficulty, ...rest }): Promise<{ inviteCode: string }> => {
+  handler: async (ctx, { token, quizId, difficulty }): Promise<{ inviteCode: string }> => {
     const { _id: playerId } = await requirePlayer(ctx, token);
     return await createDuel(ctx, playerId, {
-      ...rest,
+      quizId,
       difficulty: difficulty ?? DEFAULT_DUEL_DIFFICULTY,
     });
   },

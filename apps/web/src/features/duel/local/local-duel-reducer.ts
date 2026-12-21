@@ -1,4 +1,6 @@
 import {
+  DUEL_CONFIG,
+  DUEL_PRESETS,
   createSeededRng,
   scoreAnswer,
   type Answer,
@@ -6,7 +8,6 @@ import {
   type QuizDefinition,
 } from "@quizzme/quiz-core";
 import {
-  DIFFICULTY_PRESETS,
   type DuelSettings,
   type PlayerAnswer,
   type RoundResult,
@@ -26,17 +27,22 @@ export interface LocalDuelState {
   /** Index of the current round. */
   readonly round: number;
   readonly roundStartedAt: number;
+  /** When the round closed and the reveal began (absolute time; 0 before the first reveal). */
+  readonly revealStartedAt: number;
   /** Last known time (from ticks and actions). */
   readonly now: number;
   readonly me: PlayerAnswer | null;
   readonly opponent: PlayerAnswer | null;
   readonly results: readonly RoundResult[];
+  /** The player gave up: the duel is over and counts as lost, whatever the score. */
+  readonly forfeited: boolean;
 }
 
 export type LocalDuelAction =
   | { readonly type: "answer"; readonly answer: Answer; readonly now: number }
   | { readonly type: "tick"; readonly now: number }
-  | { readonly type: "next"; readonly now: number };
+  | { readonly type: "next"; readonly now: number }
+  | { readonly type: "forfeit"; readonly now: number };
 
 export interface LocalDuelInit {
   readonly definition: QuizDefinition;
@@ -55,9 +61,9 @@ export function initLocalDuel({
   now,
 }: LocalDuelInit): LocalDuelState {
   const rng = createSeededRng(seed);
-  const limitMs = settings.roundSeconds * 1000;
-  const { mix, answerModes } = DIFFICULTY_PRESETS[settings.difficulty];
-  const config = { count: settings.count, mix, answerModes };
+  const limitMs = DUEL_CONFIG.roundMs;
+  const { mix, answerModes } = DUEL_PRESETS[settings.difficulty];
+  const config = { count: DUEL_CONFIG.roundCount, mix, answerModes };
   const questions = definition.buildQuestions(config, rng);
   const itemIds = definition.items.map((item) => item.id);
   const botPlans = questions.map((question) =>
@@ -72,10 +78,12 @@ export function initLocalDuel({
     phase: "question",
     round: 0,
     roundStartedAt: now,
+    revealStartedAt: 0,
     now,
     me: null,
     opponent: null,
     results: [],
+    forfeited: false,
   };
 }
 
@@ -96,11 +104,14 @@ function advance(state: LocalDuelState, now: number): LocalDuelState {
   const opponent =
     state.opponent ?? (plan && elapsed >= plan.elapsedMs ? botAnswer(plan, state.limitMs) : null);
   const next = { ...state, now, opponent };
-  const done = (next.me !== null && opponent !== null) || elapsed >= state.limitMs;
-  return done ? closeRound(next) : next;
+  if (next.me !== null && opponent !== null) {
+    // Closed by the later of the two answers, not by the tick that noticed it.
+    return closeRound(next, state.roundStartedAt + Math.max(next.me.elapsedMs, opponent.elapsedMs));
+  }
+  return elapsed >= state.limitMs ? closeRound(next, state.roundStartedAt + state.limitMs) : next;
 }
 
-function closeRound(state: LocalDuelState): LocalDuelState {
+function closeRound(state: LocalDuelState, closedAt: number): LocalDuelState {
   const question = state.questions[state.round];
   if (!question) return { ...state, phase: "finished" };
   const result: RoundResult = {
@@ -110,7 +121,12 @@ function closeRound(state: LocalDuelState): LocalDuelState {
     me: state.me,
     opponent: state.opponent,
   };
-  return { ...state, phase: "reveal", results: [...state.results, result] };
+  return {
+    ...state,
+    phase: "reveal",
+    revealStartedAt: closedAt,
+    results: [...state.results, result],
+  };
 }
 
 function answer(state: LocalDuelState, given: Answer, now: number): LocalDuelState {
@@ -131,6 +147,32 @@ function nextRound(state: LocalDuelState, now: number): LocalDuelState {
   return { ...state, phase: "question", round, roundStartedAt: now, now, me: null, opponent: null };
 }
 
+function forfeit(state: LocalDuelState, now: number): LocalDuelState {
+  if (state.phase === "finished") return state;
+  return { ...state, phase: "finished", forfeited: true, now };
+}
+
+/**
+ * Brings a (restored) state up to `now` the way the timers would have: the bot answers, rounds
+ * close at their deadline, a finished reveal starts the next round at its absolute start time.
+ */
+export function catchUp(state: LocalDuelState, now: number): LocalDuelState {
+  let current = state;
+  for (;;) {
+    if (current.phase === "question") {
+      const advanced = advance(current, now);
+      if (advanced.phase === "question") return advanced;
+      current = advanced;
+    } else if (current.phase === "reveal") {
+      const endsAt = current.revealStartedAt + DUEL_CONFIG.revealMs;
+      if (now < endsAt) return { ...current, now };
+      current = nextRound(current, endsAt);
+    } else {
+      return { ...current, now };
+    }
+  }
+}
+
 /** Pure state machine of a local duel against the bot. Time always comes in with the action. */
 export function localDuelReducer(state: LocalDuelState, action: LocalDuelAction): LocalDuelState {
   switch (action.type) {
@@ -140,6 +182,8 @@ export function localDuelReducer(state: LocalDuelState, action: LocalDuelAction)
       return advance(state, action.now);
     case "next":
       return nextRound(state, action.now);
+    case "forfeit":
+      return forfeit(state, action.now);
   }
 }
 

@@ -12,29 +12,16 @@ export interface DuelConfig {
   readonly revealMs: number;
 }
 
-export const DEFAULT_DUEL_CONFIG: DuelConfig = {
+/** The one duel format: every duel has the same length and timing, so equal settings always match. */
+export const DUEL_CONFIG: DuelConfig = {
   roundCount: 10,
   roundMs: 15_000,
   countdownMs: 3_000,
   revealMs: 3_000,
 };
 
-/** Allowed question counts per duel (the setup UI uses the default only). */
-export const ROUND_COUNT_OPTIONS: readonly number[] = [5, 10, 15];
-/** Allowed answer times per question in milliseconds. */
-export const ROUND_MS_OPTIONS: readonly number[] = [10_000, 15_000, 20_000];
-
-/**
- * Duel config from optional choices. Missing values use DEFAULT_DUEL_CONFIG; values outside
- * the allowlists throw a RangeError, so a later quick-match only has to match quiz and difficulty.
- */
-export function duelConfig(choice: { roundCount?: number; roundMs?: number }): DuelConfig {
-  const roundCount = choice.roundCount ?? DEFAULT_DUEL_CONFIG.roundCount;
-  const roundMs = choice.roundMs ?? DEFAULT_DUEL_CONFIG.roundMs;
-  if (!ROUND_COUNT_OPTIONS.includes(roundCount)) throw new RangeError("roundCount not allowed");
-  if (!ROUND_MS_OPTIONS.includes(roundMs)) throw new RangeError("roundMs not allowed");
-  return { ...DEFAULT_DUEL_CONFIG, roundCount, roundMs };
-}
+/** A duel is always 1 against 1. */
+export const PLAYERS_PER_DUEL = 2;
 
 /**
  * lobby: waiting for the second player; countdown: first round scheduled;
@@ -90,7 +77,7 @@ export function evaluateSubmission({
 }
 
 /** A round closes before its deadline as soon as every player has answered. */
-export function shouldCloseEarly(answerCount: number, playerCount = 2): boolean {
+export function shouldCloseEarly(answerCount: number, playerCount = PLAYERS_PER_DUEL): boolean {
   return answerCount >= playerCount;
 }
 
