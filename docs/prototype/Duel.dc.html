@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Flaggen-Duell</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00696B;text-decoration:none}a:hover{color:#004F50}
+button{cursor:pointer;transition:transform 380ms cubic-bezier(.34,1.56,.64,1)}button:active{transform:scale(.94)}
+input:focus{outline:none}
+.cookie{clip-path:polygon(100.0% 50.0%,98.6% 54.3%,95.3% 58.0%,91.7% 61.2%,89.5% 64.4%,89.1% 68.2%,89.8% 73.0%,90.0% 78.0%,88.3% 82.1%,84.5% 84.5%,79.6% 85.2%,74.8% 85.4%,71.0% 86.4%,68.2% 89.1%,65.7% 93.2%,62.6% 97.2%,58.7% 99.2%,54.3% 98.6%,50.0% 96.0%,46.2% 93.0%,42.7% 91.4%,38.8% 91.7%,34.3% 93.2%,29.4% 94.3%,25.0% 93.3%,22.0% 90.0%,20.4% 85.2%,19.5% 80.5%,17.8% 77.0%,14.6% 74.8%,10.2% 73.0%,5.7% 70.6%,3.0% 67.1%,2.8% 62.6%,4.7% 58.0%,7.0% 53.8%,8.0% 50.0%,7.0% 46.2%,4.7% 42.0%,2.8% 37.4%,3.0% 32.9%,5.7% 29.4%,10.2% 27.0%,14.6% 25.2%,17.8% 23.0%,19.5% 19.5%,20.4% 14.8%,22.0% 10.0%,25.0% 6.7%,29.4% 5.7%,34.3% 6.8%,38.8% 8.3%,42.7% 8.6%,46.2% 7.0%,50.0% 4.0%,54.3% 1.4%,58.7% 0.8%,62.6% 2.8%,65.7% 6.8%,68.2% 10.9%,71.0% 13.6%,74.8% 14.6%,79.6% 14.8%,84.5% 15.5%,88.3% 17.9%,90.0% 22.0%,89.8% 27.0%,89.1% 31.8%,89.5% 35.6%,91.7% 38.8%,95.3% 42.0%,98.6% 45.7%)}
+.clover{clip-path:polygon(78.0% 50.0%,78.6% 52.5%,80.1% 55.3%,82.4% 58.7%,84.9% 62.7%,87.1% 67.3%,88.5% 72.2%,88.8% 77.2%,87.8% 81.7%,85.4% 85.4%,81.7% 87.8%,77.2% 88.8%,72.2% 88.5%,67.3% 87.1%,62.7% 84.9%,58.7% 82.4%,55.3% 80.1%,52.5% 78.6%,50.0% 78.0%,47.5% 78.6%,44.7% 80.1%,41.3% 82.4%,37.3% 84.9%,32.7% 87.1%,27.8% 88.5%,22.8% 88.8%,18.3% 87.8%,14.6% 85.4%,12.2% 81.7%,11.2% 77.2%,11.5% 72.3%,12.9% 67.3%,15.1% 62.7%,17.6% 58.7%,19.9% 55.3%,21.4% 52.5%,22.0% 50.0%,21.4% 47.5%,19.9% 44.7%,17.6% 41.3%,15.1% 37.3%,12.9% 32.7%,11.5% 27.7%,11.2% 22.8%,12.2% 18.3%,14.6% 14.6%,18.3% 12.2%,22.8% 11.2%,27.7% 11.5%,32.7% 12.9%,37.3% 15.1%,41.3% 17.6%,44.7% 19.9%,47.5% 21.4%,50.0% 22.0%,52.5% 21.4%,55.3% 19.9%,58.7% 17.6%,62.7% 15.1%,67.3% 12.9%,72.2% 11.5%,77.2% 11.2%,81.7% 12.2%,85.4% 14.6%,87.8% 18.3%,88.8% 22.8%,88.5% 27.8%,87.1% 32.7%,84.9% 37.3%,82.4% 41.3%,80.1% 44.7%,78.6% 47.5%)}
+.sunny{clip-path:polygon(100.0% 50.0%,97.8% 54.2%,93.3% 57.6%,90.6% 60.9%,91.3% 65.0%,93.5% 70.3%,93.3% 75.0%,89.3% 77.5%,83.7% 78.3%,79.7% 79.7%,78.3% 83.7%,77.5% 89.3%,75.0% 93.3%,70.3% 93.5%,65.0% 91.3%,60.9% 90.6%,57.6% 93.3%,54.2% 97.8%,50.0% 100.0%,45.8% 97.8%,42.4% 93.3%,39.1% 90.6%,35.0% 91.3%,29.7% 93.5%,25.0% 93.3%,22.5% 89.3%,21.7% 83.7%,20.3% 79.7%,16.3% 78.3%,10.7% 77.5%,6.7% 75.0%,6.5% 70.3%,8.7% 65.0%,9.4% 60.9%,6.7% 57.6%,2.2% 54.2%,0.0% 50.0%,2.2% 45.8%,6.7% 42.4%,9.4% 39.1%,8.7% 35.0%,6.5% 29.7%,6.7% 25.0%,10.7% 22.5%,16.3% 21.7%,20.3% 20.3%,21.7% 16.3%,22.5% 10.7%,25.0% 6.7%,29.7% 6.5%,35.0% 8.7%,39.1% 9.4%,42.4% 6.7%,45.8% 2.2%,50.0% 0.0%,54.2% 2.2%,57.6% 6.7%,60.9% 9.4%,65.0% 8.7%,70.3% 6.5%,75.0% 6.7%,77.5% 10.7%,78.3% 16.3%,79.7% 20.3%,83.7% 21.7%,89.3% 22.5%,93.3% 25.0%,93.5% 29.7%,91.3% 35.0%,90.6% 39.1%,93.3% 42.4%,97.8% 45.8%)}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.6);opacity:.2}to{transform:scale(1);opacity:1}}
+.spin{animation:spin 24s linear infinite}.pop{animation:pop 520ms cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion: reduce){.spin,.pop{animation:none}button{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F4F1E8; font-family: 'Roboto Flex', Roboto, system-ui, sans-serif; color: #1C1B17">
+  <header style="height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 4px">
+    <a href="Main.dc.html" aria-label="Duell verlassen" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #4A4739">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </a>
+    <span style="font-size: 16px; font-weight: 700">Frage {{qNo}} von 10</span>
+    <span style="{{diffChip}}">{{diffLabel}}</span>
+  </header>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="background: #9FE3DC; border-radius: 24px 8px 8px 24px; padding: 10px 12px; display: flex; align-items: center; gap: 10px">
+        <span class="cookie" style="width: 40px; height: 40px; background: #00696B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">G</span>
+        <div><div style="font-size: 13px; color: #1E4A47">Du</div><div style="font-size: 22px; font-weight: 850; font-stretch: 120%; color: #00332F">{{myScore}}</div></div>
+      </div>
+      <div style="background: #FFB59F; border-radius: 8px 24px 24px 8px; padding: 10px 12px; display: flex; align-items: center; gap: 10px">
+        <span class="clover" style="width: 40px; height: 40px; background: #C2410C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">M</span>
+        <div><div style="font-size: 13px; color: #6B1F00">Mia</div><div style="font-size: 22px; font-weight: 850; font-stretch: 120%; color: #3A0B00">{{oppScore}}</div></div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="flex: 1; height: 8px; border-radius: 4px; background: #DDD6C3; overflow: hidden"><div style="width: {{timerPct}}%; height: 8px; border-radius: 4px; background: #00696B"></div></div>
+      <span style="font-size: 14px; font-weight: 500; width: 36px; text-align: right">{{timerText}}</span>
+    </div>
+
+    <div style="background: #FBF8F1; border: 1px solid #DDD6C3; border-radius: 36px 36px 36px 12px; padding: 14px; display: flex; justify-content: center">
+      <sc-if value="{{isR0}}" hint-placeholder-val="{{ true }}">
+        <svg width="258" height="172" viewBox="0 0 300 200" role="img" aria-label="Flagge: weiß mit rotem Kreis"><rect width="300" height="200" fill="#FFFFFF" stroke="#C9C1AA" stroke-width="2"/><circle cx="150" cy="100" r="60" fill="#BC002D"/></svg>
+      </sc-if>
+      <sc-if value="{{isR1}}" hint-placeholder-val="{{ false }}">
+        <svg width="258" height="172" viewBox="0 0 300 200" role="img" aria-label="Flagge: blau, schwarz, weiß quergestreift"><rect width="300" height="67" fill="#0072CE"/><rect y="67" width="300" height="66" fill="#000000"/><rect y="133" width="300" height="67" fill="#FFFFFF" stroke="#C9C1AA" stroke-width="2"/></svg>
+      </sc-if>
+      <sc-if value="{{isR2}}" hint-placeholder-val="{{ false }}">
+        <svg width="258" height="172" viewBox="0 0 300 200" role="img" aria-label="Flagge: blau, gelb, rot senkrecht gestreift"><rect width="100" height="200" fill="#002664"/><rect x="100" width="100" height="200" fill="#FECB00"/><rect x="200" width="100" height="200" fill="#C60C30"/></svg>
+      </sc-if>
+    </div>
+
+    <p style="margin: 0; font-size: 24px; font-weight: 850; font-stretch: 118%; text-align: center">Welches Land ist das?</p>
+
+    <sc-if value="{{showOptions}}" hint-placeholder-val="{{ true }}">
+      <div style="{{optionsGrid}}">
+        <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+          <button onClick="{{o.pick}}" disabled="{{o.disabled}}" style="{{o.style}}">
+            <span>{{o.label}}</span>
+            <sc-if value="{{o.oppHere}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 500; color: #FFFFFF; background: #C2410C; border-radius: 10px; padding: 2px 8px">Mia</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showTyping}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="answer" style="font-size: 13px; color: #4A4739">Land eintippen, Vorschläge erscheinen automatisch</label>
+        <input id="answer" value="{{typed}}" onChange="{{onType}}" onKeyDown="{{onKey}}" placeholder="z. B. T …" autocomplete="off" style="height: 52px; border: 2px solid #00696B; border-radius: 12px; padding: 0 14px; font: 400 17px 'Roboto Flex', sans-serif; color: #1C1B17; background: #FBF8F1"/>
+        <div style="background: #FBF8F1; border: 1px solid #DDD6C3; border-radius: 12px; overflow: hidden">
+          <sc-for list="{{suggestions}}" as="s" hint-placeholder-count="3">
+            <button onClick="{{s.pick}}" style="width: 100%; min-height: 44px; border: 0; border-bottom: 1px solid #E6E0CF; background: #FBF8F1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; font: 400 16px 'Roboto Flex', sans-serif; color: #1C1B17; text-align: left">
+              <span>{{s.name}}</span><span style="font-size: 12px; color: #5E5946">{{s.alias}}</span>
+            </button>
+          </sc-for>
+          <sc-if value="{{noTyping}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 12px 14px; font-size: 14px; color: #4A4739">Akzente und Tippfehler sind egal: „tschad“, „Chad“ und „Tchad“ zählen alle.</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{revealed}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div class="pop" style="background: #FBF8F1; border: 1px solid #DDD6C3; border-radius: 24px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+          <div style="display: flex; justify-content: space-between"><span><b style="font-weight: 500">Du:</b> {{myAnswer}}</span><b style="{{myPtsStyle}}">{{myPtsText}}</b></div>
+          <div style="display: flex; justify-content: space-between"><span><b style="font-weight: 500">Mia:</b> {{oppAnswer}}</span><b style="{{oppPtsStyle}}">{{oppPtsText}}</b></div>
+          <div style="color: #4A4739; font-size: 13px; line-height: 18px">{{fact}}</div>
+        </div>
+        <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{next}}" style="height: 56px; border: 0; border-radius: 28px; background: #0E3B43; color: #D8F25A; font: 800 15px 'Roboto Flex', sans-serif">Nächste Frage</button>
+        </sc-if>
+        <sc-if value="{{isLast}}" hint-placeholder-val="{{ false }}">
+          <a href="Result.dc.html" style="height: 56px; border-radius: 28px; background: #0E3B43; color: #D8F25A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800">Zum Ergebnis</a>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { round: 0, picked: null, typed: '', results: [] };
+    this.rounds = [
+      { q: 4, diff: 'easy', answer: 'Japan', options: ['Japan', 'Südkorea', 'Bangladesch', 'Palau'], opp: 'Japan', myPts: 872, oppPts: 815, fact: 'Leicht: 4 Antworten. Beide richtig, du warst schneller.' },
+      { q: 7, diff: 'mid', answer: 'Estland', options: ['Litauen', 'Estland', 'Finnland'], opp: 'Litauen', myPts: 790, oppPts: 0, fact: 'Mittel: nur 3 Antworten, dafür ähnlichere Länder.' },
+      { q: 10, diff: 'hard', answer: 'Tschad', options: [], opp: 'Rumänien', myPts: 905, oppPts: 0, fact: 'Schwer: selbst tippen. Tipp: Rumäniens Flagge sieht fast gleich aus, nur das Blau ist heller.' }
+    ];
+    this.countries = [
+      ['Tschad', ['Chad', 'Tchad']], ['Rumänien', ['Romania', 'România']], ['Tschechien', ['Czechia']],
+      ['Tadschikistan', ['Tajikistan']], ['Taiwan', []], ['Tansania', ['Tanzania']], ['Thailand', []],
+      ['Togo', []], ['Tonga', []], ['Trinidad und Tobago', []], ['Tunesien', ['Tunisia']],
+      ['Türkei', ['Türkiye', 'Turkey']], ['Turkmenistan', []], ['Tuvalu', []], ['Timor-Leste', ['Osttimor']],
+      ['Andorra', []], ['Moldau', ['Moldawien', 'Moldova']], ['Belgien', ['Belgium']], ['Mali', []],
+      ['Japan', ['Nippon']], ['Estland', ['Estonia', 'Eesti']], ['Deutschland', ['Germany']]
+    ];
+  }
+  norm(s) {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+  answer(value) {
+    if (this.state.picked) return;
+    this.setState({ picked: value });
+  }
+  renderVals() {
+    const s = this.state;
+    const r = this.rounds[s.round];
+    const revealed = s.picked !== null;
+    const correct = revealed && s.picked === r.answer;
+    const done = this.rounds.slice(0, s.round);
+    let myScore = 2410;
+    let oppScore = 2380;
+    done.forEach((d, i) => {
+      myScore += s.results[i] ? d.myPts : 0;
+      oppScore += d.oppPts;
+    });
+    if (revealed) {
+      myScore += correct ? r.myPts : 0;
+      oppScore += r.oppPts;
+    }
+    const chips = {
+      easy: ['Leicht', 'background: #D8F25A; color: #1F2600'],
+      mid: ['Mittel', 'background: #FFC94D; color: #3A2A00'],
+      hard: ['Schwer', 'background: #0E3B43; color: #D8F25A']
+    };
+    const base = 'min-height: 56px; border-radius: 20px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 14px; font: 500 16px "Roboto Flex", sans-serif; text-align: left; ';
+    const options = r.options.map((label) => {
+      let look = 'border: 1px solid #C9C1AA; background: #FBF8F1; color: #1C1B17';
+      if (revealed && label === r.answer) look = 'border: 2px solid #2E7D32; background: #C9F2C7; color: #0A3A0E';
+      else if (revealed && label === s.picked) look = 'border: 2px solid #B3261E; background: #F9DEDC; color: #410E0B';
+      else if (revealed) look = 'border: 1px solid #DDD6C3; background: #FBF8F1; color: #5E5946';
+      return {
+        label,
+        oppHere: revealed && label === r.opp,
+        disabled: revealed,
+        style: base + look,
+        pick: () => this.answer(label)
+      };
+    });
+    const q = this.norm(s.typed);
+    const suggestions = q.length === 0 || revealed ? [] : this.countries
+      .filter(([name, aliases]) => [name, ...aliases].some((n) => this.norm(n).includes(q)))
+      .slice(0, 4)
+      .map(([name, aliases]) => {
+        const hit = aliases.find((a) => this.norm(a).includes(q) && !this.norm(name).includes(q));
+        return { name, alias: hit ? 'auch: ' + hit : '', pick: () => this.answer(name) };
+      });
+    return {
+      qNo: r.q,
+      diffLabel: chips[r.diff][0],
+      diffChip: 'height: 28px; padding: 0 12px; border-radius: 14px; display: flex; align-items: center; font-size: 13px; font-weight: 500; ' + chips[r.diff][1],
+      myScore, oppScore,
+      timerPct: revealed ? 0 : 64,
+      timerText: revealed ? '0 s' : '6 s',
+      isR0: s.round === 0, isR1: s.round === 1, isR2: s.round === 2,
+      showOptions: r.options.length > 0,
+      optionsGrid: r.diff === 'easy'
+        ? 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px'
+        : 'display: flex; flex-direction: column; gap: 8px',
+      options,
+      showTyping: r.options.length === 0 && !revealed,
+      typed: s.typed,
+      onType: (e) => this.setState({ typed: e.target.value }),
+      onKey: (e) => {
+        if (e.key === 'Enter' && suggestions.length > 0) suggestions[0].pick();
+      },
+      suggestions,
+      noTyping: q.length === 0,
+      revealed,
+      myAnswer: revealed ? (s.picked + (correct ? ' (richtig)' : ' (falsch, richtig: ' + r.answer + ')')) : '',
+      oppAnswer: r.opp + (r.opp === r.answer ? ' (richtig)' : ' (falsch)'),
+      myPtsText: correct ? '+' + r.myPts : '+0',
+      myPtsStyle: correct ? 'color: #2E7D32' : 'color: #B3261E',
+      oppPtsText: r.oppPts > 0 ? '+' + r.oppPts : '+0',
+      oppPtsStyle: r.oppPts > 0 ? 'color: #2E7D32' : 'color: #B3261E',
+      fact: r.fact,
+      hasNext: s.round < 2,
+      isLast: s.round === 2,
+      next: () => this.setState({
+        round: s.round + 1,
+        picked: null,
+        typed: '',
+        results: [...s.results, correct]
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

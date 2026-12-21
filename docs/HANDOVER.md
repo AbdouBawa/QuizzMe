@@ -1,0 +1,65 @@
+# QuizzMe: Übergabe und Entscheidungen
+
+Stand: 2026-12-21. Dieses Dokument ist die Quelle der Wahrheit für jede neue Sitzung.
+Zuerst ganz lesen, dann `docs/PROGRESS.md` (sobald vorhanden) für den aktuellen Stand.
+
+## Produkt (vom Nutzer bestätigt)
+
+- **1-gegen-1-Quiz-Duelle**: Flaggen, Karte (Land markiert, Namen eintippen), später viele weitere Quizze. Die Software muss flexibel erweiterbar sein.
+- **Schwierigkeit**: Jedes Item ist vorab als leicht, mittel oder schwer eingestuft. Ein Duell hat einen festen, ausgeglichenen Mix, z. B. 40/30/30.
+- **Antwortart nach Stufe**: leicht = 4 Antworten zur Auswahl, mittel = 3 Antworten, schwer = selbst tippen mit Autocomplete. Die Anzahl ist konfigurierbar.
+- **Autocomplete**: ignoriert Akzente und Groß-/Kleinschreibung, toleriert kleine Tippfehler und erkennt Aliase in mehreren Sprachen (Tschad, Chad, Tchad).
+- **Duell-Wertung**: Beide bekommen dieselbe Frage gleichzeitig. Richtig gibt 500 Punkte plus bis zu 500 Zeitbonus. Die Zeit misst der Server. „Wer zuerst richtig antwortet, gewinnt“ kommt später als eigener Blitz-Modus.
+- **Lernmodus**: Training allein pro Kategorie mit verteilter Wiederholung. Fehler aus Duellen fließen ein.
+- **Login optional**: Gäste spielen sofort (Name + Einladungslink, Fortschritt lokal). Ein Konto bringt Profil, Fortschritt auf allen Geräten und gewertete Spiele mit Rangliste. Die Rangliste gibt es nur mit Konto. Ein Gast kann ein Konto erstellen und behält dabei seinen Fortschritt.
+- **Sprachen**: Die App ist mindestens auf **Deutsch und Englisch** nutzbar, Pflicht ab Tag 1. Umschaltbar über den Sprach-Button oben auf der Startseite und in den Einstellungen. Alle Texte kommen aus Übersetzungsdateien. Ländernamen gibt es in vielen Sprachen über `Intl.DisplayNames` (CLDR) plus eine Alias-Liste.
+- **Plattform**: Web-App für Handys zuerst, als PWA installierbar. Später wird derselbe Code mit Capacitor als iOS- und Android-App verpackt. Kein React Native, kein Kotlin oder Swift.
+
+## Design
+
+- Prototyp (Canvas, klickbar): https://claude.ai/artifact/4wxXnfLMRg3pPkUezTFD8N. Der Quellcode der Screens liegt in `docs/prototype/`.
+- Stil: **Material 3 Expressive**. Kein Standard-Blau-auf-Weiß, kein Look, der nach generischer KI aussieht.
+  - Farben: Petrol `#0E3B43` (Hero, primäre Aktionen), Limette `#D8F25A` (Akzent, Text auf Petrol), Teal `#00696B` / `#9FE3DC` (Spieler „Du“), Koralle `#C2410C` / `#FFB59F` (Gegner), Amber `#FFC94D`, Sand `#F4F1E8` (Hintergrund), Karte `#FBF8F1`, Text `#1C1B17` / `#4A4739`.
+  - Schwierigkeit: leicht `#7A9A00`, mittel `#E39B00`, schwer `#0E3B43`.
+  - Formen: Expressive-Formen (cookie, clover, sunny) als `clip-path`, asymmetrische Ecken, Buttons in Pillenform.
+  - Schrift: Roboto Flex, Überschriften schwer (800–900) und breit (`font-stretch` 115–125 %).
+  - Bewegung: federnd (`cubic-bezier(.34,1.56,.64,1)`). `prefers-reduced-motion` wird immer respektiert.
+- **UI-Regel**: Fertige Komponenten aus Bibliotheken nutzen (MUI = Material UI von Google), nichts nachbauen, was es schon gibt. Expressive-Formen kommen über **eine** freigegebene Wrapper-Schicht über MUI-Primitives. Farben kommen nur aus dem Theme.
+- Vor dem Festschreiben des Themes die Seiten zu M3 Expressive auf m3.material.io lesen. Die erste Recherche fand nur Seiten zu Wear OS. Außerdem prüfen, wie weit MUI M3 und Expressive tatsächlich abdeckt.
+
+## Technik (VORLÄUFIG, noch nicht vom Nutzer freigegeben)
+
+- Vite + React + TypeScript (strict). Die Lernplattform des Nutzers nutzt ebenfalls Vite, React, Supabase und Jest, dort steht `../uni/lernplattform`.
+- MUI mit eigenem M3-Expressive-Theme.
+- Monorepo (pnpm workspaces): `apps/web`, `apps/game-server`, `packages/quiz-core`, `packages/quizzes/*`, `packages/geo-data`.
+- Duell-Server: Node + WebSockets, serverseitig maßgeblich (wählt die Fragen, misst die Zeit, vergibt die Punkte).
+- Konten und Daten: Supabase (anonyme Auth, die später zum Konto wird; Postgres). **Auth, Speicherung und Echtzeit stehen hinter Interfaces.** Gebaut wird zuerst gegen lokale Adapter.
+- Quiz-Plugin-Schnittstelle: `QuizPlugin { id, items, buildRound(mix, n), answerMode(level), check(q, answer), QuestionView }`. Quiz (Inhalt) und Modus (Duell, Lernen, später Blitz und Tagesquiz) sind getrennt.
+- Daten: Flaggen-SVGs aus einer freien Bibliothek (z. B. flag-icons), Ländergrenzen aus Natural Earth, eigene Liste mit Schwierigkeiten.
+
+## Reihenfolge
+
+1. Prototyp ✅
+2. Architektur und Ordnerstruktur. Dafür vorher die Struktur in `../uni/lernplattform` ansehen und vergleichen; das Ergebnis kommt nach `docs/ARCHITECTURE.md`.
+3. Repo-Gerüst
+4. Linting und Regeln
+5. KI-Setup und Hooks
+6. Quiz-Kern und Daten
+7. Flaggen-Quiz
+8. Echtzeit-Duell
+9. Karten-Quiz
+10. Lernmodus, Konten, weitere Quizze
+
+## Arbeitsregeln des Nutzers (verbindlich)
+
+- **Linting nie überspringen**, technisch erzwungen: `linterOptions.noInlineConfig` bzw. keine `eslint-disable`-Kommentare, kein `@ts-ignore`/`@ts-nocheck`, kein `--no-verify` oder `-n` bei Commits, kein `HUSKY=0`, keine Lockerung der Lint- oder TS-Konfiguration. Das wird per PreToolUse-Hook blockiert. **Jede Sperre wird vor dem ersten Feature-Ticket mit einem absichtlichen Verstoß getestet.**
+- **Code-Change-Hooks**: Nach jeder Änderung laufen Lint und Typecheck, und Fehler gehen an die KI zurück. Vor „fertig“ laufen alle Tests.
+- **KI-Setup** nach den aktuellen Empfehlungen von Anthropic für Claude Code (CLAUDE.md, Hooks, Settings, Subagents, Auto Mode) recherchieren, nicht aus dem Gedächtnis. Das Hook- und Settings-Schema mit dem `claude-code-guide`-Agent bzw. dem `update-config`-Skill prüfen. Das Setup von Andrej Karpathy und Matt Pocock studieren und nur als Ideen nutzen: keine fremden Skripte installieren oder ausführen.
+- **Tickets und Subagents**: Arbeit in Tickets aufteilen (`docs/TICKETS.md` oder `docs/tickets/`). Subagents laufen **nie auf Fable**, immer auf `sonnet` oder `opus` mit `effort: medium`. Jeder Subagent liefert zuerst nur einen kurzen Plan. Der Plan wird geprüft (Advisor-Review), erst danach setzt derselbe Agent ihn um (per SendMessage).
+- **Kontext**: Vor etwa 200k Tokens eine neue Sitzung starten. Den echten Verbrauch prüfen, nicht schätzen. Vorher `docs/PROGRESS.md` aktualisieren, damit die neue Sitzung nahtlos weitermacht.
+
+## Nicht ohne den Nutzer (solange er weg ist)
+
+- Keine Accounts oder API-Keys anlegen (Supabase, Hosting usw.), kein GitHub-Repo, kein Push, kein Deploy.
+- In `.claude/settings.json` keine Erlaubnis-Regeln und keinen Permission-Modus für die KI selbst eintragen. Hooks und **deny**-Regeln sind erlaubt. Eine Allowlist kommt nur als Vorschlag in die Doku.
+- Nichts außerhalb von `/Users/abdullah/workspace/repos/QuizzMe` ändern. Lernplattform nur lesen.
