@@ -33,8 +33,12 @@ describe("countries", () => {
   });
 
   test("parseCountries rejects bad rows", () => {
-    expect(() => parseCountries("europe", [{ id: "de", level: "easy", aliases: {} }])).toThrow();
-    expect(() => parseCountries("europe", [{ id: "DE", level: "trivial", aliases: {} }])).toThrow();
+    expect(() => parseCountries("europe", [{ id: "de", level: "easy", aliases: {} }])).toThrow(
+      'Invalid country id "de"',
+    );
+    expect(() => parseCountries("europe", [{ id: "DE", level: "trivial", aliases: {} }])).toThrow(
+      'Invalid level "trivial" for DE',
+    );
   });
 });
 

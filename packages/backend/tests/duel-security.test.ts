@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { DUEL_DIFFICULTIES, DUEL_PRESETS } from "@quizzme/quiz-core";
+import { DUEL_CONFIG, DUEL_DIFFICULTIES, DUEL_PRESETS } from "@quizzme/quiz-core";
 import { api } from "../convex/_generated/api";
 import { duelQuestions } from "../convex/registry";
 import {
@@ -183,7 +183,7 @@ describe("Israel (IL) is not in the pool (user decision)", () => {
       const questions = duelQuestions({
         quizId: "flags",
         seed,
-        config: { roundCount: 10 },
+        config: DUEL_CONFIG,
         settings: DUEL_PRESETS[difficulty],
       });
       for (const question of questions) {

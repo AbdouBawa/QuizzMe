@@ -43,7 +43,7 @@ describe("lobby", () => {
     const removedOption = { roundCount: 5 };
     await expect(
       t.mutation(api.duels.create, { token: HOST, quizId: "flags", ...removedOption }),
-    ).rejects.toThrow();
+    ).rejects.toThrow("Unexpected field `roundCount`");
   });
 
   test("only the host starts, and only with an opponent", async () => {

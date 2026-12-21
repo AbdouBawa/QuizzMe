@@ -9,14 +9,14 @@ Das Convex-Backend: Schema, Queries, Mutations und Scheduler in `convex/`, Tests
 
 Jede Funktion bekommt den Gast-Token (`token`, ADR-0014) und prüft zuerst mit `requirePlayer`, wer aufruft.
 
-| Funktion             | Argumente                                                                   | Ergebnis                                                                                             |
-| -------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `players.ensure`     | `token`, `name`                                                             | `{ name }`; legt den Gast an oder benennt ihn um                                                     |
-| `duels.create`       | `token`, `quizId: "flags"`, `difficulty?: "leicht" \| "mittel" \| "schwer"` | `{ inviteCode }` (6 Zeichen)                                                                         |
-| `duels.join`         | `token`, `inviteCode`                                                       | `null`; erneutes Beitreten ändert nichts, ein Dritter bekommt `duel-full`                            |
-| `duels.start`        | `token`, `inviteCode`                                                       | `null`; nur der Gastgeber, nur mit Gegner                                                            |
-| `duels.submitAnswer` | `token`, `inviteCode`, `roundIndex`, `answer`                               | `{ accepted: true }`; sonst Fehler `not-open`, `late`, `duplicate`, `invalid-answer`, `not-a-member` |
-| `duels.view`         | `token`, `inviteCode`                                                       | Live-Ansicht (`role: "member"`) oder Vorschau (`role: "visitor"`), `null` ohne Duell                 |
+| Funktion             | Argumente                                                               | Ergebnis                                                                                             |
+| -------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `players.ensure`     | `token`, `name`                                                         | `{ name }`; legt den Gast an oder benennt ihn um                                                     |
+| `duels.create`       | `token`, `quizId: "flags"`, `difficulty?: "easy" \| "medium" \| "hard"` | `{ inviteCode }` (6 Zeichen)                                                                         |
+| `duels.join`         | `token`, `inviteCode`                                                   | `null`; erneutes Beitreten ändert nichts, ein Dritter bekommt `duel-full`                            |
+| `duels.start`        | `token`, `inviteCode`                                                   | `null`; nur der Gastgeber, nur mit Gegner                                                            |
+| `duels.submitAnswer` | `token`, `inviteCode`, `roundIndex`, `answer`                           | `{ accepted: true }`; sonst Fehler `not-open`, `late`, `duplicate`, `invalid-answer`, `not-a-member` |
+| `duels.view`         | `token`, `inviteCode`                                                   | Live-Ansicht (`role: "member"`) oder Vorschau (`role: "visitor"`), `null` ohne Duell                 |
 
 ## Aufbau
 

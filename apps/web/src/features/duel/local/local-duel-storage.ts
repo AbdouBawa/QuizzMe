@@ -8,9 +8,8 @@ import {
   type Answer,
   type DuelDifficulty,
   type Level,
-  type QuizDefinition,
 } from "@quizzme/quiz-core";
-import { isQuizId } from "@/features/duel/registry";
+import { getQuizEntry, isQuizId } from "@/features/duel/registry";
 import type { DuelSettings, PlayerAnswer, RoundResult } from "@/features/duel/types";
 import {
   catchUp,
@@ -60,14 +59,12 @@ export function browserStorage(): StoragePort | null {
   }
 }
 
-export function progressOf(state: LocalDuelState): Progress {
-  const { phase, round, roundStartedAt, revealStartedAt, me, opponent, results } = state;
-  return { phase, round, roundStartedAt, revealStartedAt, me, opponent, results };
-}
-
-export function saveGame(storage: StoragePort | null, game: GameId, state: LocalDuelState): void {
+export function saveGame(storage: StoragePort | null, game: GameId, from: Progress): void {
   if (!storage) return;
-  const saved: SavedGame = { game, progress: progressOf(state) };
+  const { phase, round, roundStartedAt, revealStartedAt, me, opponent, results } = from;
+  // Picked field by field: a whole duel state also fits `Progress` but must not be stored.
+  const progress = { phase, round, roundStartedAt, revealStartedAt, me, opponent, results };
+  const saved: SavedGame = { game, progress };
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, ...saved }));
   } catch {
@@ -152,8 +149,9 @@ function parseProgress(value: unknown): Progress | null {
   if (!isNumber(roundStartedAt) || !isNumber(revealStartedAt)) return null;
   if (!isOptionalAnswer(me) || !isOptionalAnswer(opponent) || !isRoundResults(results)) return null;
   // The number of closed rounds must fit the phase, or the data is from another format.
+  // (A forfeited duel ends early, but it is never saved.)
   const closed = phase === "question" ? round : round + 1;
-  if (phase !== "finished" && results.length !== closed) return null;
+  if (results.length !== closed) return null;
   return { phase, round, roundStartedAt, revealStartedAt, me, opponent, results };
 }
 
@@ -178,23 +176,36 @@ export function loadGame(storage: StoragePort | null): SavedGame | null {
   return game && progress ? { game, progress } : null;
 }
 
-export interface RestoreInput {
-  readonly saved: SavedGame;
-  readonly definition: QuizDefinition;
-  readonly locale: string;
-  /** The current time; the game is brought up to it. */
-  readonly now: number;
+/** A duel that is being played: its identity and the state it starts from. */
+export interface RunningGame {
+  readonly game: GameId;
+  readonly initial: LocalDuelState;
 }
 
-/** Rebuilds the questions from the seed, applies the saved progress and catches up to `now`. */
-export function restoreLocalDuel({ saved, definition, locale, now }: RestoreInput): LocalDuelState {
+export function newLocalDuel(game: GameId, locale: string): LocalDuelState {
+  const { settings, seed, startedAt } = game;
+  const { definition } = getQuizEntry(settings.quizId);
+  return initLocalDuel({ definition, settings, locale, seed, now: startedAt });
+}
+
+/**
+ * The saved game brought up to `now`: questions rebuilt from the seed plus the saved progress.
+ * Null if nothing usable is saved, or if the saved rounds do not belong to the rebuilt questions
+ * (the app was updated in between and the same seed now gives another duel).
+ */
+export function resumeGame(
+  storage: StoragePort | null,
+  locale: string,
+  now: number,
+): RunningGame | null {
+  const saved = loadGame(storage);
+  if (!saved) return null;
   const { game, progress } = saved;
-  const fresh = initLocalDuel({
-    definition,
-    settings: game.settings,
-    locale,
-    seed: game.seed,
-    now: game.startedAt,
+  const fresh = newLocalDuel(game, locale);
+  const sameQuestions = progress.results.every((result, index) => {
+    const question = fresh.questions[index];
+    return result.index === index && result.itemId === question?.itemId;
   });
-  return catchUp({ ...fresh, ...progress, forfeited: false }, now);
+  if (!sameQuestions) return null;
+  return { game, initial: catchUp({ ...fresh, ...progress }, now) };
 }

@@ -2,21 +2,17 @@
 // the remaining time continuing from absolute timestamps. Invalid data shows the setup instead.
 import { DUEL_CONFIG } from "@quizzme/quiz-core";
 import { describe, expect, test } from "vitest";
-import {
-  initLocalDuel,
-  localDuelReducer,
-  type LocalDuelState,
-} from "@/features/duel/local/local-duel-reducer";
+import { localDuelReducer, type LocalDuelState } from "@/features/duel/local/local-duel-reducer";
 import {
   clearGame,
   loadGame,
-  restoreLocalDuel,
+  newLocalDuel,
+  resumeGame,
   saveGame,
   STORAGE_KEY,
   type GameId,
   type StoragePort,
 } from "@/features/duel/local/local-duel-storage";
-import { getQuizEntry } from "@/features/duel/registry";
 
 const START = 5_000_000;
 const LIMIT = DUEL_CONFIG.roundMs;
@@ -26,7 +22,6 @@ const GAME: GameId = {
   seed: 77,
   startedAt: START,
 };
-const definition = getQuizEntry("capitals").definition;
 
 function memoryStorage(): StoragePort & { data: Map<string, string> } {
   const data = new Map<string, string>();
@@ -38,14 +33,7 @@ function memoryStorage(): StoragePort & { data: Map<string, string> } {
   };
 }
 
-const fresh = () =>
-  initLocalDuel({
-    definition,
-    settings: GAME.settings,
-    locale: "de",
-    seed: GAME.seed,
-    now: START,
-  });
+const fresh = () => newLocalDuel(GAME, "de");
 
 /** The state after the player answered round 0 at 2 s. */
 function answeredOnce(): LocalDuelState {
@@ -60,9 +48,24 @@ function answeredOnce(): LocalDuelState {
 }
 
 function restore(storage: StoragePort, now: number): LocalDuelState {
-  const saved = loadGame(storage);
-  if (!saved) throw new Error("nothing saved");
-  return restoreLocalDuel({ saved, definition, locale: "de", now });
+  const resumed = resumeGame(storage, "de", now);
+  if (!resumed) throw new Error("nothing to resume");
+  expect(resumed.game).toEqual(GAME);
+  return resumed.initial;
+}
+
+/** Plays the whole duel to its normal end: answers every round, waits for the bot, goes on. */
+function playedToTheEnd(): LocalDuelState {
+  let state = fresh();
+  while (state.phase !== "finished") {
+    const { roundStartedAt, round, questions } = state;
+    const itemId = questions[round]?.itemId ?? "";
+    const answer = { kind: "choice", itemId } as const;
+    state = localDuelReducer(state, { type: "answer", answer, now: roundStartedAt + 1_000 });
+    state = localDuelReducer(state, { type: "tick", now: roundStartedAt + LIMIT });
+    state = localDuelReducer(state, { type: "next", now: roundStartedAt + LIMIT + REVEAL });
+  }
+  return state;
 }
 
 describe("save and restore", () => {
@@ -129,11 +132,15 @@ describe("a deadline that passed during the reload", () => {
 });
 
 describe("a finished game and clearing", () => {
-  test("a finished game comes back as finished (result screen)", () => {
+  test("a duel played to its end comes back as the same result", () => {
+    const before = playedToTheEnd();
+    expect(before.results).toHaveLength(DUEL_CONFIG.roundCount);
     const storage = memoryStorage();
-    saveGame(storage, GAME, localDuelReducer(fresh(), { type: "forfeit", now: START + 1 }));
-    const after = restore(storage, START + 2);
+    saveGame(storage, GAME, before);
+    const after = restore(storage, before.now + 60_000);
     expect(after.phase).toBe("finished");
+    expect(after.forfeited).toBe(false);
+    expect(after.results).toEqual(before.results);
   });
 
   test("clearing removes the saved game", () => {
@@ -162,6 +169,29 @@ function stored(storage: Memory): Record<string, unknown> {
 function write(storage: Memory, value: unknown): void {
   storage.data.set(STORAGE_KEY, JSON.stringify(value));
 }
+
+/** One closed round, with some of its fields changed. */
+function withFirstResult(change: Record<string, unknown>): Memory {
+  const storage = memoryStorage();
+  saveGame(storage, GAME, localDuelReducer(fresh(), { type: "tick", now: START + LIMIT }));
+  const base = stored(storage);
+  const progress = base.progress as { results: object[] };
+  write(storage, {
+    ...base,
+    progress: { ...progress, results: [{ ...progress.results[0], ...change }] },
+  });
+  return storage;
+}
+
+describe("saved rounds must belong to the questions of this duel", () => {
+  test("unchanged: resumed; another country or round number: ignored", () => {
+    const now = START + LIMIT + 1;
+    expect(resumeGame(withFirstResult({}), "de", now)).not.toBeNull();
+    const other = fresh().questions[1]?.itemId;
+    expect(resumeGame(withFirstResult({ itemId: other }), "de", now)).toBeNull();
+    expect(resumeGame(withFirstResult({ index: 1 }), "de", now)).toBeNull();
+  });
+});
 
 describe("invalid or old data is ignored", () => {
   test("nothing, garbage, wrong version", () => {

@@ -94,7 +94,7 @@ describe("three quizzes are playable (T6 + user decision)", () => {
         { count: DUEL_CONFIG.roundCount, ...DUEL_PRESETS.medium },
         createSeededRng(1),
       );
-      expect(questions).toHaveLength(10);
+      expect(questions).toHaveLength(DUEL_CONFIG.roundCount);
     }
   });
 });
@@ -129,9 +129,12 @@ describe("Israel (IL) is not in the pool (user decision)", () => {
           createSeededRng(5),
         );
         const wanted = difficulty === "easy" ? 4 : 6;
-        for (const question of questions.filter((q) =>
+        const neighbours = questions.filter((q) =>
           ["EG", "CY", "JO", "LB", "PS"].includes(q.itemId),
-        )) {
+        );
+        // Without this the loop below could pass without checking anything.
+        expect(neighbours.length, `${id} ${difficulty}`).toBeGreaterThanOrEqual(3);
+        for (const question of neighbours) {
           expect(question.options).toHaveLength(wanted);
           expect(new Set(question.options).size).toBe(wanted);
         }
