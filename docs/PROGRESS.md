@@ -32,9 +32,8 @@ Tickets T1–T8 in `docs/TICKETS.md`, der Reihe nach. T5 beginnt erst, wenn T4 (
 
 ## Offene Fragen an den Nutzer
 
-Keine davon blockiert die Arbeit; bis zur Antwort gilt jeweils der erste Vorschlag.
+Beantwortet am 2026-12-21, siehe `docs/HANDOVER.md`, Abschnitt „Entscheidungen des Nutzers“: Monorepo mit npm workspaces, Vitest, TypeScript 7 (TS 6 nur fürs Linting), ESLint 9 plus oxlint als Vorab-Check, privates GitHub-Repo.
 
-1. **Vitest statt Jest** (Lernplattform nutzt Jest): einverstanden?
-2. **TypeScript 6.0 statt 7** und **ESLint 9 statt 10**: typescript-eslint und eslint-config-next unterstützen TS nur bis <6.1, `eslint-plugin-react`/`jsx-a11y` ESLint nur bis 9. Alternative wäre oxlint (kann `noInlineConfig` nicht).
-3. Kein Monorepo mehr: Mit Next und ohne eigenen Spielserver reicht eine App im Root (einfacher für Vercel). Grenzen zieht der Linter.
-4. Supabase und der Realtime-Ansatz (Broadcast, Route Handlers maßgeblich): weiterhin nur Vorschlag, gebaut wird hinter Interfaces mit lokalen Adaptern.
+Noch offen: **Backend** (Supabase, Convex oder Firebase), Bewertung in `docs/research/backend-choice.md`. Die Entscheidung fällt vor T8.
+
+**Nächster Schritt:** T1. Zuerst `docs/ARCHITECTURE.md` auf das Monorepo umschreiben, dann das Gerüst bauen.

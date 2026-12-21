@@ -40,6 +40,19 @@ Nutzer wörtlich: „warum vite und nicht next? ich glaube next wäre hier sehr 
 - Quiz-Schnittstelle: Logik (`QuizDefinition`: items, buildRound, answerMode, check) getrennt von der Ansicht (`QuizView`), siehe `docs/ARCHITECTURE.md`. Quiz (Inhalt) und Modus (Duell, Lernen, später Blitz und Tagesquiz) sind getrennt.
 - Daten: Flaggen-SVGs aus einer freien Bibliothek (z. B. flag-icons), Ländergrenzen aus Natural Earth, eigene Liste mit Schwierigkeiten.
 
+## Entscheidungen des Nutzers vom 2026-12-21 (verbindlich, gehen vor ältere Aussagen)
+
+Nutzer wörtlich: „monorepo immer du musst sicherstellen das es sauber und übersichtlich bleibt npm nutzen ich nutze kein pnpm vitest sind viel besser und das neuste Typscript da es mit go geschrieben wurde und ich weißt nich ob eslint 9 besser ist als oxlint und bitte nicht vergessen ein git repo zu erstellen und es in gitlab (github) zu veröffentlichen.“
+
+- **Monorepo, immer.** npm workspaces: `apps/web` (Next.js), `packages/*` (z. B. `quiz-core`, `quizzes/flags`, `quizzes/map`, `geo-data`, `ui` für Theme und Expressive-Wrapper, `config` für geteilte ESLint- und TS-Konfiguration). Es muss sauber und übersichtlich bleiben: klare Paketgrenzen, die der Linter prüft, keine Zirkelbezüge, jedes Paket mit eigener README in einem Satz. Vercel bekommt als Root Directory `apps/web`. `docs/ARCHITECTURE.md` beschreibt noch „eine App im Root“ und muss als erster Teil von T1 auf das Monorepo umgeschrieben werden.
+- **npm**, kein pnpm.
+- **Vitest** statt Jest.
+- **Neuestes TypeScript (7.x, der Go-Compiler)** für Typecheck und Build (`tsc` aus `typescript@7`). Weil typescript-eslint und eslint-config-next nur `typescript <6.1` unterstützen, läuft TS 6.0 zusätzlich **nur als Bibliothek für das Linting** mit, z. B. über einen npm-Alias. Sobald typescript-eslint TS 7 unterstützt, fällt TS 6 weg. Das so in `docs/ARCHITECTURE.md` begründen.
+- **Linter:** ESLint 9 (Flat Config) ist der Schiedsrichter: `noInlineConfig`, typbewusste Regeln, Paketgrenzen, Next-Regeln. **oxlint** kommt zusätzlich als schneller Vorab-Check in den Hook nach jeder Änderung (mit `eslint-plugin-oxlint`, damit Regeln nicht doppelt laufen). Ein eigener Check sperrt jede Disable-Kommentarform (`eslint-disable`, `oxlint-disable`, `@ts-ignore`, `@ts-nocheck`, `@ts-expect-error` ohne Begründung). Der Nutzer war unsicher. Wenn sich die Kombination als zu kompliziert erweist, bleibt nur ESLint 9: begründen und in PROGRESS festhalten.
+- **GitHub:** Das Repo ist **privat** auf GitHub veröffentlicht, Remote `origin`. Pushen auf `main` ist erlaubt, wenn Lint, Typecheck und Tests grün sind. Kein Force-Push.
+- **Backend (Supabase oder Alternative):** noch offen. Siehe `docs/research/backend-choice.md`. Der Nutzer entscheidet vor T8 (Duell). Bis dahin bleibt alles hinter Interfaces mit lokalen Adaptern.
+- **Weiterarbeit ab jetzt in VS Code** (Claude-Code-Erweiterung) in diesem Ordner.
+
 ## Reihenfolge
 
 1. Prototyp ✅
@@ -63,6 +76,6 @@ Nutzer wörtlich: „warum vite und nicht next? ich glaube next wäre hier sehr 
 
 ## Nicht ohne den Nutzer (solange er weg ist)
 
-- Keine Accounts oder API-Keys anlegen (Supabase, Hosting usw.), kein GitHub-Repo, kein Push, kein Deploy.
+- Keine Accounts oder API-Keys anlegen (Supabase, Hosting usw.), kein Deploy, kein Force-Push. Ein normaler Push zum eigenen privaten GitHub-Repo ist erlaubt (siehe oben).
 - In `.claude/settings.json` keine Erlaubnis-Regeln und keinen Permission-Modus für die KI selbst eintragen. Hooks und **deny**-Regeln sind erlaubt. Eine Allowlist kommt nur als Vorschlag in die Doku.
 - Nichts außerhalb von `/Users/abdullah/workspace/repos/QuizzMe` ändern. Lernplattform nur lesen.
