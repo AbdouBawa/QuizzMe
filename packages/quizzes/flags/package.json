@@ -8,6 +8,16 @@
     "./view": "./src/view/index.ts"
   },
   "devDependencies": {
-    "@quizzme/config": "*"
+    "@quizzme/config": "*",
+    "@types/react": "^19.3.4"
+  },
+  "dependencies": {
+    "@quizzme/geo-data": "*",
+    "@quizzme/quiz-core": "*",
+    "@quizzme/ui": "*",
+    "flag-icons": "^7.9.0"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
   }
 }

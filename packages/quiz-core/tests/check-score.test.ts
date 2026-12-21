@@ -1,0 +1,59 @@
+import { describe, expect, test } from "vitest";
+import { checkAnswer } from "../src/answer/check";
+import { createNameIndex } from "../src/answer/name-index";
+import type { Question } from "../src/model/question";
+import { scoreAnswer } from "../src/scoring/score";
+import { createFixedClock } from "../src/ports/clock";
+
+const names = createNameIndex([
+  { id: "TD", names: ["Tschad", "Chad"] },
+  { id: "NE", names: ["Niger"] },
+]);
+const choice: Question = {
+  index: 0,
+  itemId: "TD",
+  level: "easy",
+  mode: { kind: "choice", optionCount: 2 },
+  prompt: null,
+  options: ["NE", "TD"],
+};
+const typed: Question = { ...choice, level: "hard", mode: { kind: "type" }, options: null };
+
+describe("checkAnswer", () => {
+  test("choice", () => {
+    expect(checkAnswer(choice, { kind: "choice", itemId: "TD" }, names)).toBe(true);
+    expect(checkAnswer(choice, { kind: "choice", itemId: "NE" }, names)).toBe(false);
+    expect(checkAnswer(choice, { kind: "text", text: "Chad" }, names)).toBe(false);
+  });
+
+  test("typed", () => {
+    expect(checkAnswer(typed, { kind: "text", text: "chad" }, names)).toBe(true);
+    expect(checkAnswer(typed, { kind: "text", text: "Tschadd" }, names)).toBe(true);
+    expect(checkAnswer(typed, { kind: "text", text: "Niger" }, names)).toBe(false);
+    expect(checkAnswer(typed, { kind: "choice", itemId: "TD" }, names)).toBe(false);
+  });
+});
+
+describe("scoreAnswer", () => {
+  test("500 plus a linear time bonus", () => {
+    expect(scoreAnswer({ correct: true, elapsedMs: 0, limitMs: 10_000 })).toBe(1000);
+    expect(scoreAnswer({ correct: true, elapsedMs: 2_500, limitMs: 10_000 })).toBe(875);
+    expect(scoreAnswer({ correct: true, elapsedMs: 10_000, limitMs: 10_000 })).toBe(500);
+  });
+
+  test("wrong, late or broken input gives 0", () => {
+    expect(scoreAnswer({ correct: false, elapsedMs: 0, limitMs: 10_000 })).toBe(0);
+    expect(scoreAnswer({ correct: true, elapsedMs: 10_001, limitMs: 10_000 })).toBe(0);
+    expect(scoreAnswer({ correct: true, elapsedMs: 0, limitMs: 0 })).toBe(0);
+    expect(scoreAnswer({ correct: true, elapsedMs: -50, limitMs: 10_000 })).toBe(1000);
+  });
+
+  test("works with the fixed clock", () => {
+    const clock = createFixedClock(1_000);
+    const start = clock.now();
+    clock.advance(4_000);
+    expect(scoreAnswer({ correct: true, elapsedMs: clock.now() - start, limitMs: 8_000 })).toBe(
+      750,
+    );
+  });
+});

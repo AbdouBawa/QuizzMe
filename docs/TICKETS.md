@@ -15,8 +15,9 @@ ESLint 9 flat config: `eslint-config-next` (core-web-vitals, typescript), typesc
 ## T4 Sperren testen ✅
 Jede Sperre einmal direkt (Skript mit stdin-JSON → Exit 2) und einmal über den echten Tool-Aufruf mit absichtlichem Verstoß. Ergebnisse in `docs/PROGRESS.md`. Erst danach beginnt T5.
 
-## T5 Quiz-Kern und Daten ⬜
+## T5 Quiz-Kern und Daten ✅
 `packages/quiz-core`: Modell, Fragen bauen mit festem Mix (Standard 40/30/30, konfigurierbar), Antwortarten (4/3/tippen, konfigurierbar), Antwortprüfung (Akzente, Groß/klein, Tippfehler per Damerau-Levenshtein, Aliase), Wertung (500 + bis zu 500 Zeitbonus), Ports. `packages/geo-data`: Länderliste mit Schwierigkeit, Aliase DE/EN/FR, Namen per `Intl.DisplayNames`, Autocomplete-Suche.
+Umgesetzt mit zwei Abweichungen (ADR-0013): Suche und Prüfung liegen in `quiz-core` (`createNameIndex`), `geo-data` liefert nur Daten. Die Namen stehen als feste Tabellen in `geo-data`, einmalig aus `Intl.DisplayNames` erzeugt.
 
 ## T6 Flaggen-Quiz ⬜
 `packages/quizzes/flags` (logic + view mit `flag-icons`), Screens Start, Duell einrichten, Frage (4/3 Optionen, Tippen mit Autocomplete), Ergebnis nach Prototyp, lokal gegen einen Bot.

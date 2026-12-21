@@ -8,5 +8,8 @@
   },
   "devDependencies": {
     "@quizzme/config": "*"
+  },
+  "dependencies": {
+    "@quizzme/quiz-core": "*"
   }
 }

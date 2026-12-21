@@ -1,0 +1,23 @@
+[
+  { "id": "AU", "level": "easy", "aliases": {} },
+  { "id": "FJ", "level": "medium", "aliases": {} },
+  {
+    "id": "FM",
+    "level": "hard",
+    "aliases": {
+      "de": ["Föderierte Staaten von Mikronesien"],
+      "en": ["Federated States of Micronesia"]
+    }
+  },
+  { "id": "KI", "level": "hard", "aliases": {} },
+  { "id": "MH", "level": "hard", "aliases": {} },
+  { "id": "NR", "level": "hard", "aliases": {} },
+  { "id": "NZ", "level": "easy", "aliases": {} },
+  { "id": "PG", "level": "medium", "aliases": {} },
+  { "id": "PW", "level": "hard", "aliases": {} },
+  { "id": "SB", "level": "hard", "aliases": {} },
+  { "id": "TO", "level": "hard", "aliases": {} },
+  { "id": "TV", "level": "hard", "aliases": {} },
+  { "id": "VU", "level": "hard", "aliases": {} },
+  { "id": "WS", "level": "medium", "aliases": {} }
+]

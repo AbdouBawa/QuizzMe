@@ -1,0 +1,84 @@
+[
+  { "id": "AO", "level": "medium", "aliases": {} },
+  { "id": "BF", "level": "hard", "aliases": {} },
+  { "id": "BI", "level": "hard", "aliases": {} },
+  { "id": "BJ", "level": "hard", "aliases": {} },
+  { "id": "BW", "level": "hard", "aliases": {} },
+  {
+    "id": "CD",
+    "level": "medium",
+    "aliases": {
+      "de": ["DR Kongo", "Kongo-Kinshasa"],
+      "en": ["DR Congo", "DRC", "Democratic Republic of the Congo", "Congo-Kinshasa"],
+      "fr": ["RD Congo", "RDC", "Congo-Kinshasa"]
+    }
+  },
+  { "id": "CF", "level": "hard", "aliases": { "de": ["ZAR"], "en": ["CAR"], "fr": ["RCA"] } },
+  {
+    "id": "CG",
+    "level": "hard",
+    "aliases": {
+      "de": ["Kongo", "Kongo-Brazzaville"],
+      "en": ["Congo", "Congo-Brazzaville"],
+      "fr": ["Congo", "Congo-Brazzaville"]
+    }
+  },
+  { "id": "CI", "level": "medium", "aliases": { "de": ["Elfenbeinküste"], "en": ["Ivory Coast"] } },
+  { "id": "CM", "level": "medium", "aliases": {} },
+  {
+    "id": "CV",
+    "level": "hard",
+    "aliases": { "de": ["Kapverden"], "en": ["Cabo Verde"], "fr": ["Cabo Verde"] }
+  },
+  { "id": "DJ", "level": "hard", "aliases": {} },
+  { "id": "DZ", "level": "medium", "aliases": {} },
+  { "id": "EG", "level": "easy", "aliases": {} },
+  { "id": "ER", "level": "hard", "aliases": {} },
+  { "id": "ET", "level": "medium", "aliases": {} },
+  { "id": "GA", "level": "hard", "aliases": {} },
+  { "id": "GH", "level": "medium", "aliases": {} },
+  { "id": "GM", "level": "hard", "aliases": {} },
+  { "id": "GN", "level": "hard", "aliases": {} },
+  { "id": "GQ", "level": "hard", "aliases": {} },
+  { "id": "GW", "level": "hard", "aliases": {} },
+  { "id": "KE", "level": "easy", "aliases": {} },
+  { "id": "KM", "level": "hard", "aliases": {} },
+  { "id": "LR", "level": "hard", "aliases": {} },
+  { "id": "LS", "level": "hard", "aliases": {} },
+  { "id": "LY", "level": "medium", "aliases": {} },
+  { "id": "MA", "level": "easy", "aliases": {} },
+  { "id": "MG", "level": "medium", "aliases": {} },
+  { "id": "ML", "level": "hard", "aliases": {} },
+  { "id": "MR", "level": "hard", "aliases": {} },
+  { "id": "MU", "level": "hard", "aliases": {} },
+  { "id": "MW", "level": "hard", "aliases": {} },
+  { "id": "MZ", "level": "hard", "aliases": {} },
+  { "id": "NA", "level": "hard", "aliases": {} },
+  { "id": "NE", "level": "hard", "aliases": {} },
+  { "id": "NG", "level": "easy", "aliases": {} },
+  { "id": "RW", "level": "medium", "aliases": {} },
+  { "id": "SC", "level": "hard", "aliases": {} },
+  { "id": "SD", "level": "medium", "aliases": {} },
+  { "id": "SL", "level": "hard", "aliases": {} },
+  { "id": "SN", "level": "medium", "aliases": {} },
+  { "id": "SO", "level": "medium", "aliases": {} },
+  { "id": "SS", "level": "hard", "aliases": {} },
+  {
+    "id": "ST",
+    "level": "hard",
+    "aliases": { "en": ["Sao Tome and Principe"], "fr": ["São Tomé-et-Príncipe"] }
+  },
+  {
+    "id": "SZ",
+    "level": "hard",
+    "aliases": { "de": ["Swasiland"], "en": ["Swaziland"], "fr": ["Swaziland"] }
+  },
+  { "id": "TD", "level": "hard", "aliases": {} },
+  { "id": "TG", "level": "hard", "aliases": {} },
+  { "id": "TN", "level": "medium", "aliases": {} },
+  { "id": "TZ", "level": "medium", "aliases": {} },
+  { "id": "UG", "level": "medium", "aliases": {} },
+  { "id": "ZA", "level": "easy", "aliases": {} },
+  { "id": "ZM", "level": "hard", "aliases": {} },
+  { "id": "ZW", "level": "medium", "aliases": {} }
+]

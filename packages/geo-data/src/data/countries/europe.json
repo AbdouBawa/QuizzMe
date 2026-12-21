@@ -1,0 +1,96 @@
+[
+  { "id": "AD", "level": "hard", "aliases": {} },
+  { "id": "AL", "level": "medium", "aliases": {} },
+  { "id": "AT", "level": "easy", "aliases": {} },
+  {
+    "id": "BA",
+    "level": "medium",
+    "aliases": { "de": ["Bosnien"], "en": ["Bosnia"], "fr": ["Bosnie"] }
+  },
+  { "id": "BE", "level": "easy", "aliases": {} },
+  { "id": "BG", "level": "medium", "aliases": {} },
+  {
+    "id": "BY",
+    "level": "medium",
+    "aliases": { "de": ["Weißrussland"], "en": ["Byelorussia"], "fr": ["Biélorussie"] }
+  },
+  { "id": "CH", "level": "easy", "aliases": {} },
+  { "id": "CY", "level": "medium", "aliases": {} },
+  {
+    "id": "CZ",
+    "level": "medium",
+    "aliases": {
+      "de": ["Tschechische Republik"],
+      "en": ["Czech Republic"],
+      "fr": ["République tchèque"]
+    }
+  },
+  { "id": "DE", "level": "easy", "aliases": {} },
+  { "id": "DK", "level": "easy", "aliases": {} },
+  { "id": "EE", "level": "medium", "aliases": {} },
+  { "id": "ES", "level": "easy", "aliases": {} },
+  { "id": "FI", "level": "easy", "aliases": {} },
+  { "id": "FR", "level": "easy", "aliases": {} },
+  {
+    "id": "GB",
+    "level": "easy",
+    "aliases": {
+      "de": ["Großbritannien", "UK"],
+      "en": ["UK", "Great Britain", "Britain"],
+      "fr": ["Grande-Bretagne"]
+    }
+  },
+  { "id": "GR", "level": "easy", "aliases": {} },
+  { "id": "HR", "level": "medium", "aliases": {} },
+  { "id": "HU", "level": "medium", "aliases": {} },
+  { "id": "IE", "level": "easy", "aliases": {} },
+  { "id": "IS", "level": "medium", "aliases": {} },
+  { "id": "IT", "level": "easy", "aliases": {} },
+  { "id": "LI", "level": "hard", "aliases": {} },
+  { "id": "LT", "level": "medium", "aliases": {} },
+  { "id": "LU", "level": "medium", "aliases": {} },
+  { "id": "LV", "level": "medium", "aliases": {} },
+  { "id": "MC", "level": "hard", "aliases": {} },
+  { "id": "MD", "level": "hard", "aliases": { "de": ["Moldawien"] } },
+  { "id": "ME", "level": "hard", "aliases": {} },
+  {
+    "id": "MK",
+    "level": "hard",
+    "aliases": { "de": ["Mazedonien"], "en": ["Macedonia"], "fr": ["Macédoine"] }
+  },
+  { "id": "MT", "level": "medium", "aliases": {} },
+  {
+    "id": "NL",
+    "level": "easy",
+    "aliases": { "de": ["Holland"], "en": ["Holland"], "fr": ["Hollande"] }
+  },
+  { "id": "NO", "level": "easy", "aliases": {} },
+  { "id": "PL", "level": "easy", "aliases": {} },
+  { "id": "PT", "level": "easy", "aliases": {} },
+  { "id": "RO", "level": "medium", "aliases": {} },
+  { "id": "RS", "level": "medium", "aliases": {} },
+  {
+    "id": "RU",
+    "level": "easy",
+    "aliases": {
+      "de": ["Russische Föderation"],
+      "en": ["Russian Federation"],
+      "fr": ["Fédération de Russie"]
+    }
+  },
+  { "id": "SE", "level": "easy", "aliases": {} },
+  { "id": "SI", "level": "medium", "aliases": {} },
+  { "id": "SK", "level": "medium", "aliases": {} },
+  { "id": "SM", "level": "hard", "aliases": {} },
+  { "id": "UA", "level": "easy", "aliases": {} },
+  {
+    "id": "VA",
+    "level": "hard",
+    "aliases": {
+      "de": ["Vatikan", "Heiliger Stuhl"],
+      "en": ["Vatican", "Holy See"],
+      "fr": ["Vatican", "Saint-Siège"]
+    }
+  },
+  { "id": "XK", "level": "hard", "aliases": {} }
+]

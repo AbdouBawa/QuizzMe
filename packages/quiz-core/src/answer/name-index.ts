@@ -1,0 +1,111 @@
+import { damerauLevenshtein } from "./distance";
+import { normalize } from "./normalize";
+
+/** All accepted names of one item (display names in every language plus aliases). */
+export interface NameEntry {
+  readonly id: string;
+  readonly names: readonly string[];
+}
+
+export interface SearchHit {
+  readonly id: string;
+  /** The name that matched, as given in the entry (not normalized). */
+  readonly name: string;
+}
+
+/** Matches typed answers and powers autocomplete over a fixed set of items. */
+export interface NameIndex {
+  /** Item id for a typed answer, or null if nothing (or more than one item) fits. */
+  match(input: string): string | null;
+  /** Autocomplete suggestions, best first, one hit per item. */
+  search(input: string, limit?: number): SearchHit[];
+}
+
+/** Allowed typos, scaled by the length of the candidate name. */
+export function typoTolerance(normalizedName: string): number {
+  if (normalizedName.length <= 4) return 0;
+  if (normalizedName.length <= 8) return 1;
+  return 2;
+}
+
+interface IndexedName {
+  readonly id: string;
+  readonly name: string;
+  readonly key: string;
+}
+
+function buildNames(entries: readonly NameEntry[]): IndexedName[] {
+  const seen = new Set<string>();
+  const result: IndexedName[] = [];
+  for (const entry of entries) {
+    for (const name of entry.names) {
+      const key = normalize(name);
+      const unique = `${entry.id}\u0000${key}`;
+      if (key === "" || seen.has(unique)) continue;
+      seen.add(unique);
+      result.push({ id: entry.id, name, key });
+    }
+  }
+  return result;
+}
+
+function bestFuzzyId(names: readonly IndexedName[], key: string): string | null {
+  const best = new Map<string, number>();
+  for (const candidate of names) {
+    const tolerance = typoTolerance(candidate.key);
+    const distance = damerauLevenshtein(key, candidate.key, tolerance);
+    if (distance > tolerance) continue;
+    best.set(candidate.id, Math.min(distance, best.get(candidate.id) ?? Infinity));
+  }
+  let winner: string | null = null;
+  let winnerDistance = Infinity;
+  let tie = false;
+  for (const [id, distance] of best) {
+    if (distance < winnerDistance) {
+      winner = id;
+      winnerDistance = distance;
+      tie = false;
+    } else if (distance === winnerDistance) {
+      tie = true;
+    }
+  }
+  return tie ? null : winner;
+}
+
+function rank(candidate: IndexedName, key: string): number | null {
+  if (candidate.key === key) return 0;
+  if (candidate.key.startsWith(key)) return 1;
+  if (candidate.key.split(" ").some((word) => word.startsWith(key))) return 2;
+  const prefix = candidate.key.slice(0, key.length);
+  const tolerance = typoTolerance(prefix);
+  return damerauLevenshtein(key, prefix, tolerance) <= tolerance ? 3 : null;
+}
+
+/** Builds an index over the given entries. Exact matches win; typos only if unambiguous. */
+export function createNameIndex(entries: readonly NameEntry[]): NameIndex {
+  const names = buildNames(entries);
+  return {
+    match(input) {
+      const key = normalize(input);
+      if (key === "") return null;
+      const exact = new Set(names.filter((n) => n.key === key).map((n) => n.id));
+      if (exact.size > 0) return exact.size === 1 ? ([...exact][0] ?? null) : null;
+      return bestFuzzyId(names, key);
+    },
+    search(input, limit = 8) {
+      const key = normalize(input);
+      if (key === "") return [];
+      const best = new Map<string, { hit: SearchHit; score: number }>();
+      for (const candidate of names) {
+        const score = rank(candidate, key);
+        const current = best.get(candidate.id);
+        if (score === null || (current && current.score <= score)) continue;
+        best.set(candidate.id, { hit: { id: candidate.id, name: candidate.name }, score });
+      }
+      return [...best.values()]
+        .toSorted((a, b) => a.score - b.score || a.hit.name.localeCompare(b.hit.name))
+        .slice(0, limit)
+        .map((entry) => entry.hit);
+    },
+  };
+}

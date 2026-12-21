@@ -41,6 +41,16 @@ Stand: 2026-12-21
   - `autoCompactWindow` ist in jeder Settings-Datei erlaubt (Mindestwert 100000). `/autocompact` des Nutzers (steht unter `modelSettings`) hat für das Modell Vorrang vor dem Projektwert.
   - Deny-Regeln: Force-Push, `--no-verify`, `git commit -n *`, `.env` und `.env.*` lesen, ausgenommen `.env.example` (`Read(!.env.example)`, Verneinung laut permissions.md; Ausnahme nicht live getestet, weil es keine `.env.example` gibt).
 
+- **T5 Quiz-Kern und Daten** ✅ (2026-12-21), ADR-0013:
+  - `packages/quiz-core`: Modell (`Level`, `Mix`, `AnswerMode` mit `optionCount`, `Answer`, `Question`, `PublicQuestion` nur über `toPublicQuestion`, `QuizDefinition` mit undurchsichtigem `prompt`), `buildQuestions` (größter Rest, Fehlbetrag an die nächste Stufe, `RangeError` bei zu wenigen Items, Optionen = Item-IDs gemischt), `normalize`, `damerauLevenshtein`, `createNameIndex` (`match` und `search`), `checkAnswer`, `scoreAnswer`, Ports `Rng` (mulberry32 mit Seed), `Clock`, `ProgressStore`.
+  - Tippfehler-Toleranz nach Länge des Kandidaten (bis 4 Zeichen 0, bis 8 Zeichen 1, sonst 2). Exakt gewinnt, Gleichstand zwischen zwei Ländern wird abgelehnt. Getestet mit Iran/Irak, Niger/Nigeria, Austria/Australia, Tschad/Chad/Tchad, USA, Holland.
+  - `packages/geo-data`: 197 Länder als JSON pro Kontinent (leicht 44, mittel 72, schwer 81), Aliase de/en/fr, feste Namenstabellen `src/data/names/{de,en,fr}.json` aus `scripts/generate-country-names.mjs`, `countryName`, `countryNameEntries`.
+  - Echte-Daten-Test in `packages/quizzes/flags/tests/country-names.test.ts`: kein Name gehört zu zwei Ländern, jeder Name findet sein Land.
+  - JSON-Import vorab geprüft: TS 7, ESLint, oxlint und `convex-test` liefen mit einem kurzen Probe-Import im Backend (danach entfernt). `next build` bindet `geo-data` erst mit T6 ein; die Pakete stehen schon in `transpilePackages`.
+  - Neu: `vitest.config.ts` in `quiz-core`, `geo-data`, `quizzes/flags`, `quizzes/map`. Die `tsconfig.json` dieser vier Pakete nimmt jetzt auch `tests` und `vitest.config.ts` auf (wie im Backend), sonst kann ESLint die Tests nicht prüfen. Das ist keine Lockerung.
+  - Die Backend-Beispiel-Query importiert jetzt `normalize` statt des entfernten Platzhalters.
+  - Vorgriff auf T6 (nur Logik): `flagsQuiz` in `packages/quizzes/flags/src/logic/flags-quiz.ts` mit `FlagPrompt = { kind: "flag", code }` (ISO, klein), Prüfung über einen beim ersten Aufruf gebauten Namensindex. Tests in `tests/flags-quiz.test.ts`. Ansicht und Web folgen in T6.
+
 ### T4: Sperren-Tests (2026-12-21)
 
 (a) = Hook-Skript direkt mit JSON auf stdin (`sh <Skript im Scratchpad>`, 28 Fälle, außerdem dauerhaft als Vitest in `scripts/hooks/tests/`: `npx vitest run --project scripts`). (b) = echter Werkzeug-Aufruf der KI mit absichtlichem Verstoß, jeweils mit `--dry-run` bzw. auf Wegwerfdateien. Alle Hooks wurden für den Helfer-Agent **live geladen**, sobald `.claude/settings.json` existierte.
@@ -74,9 +84,12 @@ Stand: 2026-12-21
 
 ## In Arbeit
 
-- Nichts. Nächstes Ticket: T5 (Quiz-Kern und Daten).
+- Nichts. Nächstes Ticket: T6 (Flaggen-Quiz).
 
 ## Gekürzt
+
+- T5: Falsche Antwortoptionen sind zufällig gewählt, nicht nach Ähnlichkeit (z. B. ähnliche Flaggen).
+- T5: `ProgressStore` ist nur ein minimales Interface, die Umsetzung kommt mit dem Lernmodus.
 
 - Der Linkcheck prüft nur, ob die Zieldatei existiert, keine `#Anker` (`scripts/check-doc-links.mjs`, ADR-0012). Grund: `remark-validate-links` zieht viele Pakete nach sich.
 - Markdown-Regeln für Leerzeilen um Überschriften und Listen, lose URLs und Tabellenstil sind abgeschaltet (deutsche Prosa, breite Tabellen).
@@ -114,9 +127,12 @@ Stand: 2026-12-21
 
 ## Als Nächstes
 
-Tickets T5–T8 in `docs/TICKETS.md`, der Reihe nach. T4 (alle Sperren getestet) ist fertig, T5 darf beginnen.
+Tickets T6–T8 in `docs/TICKETS.md`, der Reihe nach. T5 ist fertig.
 
 ## Offene Fragen an den Nutzer
+
+- **Für T7 (Technik, keine Frage an den Nutzer):** Der Prompt einer Flaggen- oder Kartenfrage enthält vermutlich den Dateinamen des Bildes (z. B. `td.svg`), und der verrät die Lösung. T7 muss das lösen (z. B. ein Token pro Runde, über das der Server das Bild ausliefert) oder ausdrücklich als Restrisiko festhalten. Der Prompt ist in `quiz-core` generisch, die Form lässt sich also austauschen.
+- **Für T7:** Beim Tippen kann der Client die ID des gewählten Autocomplete-Vorschlags mitschicken. Die Namen sind feste Tabellen, Server und Browser kennen also dieselben Namen.
 
 - **Schrift beim Bauen aus dem Internet:** Roboto Flex kommt über `next/font/google`. `npm run build` lädt die Schrift dabei einmal von Google herunter und braucht dafür Internet. Auf Vercel ist das kein Problem. Ein Bau ganz ohne Internet würde scheitern. Ist das in Ordnung? (Vorläufig akzeptiert.)
 - **Wo liegt das lokale Convex-Programm?** Das lokale Convex-Backend (etwa 170 MB) liegt zurzeit im Projekt unter `.local/convex-home/` (ignoriert), damit nichts außerhalb des Projekts verändert wird. Darf es stattdessen normal im Benutzerordner (`~/.cache/convex`) liegen? Dann teilen sich mehrere Projekte eine Kopie.

@@ -46,12 +46,12 @@ QuizzMe/
       src/
         model/                  Typen: Item, Schwierigkeit, Frage, öffentliche Frage, Antwortart, Mix
         questions/              Fragen fürs Duell bauen (fester Mix, z. B. 40/30/30), Antwortoptionen ziehen
-        answer/                 Antwort prüfen: Akzente, Groß/klein, Tippfehler, Aliase
+        answer/                 Antwort prüfen und Autocomplete: Normalisieren, Tippfehler (Damerau-Levenshtein), Namensindex (ADR-0013)
         scoring/                500 Punkte + bis zu 500 Zeitbonus
         duel/                   Duell-Zustandsautomat (Phasen, Deadlines) als reine Funktionen
         learn/                  verteilte Wiederholung (Leitner-Boxen)
         ports/                  Interfaces: Rng, Clock, ProgressStore
-    geo-data/                   @quizzme/geo-data: Länder (ISO, Kontinent, Schwierigkeit), Aliase, Namen per Intl.DisplayNames
+    geo-data/                   @quizzme/geo-data: Länder (ISO, Kontinent, Schwierigkeit), Aliase, Namenstabellen de/en/fr (ADR-0013)
     quizzes/
       flags/                    @quizzme/quiz-flags: src/logic (QuizDefinition) und src/view (React, Flaggenbild)
       map/                      @quizzme/quiz-map: gleiche Aufteilung (Ticket „Karte“)
@@ -106,14 +106,18 @@ Begriffe wie in `docs/GLOSSARY.md`: Eine **Runde** ist eine Frage im Duell (Star
 Logik und Ansicht sind getrennt, weil der Server nur die Logik braucht und die Lösung nie zum Client darf.
 
 ```ts
-// packages/quiz-core: Logik, läuft in Convex und im Browser
-interface QuizDefinition<TItem extends QuizItem = QuizItem> {
-  id: string                                       // "flags", "map", …
-  items: readonly TItem[]                          // alle Länder mit Schwierigkeit
-  answerMode(level: Level): AnswerMode             // leicht: 4 Optionen, mittel: 3, schwer: tippen (konfigurierbar)
-  buildQuestions(config: QuestionConfig, rng: Rng): Question[]
-  check(question: Question, answer: Answer, locale: string): boolean
+// packages/quiz-core: Logik, läuft in Convex und im Browser (Stand T5)
+interface QuizDefinition<TItem extends QuizItem = QuizItem, TPrompt = unknown> {
+  id: string                                         // "flags", "map", …
+  items: readonly TItem[]                            // alle Länder mit Schwierigkeit
+  prompt(item: TItem, rng: Rng): TPrompt             // undurchsichtige Nutzlast, z. B. die Flagge
+  buildQuestions(config: QuestionConfig, rng: Rng): Question<TPrompt>[]  // meist über buildQuestions() aus quiz-core
+  check(question: Question<TPrompt>, answer: Answer, locale: string): boolean  // meist über checkAnswer()
 }
+// QuestionConfig = { count, mix (z. B. 40/30/30), answerModes (pro Stufe: choice mit optionCount oder type) }
+// Question = { index, itemId, level, mode, prompt, options (Item-IDs, gemischt, oder null) }
+// PublicQuestion = Question ohne itemId, entsteht nur über toPublicQuestion()
+// Answer = { kind: "choice", itemId } | { kind: "text", text }
 
 // packages/quizzes/<quiz>/src/view: Ansicht, nur im Browser
 interface QuizView {
@@ -190,7 +194,7 @@ Gast und Konto laufen über **Convex Auth**: Der Gast bekommt einen anonymen Nut
 - Alle Texte der Oberfläche stehen in `apps/web/messages/de.json` und `en.json`. Ein Test prüft, dass beide dieselben Schlüssel haben.
 - Routen: `/de/…` und `/en/…` (`next-intl`; die Datei `apps/web/src/proxy.ts` wählt die Sprache beim ersten Besuch. Next.js 16 nennt die frühere „Middleware“ jetzt „Proxy“). Der Sprachschalter oben auf der Startseite und in den Einstellungen wechselt die Route.
 - Der Linter verbietet Text direkt im JSX, damit nichts unübersetzt bleibt.
-- Ländernamen kommen aus `Intl.DisplayNames` (CLDR, in Node, Convex und Browser eingebaut). Die Alias-Liste in `geo-data` ergänzt „USA“, „Holland“, „Tchad“.
+- Ländernamen stehen als feste Tabellen in `geo-data` (`src/data/names/{de,en,fr}.json`), einmalig aus `Intl.DisplayNames` erzeugt (`scripts/generate-country-names.mjs`) und von Hand nachgebessert. So zeigen und akzeptieren Server und alle Browser dieselben Namen (ADR-0013). Die Alias-Liste in `geo-data` ergänzt „USA“, „Holland“, „Elfenbeinküste“ usw.
 
 ## Technik und Versionen
 

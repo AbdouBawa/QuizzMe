@@ -5,7 +5,13 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   // Workspace packages are consumed as TypeScript source (exports -> src).
-  transpilePackages: ["@quizzme/ui", "@quizzme/quiz-flags"],
+  transpilePackages: [
+    "@quizzme/ui",
+    "@quizzme/quiz-core",
+    "@quizzme/geo-data",
+    "@quizzme/quiz-flags",
+    "@quizzme/quiz-map",
+  ],
 };
 
 export default withNextIntl(nextConfig);

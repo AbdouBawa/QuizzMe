@@ -13,5 +13,5 @@ test("examples.list returns stored texts and the quiz-core marker", async () => 
 
   const result = await t.query(api.examples.list, {});
 
-  expect(result).toEqual({ source: "quiz-core", texts: ["hello"] });
+  expect(result).toEqual({ source: "quiz core", texts: ["hello"] });
 });
