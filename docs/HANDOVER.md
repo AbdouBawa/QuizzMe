@@ -3,6 +3,18 @@
 Stand: 2026-12-21. Dieses Dokument ist die Quelle der Wahrheit für jede neue Sitzung.
 Zuerst ganz lesen, dann `docs/PROGRESS.md` (sobald vorhanden) für den aktuellen Stand.
 
+## Arbeitsregeln vom 2026-12-22 (verbindlich, gehen allen anderen Regeln vor)
+
+Anlass: unabhängige Prüfung. Der Code ist gut, aber zu viel Aufwand ging in Dinge, die der Nutzer nicht braucht, und es war lange nichts spielbar.
+
+1. **Fokus:** Nur Tickets aus `docs/TICKETS.md`, in deren Reihenfolge. Keine neuen Quizze, Funktionen oder Pakete außerhalb der Tickets. Gute Ideen als Vorschlag unter „Später“ in `docs/TICKETS.md` eintragen und den Nutzer fragen, nicht bauen.
+2. **Fertig heißt ausprobierbar:** Am Ende jedes Tickets dem Nutzer auf einfachem Deutsch schreiben: a) was neu ist (3–5 Punkte), b) wie man es ausprobiert (genaue Befehle, URL, was klicken), c) was fehlt oder bekannt kaputt ist. Ohne etwas Sichtbares ist ein Ticket nicht fertig, außer das Ticket sagt es ausdrücklich.
+3. **Prüfung auf GitHub:** Ein GitHub-Actions-Workflow prüft jeden Push auf `main` und jeden Pull Request (`npm ci`, `lint`, `typecheck`, `test`, `build`, `format:check`, Node aus `.nvmrc`). GitHub-Einstellungen ändert nur der Nutzer. Die Hook-Skripte in `scripts/hooks` bleiben, wie sie sind: keine neuen Regeln, kein weiteres Härten, außer eine Sperre wurde nachweislich umgangen; dann zuerst dem Nutzer Bescheid sagen.
+4. **Nicht auf Vorrat bauen:** Nur was ein Ticket oder HANDOVER verlangt (z. B. ein Duell hat immer 10 Fragen à 15 Sekunden, keine Auswahl).
+5. **Doku kurz:** `docs/PROGRESS.md` höchstens etwa eine Bildschirmseite: aktueller Stand, nächster Schritt, offene Fragen. Details gehören in Commits oder ADRs. Neue ADRs nur für echte Entscheidungen mit Alternativen.
+6. **Nicht nur sich selbst prüfen:** Tests prüfen die Anforderungen aus HANDOVER und TICKETS, nicht die eigene Umsetzung: erst aufschreiben, was laut Anforderung passieren muss, dann den Test. Nach jedem Ticket prüft ein frischer Subagent (Typ `researcher`, nur lesend) den Diff. Er bekommt nur den Diff und die Anforderung, nicht Plan oder Begründung, und sucht Fehler und unnötigen Code. Seine Punkte abarbeiten oder kurz begründen, warum nicht.
+7. **Im Zweifel fragen:** Bei allem außerhalb der Tickets, bei neuen Abhängigkeiten und bei Änderungen an Konfiguration, Hooks oder GitHub erst fragen, dann machen.
+
 ## Produkt (vom Nutzer bestätigt)
 
 - **1-gegen-1-Quiz-Duelle**: Flaggen, Karte (Land markiert, Namen eintippen), später viele weitere Quizze. Die Software muss flexibel erweiterbar sein.
