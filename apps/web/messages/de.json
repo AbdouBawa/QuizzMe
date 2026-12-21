@@ -15,5 +15,9 @@
     "title": "Karten-Quiz",
     "mapLabel": "Markiertes Land auf der Weltkarte",
     "question": "Welches Land ist markiert?"
+  },
+  "QuizCapitals": {
+    "title": "Hauptstädte",
+    "question": "Wie heißt die Hauptstadt?"
   }
 }

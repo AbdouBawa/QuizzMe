@@ -15,6 +15,7 @@
     "@mui/material": "^9.6.0",
     "@mui/material-nextjs": "^9.6.0",
     "@quizzme/geo-data": "*",
+    "@quizzme/quiz-capitals": "*",
     "@quizzme/quiz-core": "*",
     "@quizzme/quiz-flags": "*",
     "@quizzme/quiz-map": "*",

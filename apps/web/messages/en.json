@@ -15,5 +15,9 @@
     "title": "Map quiz",
     "mapLabel": "Highlighted country on the world map",
     "question": "Which country is highlighted?"
+  },
+  "QuizCapitals": {
+    "title": "Capitals",
+    "question": "What is the capital?"
   }
 }
