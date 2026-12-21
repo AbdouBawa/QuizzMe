@@ -5,11 +5,69 @@
   },
   "Home": {
     "title": "QuizzMe",
-    "greeting": "Hallo! Fordere deine Freunde zum Quiz-Duell heraus."
+    "greeting": "Hallo! Fordere deine Freunde zum Quiz-Duell heraus.",
+    "playBot": "Gegen Bot spielen",
+    "tagline": "Flaggen erkennen, schneller sein, gewinnen.",
+    "botHint": "Übe jetzt gegen den Bot. Duelle mit Freunden kommen bald."
   },
   "LanguageSwitcher": {
     "label": "Sprache wechseln",
     "switchTo": "English"
+  },
+  "Quizzes": {
+    "flags": "Flaggen",
+    "map": "Karte"
+  },
+  "Levels": {
+    "easy": "Leicht",
+    "medium": "Mittel",
+    "hard": "Schwer"
+  },
+  "Setup": {
+    "title": "Neues Duell",
+    "back": "Zurück",
+    "chooseQuiz": "Quiz wählen",
+    "difficulty": "Schwierigkeit",
+    "easyHint": "4 Antworten",
+    "mediumHint": "6 Antworten",
+    "hardHint": "Selbst eintippen",
+    "rules": "{count} Fragen · {seconds} Sekunden pro Frage",
+    "playBot": "Gegen Bot spielen",
+    "inviteFriend": "Freund einladen",
+    "soon": "bald",
+    "bot": "Bot"
+  },
+  "Question": {
+    "progress": "Frage {round} von {total}",
+    "you": "Du",
+    "prompt": "Welches Land ist das?",
+    "flagLabel": "Flagge",
+    "timeLeft": "Verbleibende Zeit",
+    "typeLabel": "Land eintippen",
+    "typeHint": "Akzente und kleine Tippfehler sind egal.",
+    "submit": "Antworten",
+    "correct": "Richtig!",
+    "wrong": "Leider falsch.",
+    "solution": "Lösung: {name}",
+    "noAnswer": "keine Antwort",
+    "points": "+{points}",
+    "next": "Weiter",
+    "toResult": "Zum Ergebnis",
+    "opponentAnswering": "{name} antwortet …",
+    "yourAnswer": "Deine Antwort: {answer}",
+    "countdown": "({seconds})"
+  },
+  "Result": {
+    "won": "Gewonnen!",
+    "lost": "Verloren",
+    "draw": "Unentschieden",
+    "score": "{me} : {opponent}",
+    "byLevel": "Richtig nach Schwierigkeit",
+    "levelLine": "{correct} von {total}",
+    "missed": "Das übst du noch",
+    "noMissed": "Alles richtig, stark!",
+    "rematch": "Revanche",
+    "home": "Zum Start"
   },
   "QuizMap": {
     "title": "Karten-Quiz",

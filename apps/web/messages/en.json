@@ -5,11 +5,69 @@
   },
   "Home": {
     "title": "QuizzMe",
-    "greeting": "Hi! Challenge your friends to a quiz duel."
+    "greeting": "Hi! Challenge your friends to a quiz duel.",
+    "playBot": "Play against the bot",
+    "tagline": "Spot the flag, be faster, win.",
+    "botHint": "Practice against the bot now. Duels with friends are coming soon."
   },
   "LanguageSwitcher": {
     "label": "Change language",
     "switchTo": "Deutsch"
+  },
+  "Quizzes": {
+    "flags": "Flags",
+    "map": "Map"
+  },
+  "Levels": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "Setup": {
+    "title": "New duel",
+    "back": "Back",
+    "chooseQuiz": "Choose a quiz",
+    "difficulty": "Difficulty",
+    "easyHint": "4 answers",
+    "mediumHint": "6 answers",
+    "hardHint": "Type it yourself",
+    "rules": "{count} questions · {seconds} seconds each",
+    "playBot": "Play against the bot",
+    "inviteFriend": "Invite a friend",
+    "soon": "soon",
+    "bot": "Bot"
+  },
+  "Question": {
+    "progress": "Question {round} of {total}",
+    "you": "You",
+    "prompt": "Which country is this?",
+    "flagLabel": "Flag",
+    "timeLeft": "Time left",
+    "typeLabel": "Type the country",
+    "typeHint": "Accents and small typos don't matter.",
+    "submit": "Answer",
+    "correct": "Correct!",
+    "wrong": "Sorry, wrong.",
+    "solution": "Answer: {name}",
+    "noAnswer": "no answer",
+    "points": "+{points}",
+    "next": "Next",
+    "toResult": "See result",
+    "opponentAnswering": "{name} is answering …",
+    "yourAnswer": "Your answer: {answer}",
+    "countdown": "({seconds})"
+  },
+  "Result": {
+    "won": "You won!",
+    "lost": "You lost",
+    "draw": "Draw",
+    "score": "{me} : {opponent}",
+    "byLevel": "Correct by difficulty",
+    "levelLine": "{correct} of {total}",
+    "missed": "Worth practicing",
+    "noMissed": "All correct, great!",
+    "rematch": "Rematch",
+    "home": "Home"
   },
   "QuizMap": {
     "title": "Map quiz",
