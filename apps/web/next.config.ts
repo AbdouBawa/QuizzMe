@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     "@quizzme/geo-data",
     "@quizzme/quiz-flags",
     "@quizzme/quiz-map",
+    "@quizzme/quiz-capitals",
   ],
 };
 

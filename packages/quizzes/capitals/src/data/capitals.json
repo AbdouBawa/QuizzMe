@@ -1,0 +1,1775 @@
+{
+  "AD": {
+    "names": {
+      "de": ["Andorra la Vella"],
+      "en": ["Andorra la Vella"],
+      "fr": ["Andorre-la-Vieille"]
+    },
+    "aliases": [],
+    "latlng": [42.51, 1.52]
+  },
+  "AE": {
+    "names": {
+      "de": ["Abu Dhabi"],
+      "en": ["Abu Dhabi"],
+      "fr": ["Abou Dabi"]
+    },
+    "aliases": ["Abu Zabi"],
+    "latlng": [24.45, 54.38]
+  },
+  "AF": {
+    "names": {
+      "de": ["Kabul"],
+      "en": ["Kabul"],
+      "fr": ["Kaboul"]
+    },
+    "aliases": [],
+    "latlng": [34.53, 69.17]
+  },
+  "AG": {
+    "names": {
+      "de": ["St. John’s"],
+      "en": ["Saint John’s"],
+      "fr": ["Saint John’s"]
+    },
+    "aliases": ["St. John's"],
+    "latlng": [17.12, -61.85]
+  },
+  "AL": {
+    "names": {
+      "de": ["Tirana"],
+      "en": ["Tirana"],
+      "fr": ["Tirana"]
+    },
+    "aliases": [],
+    "latlng": [41.33, 19.82]
+  },
+  "AM": {
+    "names": {
+      "de": ["Jerewan"],
+      "en": ["Yerevan"],
+      "fr": ["Erevan"]
+    },
+    "aliases": ["Eriwan"],
+    "latlng": [40.18, 44.51]
+  },
+  "AO": {
+    "names": {
+      "de": ["Luanda"],
+      "en": ["Luanda"],
+      "fr": ["Luanda"]
+    },
+    "aliases": [],
+    "latlng": [-8.84, 13.23]
+  },
+  "AR": {
+    "names": {
+      "de": ["Buenos Aires"],
+      "en": ["Buenos Aires"],
+      "fr": ["Buenos Aires"]
+    },
+    "aliases": [],
+    "latlng": [-34.6, -58.38]
+  },
+  "AT": {
+    "names": {
+      "de": ["Wien"],
+      "en": ["Vienna"],
+      "fr": ["Vienne"]
+    },
+    "aliases": [],
+    "latlng": [48.21, 16.37]
+  },
+  "AU": {
+    "names": {
+      "de": ["Canberra"],
+      "en": ["Canberra"],
+      "fr": ["Canberra"]
+    },
+    "aliases": [],
+    "latlng": [-35.28, 149.13]
+  },
+  "AZ": {
+    "names": {
+      "de": ["Baku"],
+      "en": ["Baku"],
+      "fr": ["Bakou"]
+    },
+    "aliases": [],
+    "latlng": [40.41, 49.87]
+  },
+  "BA": {
+    "names": {
+      "de": ["Sarajevo"],
+      "en": ["Sarajevo"],
+      "fr": ["Sarajevo"]
+    },
+    "aliases": [],
+    "latlng": [43.86, 18.41]
+  },
+  "BB": {
+    "names": {
+      "de": ["Bridgetown"],
+      "en": ["Bridgetown"],
+      "fr": ["Bridgetown"]
+    },
+    "aliases": [],
+    "latlng": [13.1, -59.62]
+  },
+  "BD": {
+    "names": {
+      "de": ["Dhaka"],
+      "en": ["Dhaka"],
+      "fr": ["Dacca"]
+    },
+    "aliases": ["Dakka"],
+    "latlng": [23.81, 90.41]
+  },
+  "BE": {
+    "names": {
+      "de": ["Brüssel"],
+      "en": ["Brussels"],
+      "fr": ["Bruxelles"]
+    },
+    "aliases": [],
+    "latlng": [50.85, 4.35]
+  },
+  "BF": {
+    "names": {
+      "de": ["Ouagadougou"],
+      "en": ["Ouagadougou"],
+      "fr": ["Ouagadougou"]
+    },
+    "aliases": [],
+    "latlng": [12.37, -1.52]
+  },
+  "BG": {
+    "names": {
+      "de": ["Sofia"],
+      "en": ["Sofia"],
+      "fr": ["Sofia"]
+    },
+    "aliases": [],
+    "latlng": [42.7, 23.32]
+  },
+  "BH": {
+    "names": {
+      "de": ["Manama"],
+      "en": ["Manama"],
+      "fr": ["Manama"]
+    },
+    "aliases": [],
+    "latlng": [26.23, 50.59]
+  },
+  "BI": {
+    "names": {
+      "de": ["Gitega", "Bujumbura"],
+      "en": ["Gitega", "Bujumbura"],
+      "fr": ["Gitega", "Bujumbura"]
+    },
+    "aliases": [],
+    "latlng": [-3.43, 29.93]
+  },
+  "BJ": {
+    "names": {
+      "de": ["Porto-Novo"],
+      "en": ["Porto-Novo"],
+      "fr": ["Porto-Novo"]
+    },
+    "aliases": [],
+    "latlng": [6.5, 2.6]
+  },
+  "BN": {
+    "names": {
+      "de": ["Bandar Seri Begawan"],
+      "en": ["Bandar Seri Begawan"],
+      "fr": ["Bandar Seri Begawan"]
+    },
+    "aliases": [],
+    "latlng": [4.9, 114.94]
+  },
+  "BO": {
+    "names": {
+      "de": ["Sucre", "La Paz"],
+      "en": ["Sucre", "La Paz"],
+      "fr": ["Sucre", "La Paz"]
+    },
+    "aliases": [],
+    "latlng": [-19.04, -65.26]
+  },
+  "BR": {
+    "names": {
+      "de": ["Brasília"],
+      "en": ["Brasília"],
+      "fr": ["Brasília"]
+    },
+    "aliases": [],
+    "latlng": [-15.79, -47.88]
+  },
+  "BS": {
+    "names": {
+      "de": ["Nassau"],
+      "en": ["Nassau"],
+      "fr": ["Nassau"]
+    },
+    "aliases": [],
+    "latlng": [25.05, -77.35]
+  },
+  "BT": {
+    "names": {
+      "de": ["Thimphu"],
+      "en": ["Thimphu"],
+      "fr": ["Thimphou"]
+    },
+    "aliases": [],
+    "latlng": [27.47, 89.64]
+  },
+  "BW": {
+    "names": {
+      "de": ["Gaborone"],
+      "en": ["Gaborone"],
+      "fr": ["Gaborone"]
+    },
+    "aliases": [],
+    "latlng": [-24.65, 25.91]
+  },
+  "BY": {
+    "names": {
+      "de": ["Minsk"],
+      "en": ["Minsk"],
+      "fr": ["Minsk"]
+    },
+    "aliases": [],
+    "latlng": [53.9, 27.57]
+  },
+  "BZ": {
+    "names": {
+      "de": ["Belmopan"],
+      "en": ["Belmopan"],
+      "fr": ["Belmopan"]
+    },
+    "aliases": [],
+    "latlng": [17.25, -88.77]
+  },
+  "CA": {
+    "names": {
+      "de": ["Ottawa"],
+      "en": ["Ottawa"],
+      "fr": ["Ottawa"]
+    },
+    "aliases": [],
+    "latlng": [45.42, -75.7]
+  },
+  "CD": {
+    "names": {
+      "de": ["Kinshasa"],
+      "en": ["Kinshasa"],
+      "fr": ["Kinshasa"]
+    },
+    "aliases": [],
+    "latlng": [-4.32, 15.31]
+  },
+  "CF": {
+    "names": {
+      "de": ["Bangui"],
+      "en": ["Bangui"],
+      "fr": ["Bangui"]
+    },
+    "aliases": [],
+    "latlng": [4.39, 18.56]
+  },
+  "CG": {
+    "names": {
+      "de": ["Brazzaville"],
+      "en": ["Brazzaville"],
+      "fr": ["Brazzaville"]
+    },
+    "aliases": [],
+    "latlng": [-4.27, 15.28]
+  },
+  "CH": {
+    "names": {
+      "de": ["Bern"],
+      "en": ["Bern"],
+      "fr": ["Berne"]
+    },
+    "aliases": [],
+    "latlng": [46.95, 7.45]
+  },
+  "CI": {
+    "names": {
+      "de": ["Yamoussoukro"],
+      "en": ["Yamoussoukro"],
+      "fr": ["Yamoussoukro"]
+    },
+    "aliases": [],
+    "latlng": [6.82, -5.28]
+  },
+  "CL": {
+    "names": {
+      "de": ["Santiago de Chile"],
+      "en": ["Santiago"],
+      "fr": ["Santiago"]
+    },
+    "aliases": ["Santiago de Chile"],
+    "latlng": [-33.45, -70.67]
+  },
+  "CM": {
+    "names": {
+      "de": ["Yaoundé", "Jaunde"],
+      "en": ["Yaoundé"],
+      "fr": ["Yaoundé"]
+    },
+    "aliases": ["Yaounde"],
+    "latlng": [3.87, 11.52]
+  },
+  "CN": {
+    "names": {
+      "de": ["Peking"],
+      "en": ["Beijing"],
+      "fr": ["Pékin"]
+    },
+    "aliases": [],
+    "latlng": [39.9, 116.41]
+  },
+  "CO": {
+    "names": {
+      "de": ["Bogotá"],
+      "en": ["Bogotá"],
+      "fr": ["Bogotá"]
+    },
+    "aliases": [],
+    "latlng": [4.71, -74.07]
+  },
+  "CR": {
+    "names": {
+      "de": ["San José"],
+      "en": ["San José"],
+      "fr": ["San José"]
+    },
+    "aliases": [],
+    "latlng": [9.93, -84.08]
+  },
+  "CU": {
+    "names": {
+      "de": ["Havanna"],
+      "en": ["Havana"],
+      "fr": ["La Havane"]
+    },
+    "aliases": ["La Habana"],
+    "latlng": [23.11, -82.37]
+  },
+  "CV": {
+    "names": {
+      "de": ["Praia"],
+      "en": ["Praia"],
+      "fr": ["Praia"]
+    },
+    "aliases": [],
+    "latlng": [14.93, -23.51]
+  },
+  "CY": {
+    "names": {
+      "de": ["Nikosia"],
+      "en": ["Nicosia"],
+      "fr": ["Nicosie"]
+    },
+    "aliases": [],
+    "latlng": [35.17, 33.37]
+  },
+  "CZ": {
+    "names": {
+      "de": ["Prag"],
+      "en": ["Prague"],
+      "fr": ["Prague"]
+    },
+    "aliases": ["Praha"],
+    "latlng": [50.08, 14.44]
+  },
+  "DE": {
+    "names": {
+      "de": ["Berlin"],
+      "en": ["Berlin"],
+      "fr": ["Berlin"]
+    },
+    "aliases": [],
+    "latlng": [52.52, 13.4]
+  },
+  "DJ": {
+    "names": {
+      "de": ["Dschibuti"],
+      "en": ["Djibouti"],
+      "fr": ["Djibouti"]
+    },
+    "aliases": ["Djibouti City", "Dschibuti-Stadt"],
+    "latlng": [11.59, 43.15]
+  },
+  "DK": {
+    "names": {
+      "de": ["Kopenhagen"],
+      "en": ["Copenhagen"],
+      "fr": ["Copenhague"]
+    },
+    "aliases": ["København"],
+    "latlng": [55.68, 12.57]
+  },
+  "DM": {
+    "names": {
+      "de": ["Roseau"],
+      "en": ["Roseau"],
+      "fr": ["Roseau"]
+    },
+    "aliases": [],
+    "latlng": [15.3, -61.39]
+  },
+  "DO": {
+    "names": {
+      "de": ["Santo Domingo"],
+      "en": ["Santo Domingo"],
+      "fr": ["Saint-Domingue"]
+    },
+    "aliases": [],
+    "latlng": [18.49, -69.93]
+  },
+  "DZ": {
+    "names": {
+      "de": ["Algier"],
+      "en": ["Algiers"],
+      "fr": ["Alger"]
+    },
+    "aliases": [],
+    "latlng": [36.75, 3.06]
+  },
+  "EC": {
+    "names": {
+      "de": ["Quito"],
+      "en": ["Quito"],
+      "fr": ["Quito"]
+    },
+    "aliases": [],
+    "latlng": [-0.18, -78.47]
+  },
+  "EE": {
+    "names": {
+      "de": ["Tallinn"],
+      "en": ["Tallinn"],
+      "fr": ["Tallinn"]
+    },
+    "aliases": [],
+    "latlng": [59.44, 24.75]
+  },
+  "EG": {
+    "names": {
+      "de": ["Kairo"],
+      "en": ["Cairo"],
+      "fr": ["Le Caire"]
+    },
+    "aliases": [],
+    "latlng": [30.04, 31.24]
+  },
+  "ER": {
+    "names": {
+      "de": ["Asmara"],
+      "en": ["Asmara"],
+      "fr": ["Asmara"]
+    },
+    "aliases": [],
+    "latlng": [15.32, 38.93]
+  },
+  "ES": {
+    "names": {
+      "de": ["Madrid"],
+      "en": ["Madrid"],
+      "fr": ["Madrid"]
+    },
+    "aliases": [],
+    "latlng": [40.42, -3.7]
+  },
+  "ET": {
+    "names": {
+      "de": ["Addis Abeba"],
+      "en": ["Addis Ababa"],
+      "fr": ["Addis-Abeba"]
+    },
+    "aliases": [],
+    "latlng": [9.03, 38.74]
+  },
+  "FI": {
+    "names": {
+      "de": ["Helsinki"],
+      "en": ["Helsinki"],
+      "fr": ["Helsinki"]
+    },
+    "aliases": [],
+    "latlng": [60.17, 24.94]
+  },
+  "FJ": {
+    "names": {
+      "de": ["Suva"],
+      "en": ["Suva"],
+      "fr": ["Suva"]
+    },
+    "aliases": [],
+    "latlng": [-18.14, 178.44]
+  },
+  "FM": {
+    "names": {
+      "de": ["Palikir"],
+      "en": ["Palikir"],
+      "fr": ["Palikir"]
+    },
+    "aliases": [],
+    "latlng": [6.92, 158.16]
+  },
+  "FR": {
+    "names": {
+      "de": ["Paris"],
+      "en": ["Paris"],
+      "fr": ["Paris"]
+    },
+    "aliases": [],
+    "latlng": [48.86, 2.35]
+  },
+  "GA": {
+    "names": {
+      "de": ["Libreville"],
+      "en": ["Libreville"],
+      "fr": ["Libreville"]
+    },
+    "aliases": [],
+    "latlng": [0.39, 9.45]
+  },
+  "GB": {
+    "names": {
+      "de": ["London"],
+      "en": ["London"],
+      "fr": ["Londres"]
+    },
+    "aliases": [],
+    "latlng": [51.51, -0.13]
+  },
+  "GD": {
+    "names": {
+      "de": ["St. George’s"],
+      "en": ["St. George’s"],
+      "fr": ["Saint-George’s"]
+    },
+    "aliases": ["Saint George’s"],
+    "latlng": [12.06, -61.75]
+  },
+  "GE": {
+    "names": {
+      "de": ["Tiflis"],
+      "en": ["Tbilisi"],
+      "fr": ["Tbilissi"]
+    },
+    "aliases": [],
+    "latlng": [41.72, 44.79]
+  },
+  "GH": {
+    "names": {
+      "de": ["Accra"],
+      "en": ["Accra"],
+      "fr": ["Accra"]
+    },
+    "aliases": [],
+    "latlng": [5.6, -0.19]
+  },
+  "GM": {
+    "names": {
+      "de": ["Banjul"],
+      "en": ["Banjul"],
+      "fr": ["Banjul"]
+    },
+    "aliases": [],
+    "latlng": [13.45, -16.58]
+  },
+  "GN": {
+    "names": {
+      "de": ["Conakry"],
+      "en": ["Conakry"],
+      "fr": ["Conakry"]
+    },
+    "aliases": [],
+    "latlng": [9.64, -13.58]
+  },
+  "GQ": {
+    "names": {
+      "de": ["Malabo"],
+      "en": ["Malabo"],
+      "fr": ["Malabo"]
+    },
+    "aliases": [],
+    "latlng": [3.75, 8.78]
+  },
+  "GR": {
+    "names": {
+      "de": ["Athen"],
+      "en": ["Athens"],
+      "fr": ["Athènes"]
+    },
+    "aliases": [],
+    "latlng": [37.98, 23.73]
+  },
+  "GT": {
+    "names": {
+      "de": ["Guatemala-Stadt"],
+      "en": ["Guatemala City"],
+      "fr": ["Guatemala"]
+    },
+    "aliases": ["Ciudad de Guatemala"],
+    "latlng": [14.63, -90.51]
+  },
+  "GW": {
+    "names": {
+      "de": ["Bissau"],
+      "en": ["Bissau"],
+      "fr": ["Bissau"]
+    },
+    "aliases": [],
+    "latlng": [11.86, -15.6]
+  },
+  "GY": {
+    "names": {
+      "de": ["Georgetown"],
+      "en": ["Georgetown"],
+      "fr": ["Georgetown"]
+    },
+    "aliases": [],
+    "latlng": [6.8, -58.16]
+  },
+  "HN": {
+    "names": {
+      "de": ["Tegucigalpa"],
+      "en": ["Tegucigalpa"],
+      "fr": ["Tegucigalpa"]
+    },
+    "aliases": [],
+    "latlng": [14.07, -87.19]
+  },
+  "HR": {
+    "names": {
+      "de": ["Zagreb"],
+      "en": ["Zagreb"],
+      "fr": ["Zagreb"]
+    },
+    "aliases": [],
+    "latlng": [45.81, 15.98]
+  },
+  "HT": {
+    "names": {
+      "de": ["Port-au-Prince"],
+      "en": ["Port-au-Prince"],
+      "fr": ["Port-au-Prince"]
+    },
+    "aliases": [],
+    "latlng": [18.54, -72.34]
+  },
+  "HU": {
+    "names": {
+      "de": ["Budapest"],
+      "en": ["Budapest"],
+      "fr": ["Budapest"]
+    },
+    "aliases": [],
+    "latlng": [47.5, 19.04]
+  },
+  "ID": {
+    "names": {
+      "de": ["Jakarta"],
+      "en": ["Jakarta"],
+      "fr": ["Jakarta"]
+    },
+    "aliases": ["Djakarta"],
+    "latlng": [-6.21, 106.85]
+  },
+  "IE": {
+    "names": {
+      "de": ["Dublin"],
+      "en": ["Dublin"],
+      "fr": ["Dublin"]
+    },
+    "aliases": [],
+    "latlng": [53.35, -6.26]
+  },
+  "IL": {
+    "names": {
+      "de": ["Jerusalem"],
+      "en": ["Jerusalem"],
+      "fr": ["Jérusalem"]
+    },
+    "aliases": [],
+    "latlng": [31.78, 35.22]
+  },
+  "IN": {
+    "names": {
+      "de": ["Neu-Delhi"],
+      "en": ["New Delhi"],
+      "fr": ["New Delhi"]
+    },
+    "aliases": [],
+    "latlng": [28.61, 77.21]
+  },
+  "IQ": {
+    "names": {
+      "de": ["Bagdad"],
+      "en": ["Baghdad"],
+      "fr": ["Bagdad"]
+    },
+    "aliases": [],
+    "latlng": [33.31, 44.36]
+  },
+  "IR": {
+    "names": {
+      "de": ["Teheran"],
+      "en": ["Tehran"],
+      "fr": ["Téhéran"]
+    },
+    "aliases": [],
+    "latlng": [35.69, 51.39]
+  },
+  "IS": {
+    "names": {
+      "de": ["Reykjavík"],
+      "en": ["Reykjavík"],
+      "fr": ["Reykjavík"]
+    },
+    "aliases": [],
+    "latlng": [64.15, -21.94]
+  },
+  "IT": {
+    "names": {
+      "de": ["Rom"],
+      "en": ["Rome"],
+      "fr": ["Rome"]
+    },
+    "aliases": ["Roma"],
+    "latlng": [41.9, 12.5]
+  },
+  "JM": {
+    "names": {
+      "de": ["Kingston"],
+      "en": ["Kingston"],
+      "fr": ["Kingston"]
+    },
+    "aliases": [],
+    "latlng": [18.02, -76.8]
+  },
+  "JO": {
+    "names": {
+      "de": ["Amman"],
+      "en": ["Amman"],
+      "fr": ["Amman"]
+    },
+    "aliases": [],
+    "latlng": [31.95, 35.93]
+  },
+  "JP": {
+    "names": {
+      "de": ["Tokio"],
+      "en": ["Tokyo"],
+      "fr": ["Tokyo"]
+    },
+    "aliases": [],
+    "latlng": [35.68, 139.69]
+  },
+  "KE": {
+    "names": {
+      "de": ["Nairobi"],
+      "en": ["Nairobi"],
+      "fr": ["Nairobi"]
+    },
+    "aliases": [],
+    "latlng": [-1.29, 36.82]
+  },
+  "KG": {
+    "names": {
+      "de": ["Bischkek"],
+      "en": ["Bishkek"],
+      "fr": ["Bichkek"]
+    },
+    "aliases": [],
+    "latlng": [42.87, 74.59]
+  },
+  "KH": {
+    "names": {
+      "de": ["Phnom Penh"],
+      "en": ["Phnom Penh"],
+      "fr": ["Phnom Penh"]
+    },
+    "aliases": [],
+    "latlng": [11.56, 104.92]
+  },
+  "KI": {
+    "names": {
+      "de": ["Süd-Tarawa"],
+      "en": ["South Tarawa"],
+      "fr": ["Tarawa-Sud"]
+    },
+    "aliases": ["Tarawa"],
+    "latlng": [1.33, 172.98]
+  },
+  "KM": {
+    "names": {
+      "de": ["Moroni"],
+      "en": ["Moroni"],
+      "fr": ["Moroni"]
+    },
+    "aliases": [],
+    "latlng": [-11.7, 43.26]
+  },
+  "KN": {
+    "names": {
+      "de": ["Basseterre"],
+      "en": ["Basseterre"],
+      "fr": ["Basseterre"]
+    },
+    "aliases": [],
+    "latlng": [17.3, -62.72]
+  },
+  "KP": {
+    "names": {
+      "de": ["Pjöngjang"],
+      "en": ["Pyongyang"],
+      "fr": ["Pyongyang"]
+    },
+    "aliases": [],
+    "latlng": [39.04, 125.76]
+  },
+  "KR": {
+    "names": {
+      "de": ["Seoul"],
+      "en": ["Seoul"],
+      "fr": ["Séoul"]
+    },
+    "aliases": [],
+    "latlng": [37.57, 126.98]
+  },
+  "KW": {
+    "names": {
+      "de": ["Kuwait-Stadt"],
+      "en": ["Kuwait City"],
+      "fr": ["Koweït"]
+    },
+    "aliases": ["Kuwait"],
+    "latlng": [29.38, 47.99]
+  },
+  "KZ": {
+    "names": {
+      "de": ["Astana"],
+      "en": ["Astana"],
+      "fr": ["Astana"]
+    },
+    "aliases": [],
+    "latlng": [51.17, 71.45]
+  },
+  "LA": {
+    "names": {
+      "de": ["Vientiane"],
+      "en": ["Vientiane"],
+      "fr": ["Vientiane"]
+    },
+    "aliases": [],
+    "latlng": [17.98, 102.63]
+  },
+  "LB": {
+    "names": {
+      "de": ["Beirut"],
+      "en": ["Beirut"],
+      "fr": ["Beyrouth"]
+    },
+    "aliases": [],
+    "latlng": [33.89, 35.5]
+  },
+  "LC": {
+    "names": {
+      "de": ["Castries"],
+      "en": ["Castries"],
+      "fr": ["Castries"]
+    },
+    "aliases": [],
+    "latlng": [14.01, -60.99]
+  },
+  "LI": {
+    "names": {
+      "de": ["Vaduz"],
+      "en": ["Vaduz"],
+      "fr": ["Vaduz"]
+    },
+    "aliases": [],
+    "latlng": [47.14, 9.52]
+  },
+  "LK": {
+    "names": {
+      "de": ["Sri Jayewardenepura Kotte", "Colombo"],
+      "en": ["Sri Jayewardenepura Kotte", "Colombo"],
+      "fr": ["Sri Jayewardenepura Kotte", "Colombo"]
+    },
+    "aliases": ["Kotte", "Sri Jayawardenepura Kotte"],
+    "latlng": [6.89, 79.9]
+  },
+  "LR": {
+    "names": {
+      "de": ["Monrovia"],
+      "en": ["Monrovia"],
+      "fr": ["Monrovia"]
+    },
+    "aliases": [],
+    "latlng": [6.3, -10.8]
+  },
+  "LS": {
+    "names": {
+      "de": ["Maseru"],
+      "en": ["Maseru"],
+      "fr": ["Maseru"]
+    },
+    "aliases": [],
+    "latlng": [-29.31, 27.48]
+  },
+  "LT": {
+    "names": {
+      "de": ["Vilnius"],
+      "en": ["Vilnius"],
+      "fr": ["Vilnius"]
+    },
+    "aliases": [],
+    "latlng": [54.69, 25.28]
+  },
+  "LU": {
+    "names": {
+      "de": ["Luxemburg"],
+      "en": ["Luxembourg"],
+      "fr": ["Luxembourg"]
+    },
+    "aliases": [],
+    "latlng": [49.61, 6.13]
+  },
+  "LV": {
+    "names": {
+      "de": ["Riga"],
+      "en": ["Riga"],
+      "fr": ["Riga"]
+    },
+    "aliases": [],
+    "latlng": [56.95, 24.11]
+  },
+  "LY": {
+    "names": {
+      "de": ["Tripolis"],
+      "en": ["Tripoli"],
+      "fr": ["Tripoli"]
+    },
+    "aliases": [],
+    "latlng": [32.89, 13.19]
+  },
+  "MA": {
+    "names": {
+      "de": ["Rabat"],
+      "en": ["Rabat"],
+      "fr": ["Rabat"]
+    },
+    "aliases": [],
+    "latlng": [34.02, -6.83]
+  },
+  "MC": {
+    "names": {
+      "de": ["Monaco"],
+      "en": ["Monaco"],
+      "fr": ["Monaco"]
+    },
+    "aliases": [],
+    "latlng": [43.73, 7.42]
+  },
+  "MD": {
+    "names": {
+      "de": ["Chișinău"],
+      "en": ["Chișinău"],
+      "fr": ["Chișinău"]
+    },
+    "aliases": ["Kischinau", "Kishinev"],
+    "latlng": [47.01, 28.86]
+  },
+  "ME": {
+    "names": {
+      "de": ["Podgorica"],
+      "en": ["Podgorica"],
+      "fr": ["Podgorica"]
+    },
+    "aliases": [],
+    "latlng": [42.44, 19.26]
+  },
+  "MG": {
+    "names": {
+      "de": ["Antananarivo"],
+      "en": ["Antananarivo"],
+      "fr": ["Antananarivo"]
+    },
+    "aliases": ["Tananarive"],
+    "latlng": [-18.88, 47.51]
+  },
+  "MH": {
+    "names": {
+      "de": ["Majuro"],
+      "en": ["Majuro"],
+      "fr": ["Majuro"]
+    },
+    "aliases": [],
+    "latlng": [7.09, 171.38]
+  },
+  "MK": {
+    "names": {
+      "de": ["Skopje"],
+      "en": ["Skopje"],
+      "fr": ["Skopje"]
+    },
+    "aliases": [],
+    "latlng": [42, 21.43]
+  },
+  "ML": {
+    "names": {
+      "de": ["Bamako"],
+      "en": ["Bamako"],
+      "fr": ["Bamako"]
+    },
+    "aliases": [],
+    "latlng": [12.64, -8]
+  },
+  "MM": {
+    "names": {
+      "de": ["Naypyidaw"],
+      "en": ["Naypyidaw"],
+      "fr": ["Naypyidaw"]
+    },
+    "aliases": ["Naypyitaw", "Nay Pyi Taw"],
+    "latlng": [19.76, 96.08]
+  },
+  "MN": {
+    "names": {
+      "de": ["Ulaanbaatar"],
+      "en": ["Ulaanbaatar"],
+      "fr": ["Oulan-Bator"]
+    },
+    "aliases": ["Ulan Bator"],
+    "latlng": [47.89, 106.91]
+  },
+  "MR": {
+    "names": {
+      "de": ["Nouakchott"],
+      "en": ["Nouakchott"],
+      "fr": ["Nouakchott"]
+    },
+    "aliases": [],
+    "latlng": [18.08, -15.98]
+  },
+  "MT": {
+    "names": {
+      "de": ["Valletta"],
+      "en": ["Valletta"],
+      "fr": ["La Valette"]
+    },
+    "aliases": [],
+    "latlng": [35.9, 14.51]
+  },
+  "MU": {
+    "names": {
+      "de": ["Port Louis"],
+      "en": ["Port Louis"],
+      "fr": ["Port-Louis"]
+    },
+    "aliases": [],
+    "latlng": [-20.16, 57.5]
+  },
+  "MV": {
+    "names": {
+      "de": ["Malé"],
+      "en": ["Malé"],
+      "fr": ["Malé"]
+    },
+    "aliases": [],
+    "latlng": [4.18, 73.51]
+  },
+  "MW": {
+    "names": {
+      "de": ["Lilongwe"],
+      "en": ["Lilongwe"],
+      "fr": ["Lilongwe"]
+    },
+    "aliases": [],
+    "latlng": [-13.96, 33.79]
+  },
+  "MX": {
+    "names": {
+      "de": ["Mexiko-Stadt"],
+      "en": ["Mexico City"],
+      "fr": ["Mexico"]
+    },
+    "aliases": ["Ciudad de México"],
+    "latlng": [19.43, -99.13]
+  },
+  "MY": {
+    "names": {
+      "de": ["Kuala Lumpur"],
+      "en": ["Kuala Lumpur"],
+      "fr": ["Kuala Lumpur"]
+    },
+    "aliases": [],
+    "latlng": [3.14, 101.69]
+  },
+  "MZ": {
+    "names": {
+      "de": ["Maputo"],
+      "en": ["Maputo"],
+      "fr": ["Maputo"]
+    },
+    "aliases": [],
+    "latlng": [-25.97, 32.57]
+  },
+  "NA": {
+    "names": {
+      "de": ["Windhoek"],
+      "en": ["Windhoek"],
+      "fr": ["Windhoek"]
+    },
+    "aliases": [],
+    "latlng": [-22.56, 17.08]
+  },
+  "NE": {
+    "names": {
+      "de": ["Niamey"],
+      "en": ["Niamey"],
+      "fr": ["Niamey"]
+    },
+    "aliases": [],
+    "latlng": [13.51, 2.11]
+  },
+  "NG": {
+    "names": {
+      "de": ["Abuja"],
+      "en": ["Abuja"],
+      "fr": ["Abuja"]
+    },
+    "aliases": [],
+    "latlng": [9.08, 7.4]
+  },
+  "NI": {
+    "names": {
+      "de": ["Managua"],
+      "en": ["Managua"],
+      "fr": ["Managua"]
+    },
+    "aliases": [],
+    "latlng": [12.11, -86.24]
+  },
+  "NL": {
+    "names": {
+      "de": ["Amsterdam"],
+      "en": ["Amsterdam"],
+      "fr": ["Amsterdam"]
+    },
+    "aliases": [],
+    "latlng": [52.37, 4.9]
+  },
+  "NO": {
+    "names": {
+      "de": ["Oslo"],
+      "en": ["Oslo"],
+      "fr": ["Oslo"]
+    },
+    "aliases": [],
+    "latlng": [59.91, 10.75]
+  },
+  "NP": {
+    "names": {
+      "de": ["Kathmandu"],
+      "en": ["Kathmandu"],
+      "fr": ["Katmandou"]
+    },
+    "aliases": ["Katmandu"],
+    "latlng": [27.72, 85.32]
+  },
+  "NR": {
+    "names": {
+      "de": ["Yaren"],
+      "en": ["Yaren"],
+      "fr": ["Yaren"]
+    },
+    "aliases": [],
+    "latlng": [-0.55, 166.92]
+  },
+  "NZ": {
+    "names": {
+      "de": ["Wellington"],
+      "en": ["Wellington"],
+      "fr": ["Wellington"]
+    },
+    "aliases": [],
+    "latlng": [-41.29, 174.78]
+  },
+  "OM": {
+    "names": {
+      "de": ["Maskat"],
+      "en": ["Muscat"],
+      "fr": ["Mascate"]
+    },
+    "aliases": [],
+    "latlng": [23.59, 58.41]
+  },
+  "PA": {
+    "names": {
+      "de": ["Panama-Stadt"],
+      "en": ["Panama City"],
+      "fr": ["Panama"]
+    },
+    "aliases": ["Ciudad de Panamá"],
+    "latlng": [8.98, -79.52]
+  },
+  "PE": {
+    "names": {
+      "de": ["Lima"],
+      "en": ["Lima"],
+      "fr": ["Lima"]
+    },
+    "aliases": [],
+    "latlng": [-12.05, -77.04]
+  },
+  "PG": {
+    "names": {
+      "de": ["Port Moresby"],
+      "en": ["Port Moresby"],
+      "fr": ["Port Moresby"]
+    },
+    "aliases": [],
+    "latlng": [-9.44, 147.18]
+  },
+  "PH": {
+    "names": {
+      "de": ["Manila"],
+      "en": ["Manila"],
+      "fr": ["Manille"]
+    },
+    "aliases": [],
+    "latlng": [14.6, 120.98]
+  },
+  "PK": {
+    "names": {
+      "de": ["Islamabad"],
+      "en": ["Islamabad"],
+      "fr": ["Islamabad"]
+    },
+    "aliases": [],
+    "latlng": [33.68, 73.05]
+  },
+  "PL": {
+    "names": {
+      "de": ["Warschau"],
+      "en": ["Warsaw"],
+      "fr": ["Varsovie"]
+    },
+    "aliases": ["Warszawa"],
+    "latlng": [52.23, 21.01]
+  },
+  "PS": {
+    "names": {
+      "de": ["Ostjerusalem"],
+      "en": ["East Jerusalem"],
+      "fr": ["Jérusalem-Est"]
+    },
+    "aliases": ["Ramallah"],
+    "latlng": [31.78, 35.24]
+  },
+  "PT": {
+    "names": {
+      "de": ["Lissabon"],
+      "en": ["Lisbon"],
+      "fr": ["Lisbonne"]
+    },
+    "aliases": ["Lisboa"],
+    "latlng": [38.72, -9.14]
+  },
+  "PW": {
+    "names": {
+      "de": ["Ngerulmud"],
+      "en": ["Ngerulmud"],
+      "fr": ["Ngerulmud"]
+    },
+    "aliases": [],
+    "latlng": [7.5, 134.62]
+  },
+  "PY": {
+    "names": {
+      "de": ["Asunción"],
+      "en": ["Asunción"],
+      "fr": ["Asunción"]
+    },
+    "aliases": [],
+    "latlng": [-25.26, -57.58]
+  },
+  "QA": {
+    "names": {
+      "de": ["Doha"],
+      "en": ["Doha"],
+      "fr": ["Doha"]
+    },
+    "aliases": [],
+    "latlng": [25.29, 51.53]
+  },
+  "RO": {
+    "names": {
+      "de": ["Bukarest"],
+      "en": ["Bucharest"],
+      "fr": ["Bucarest"]
+    },
+    "aliases": [],
+    "latlng": [44.43, 26.1]
+  },
+  "RS": {
+    "names": {
+      "de": ["Belgrad"],
+      "en": ["Belgrade"],
+      "fr": ["Belgrade"]
+    },
+    "aliases": ["Beograd"],
+    "latlng": [44.79, 20.45]
+  },
+  "RU": {
+    "names": {
+      "de": ["Moskau"],
+      "en": ["Moscow"],
+      "fr": ["Moscou"]
+    },
+    "aliases": [],
+    "latlng": [55.76, 37.62]
+  },
+  "RW": {
+    "names": {
+      "de": ["Kigali"],
+      "en": ["Kigali"],
+      "fr": ["Kigali"]
+    },
+    "aliases": [],
+    "latlng": [-1.94, 30.06]
+  },
+  "SA": {
+    "names": {
+      "de": ["Riad"],
+      "en": ["Riyadh"],
+      "fr": ["Riyad"]
+    },
+    "aliases": [],
+    "latlng": [24.71, 46.68]
+  },
+  "SB": {
+    "names": {
+      "de": ["Honiara"],
+      "en": ["Honiara"],
+      "fr": ["Honiara"]
+    },
+    "aliases": [],
+    "latlng": [-9.43, 159.95]
+  },
+  "SC": {
+    "names": {
+      "de": ["Victoria"],
+      "en": ["Victoria"],
+      "fr": ["Victoria"]
+    },
+    "aliases": [],
+    "latlng": [-4.62, 55.45]
+  },
+  "SD": {
+    "names": {
+      "de": ["Khartum"],
+      "en": ["Khartoum"],
+      "fr": ["Khartoum"]
+    },
+    "aliases": [],
+    "latlng": [15.5, 32.56]
+  },
+  "SE": {
+    "names": {
+      "de": ["Stockholm"],
+      "en": ["Stockholm"],
+      "fr": ["Stockholm"]
+    },
+    "aliases": [],
+    "latlng": [59.33, 18.07]
+  },
+  "SG": {
+    "names": {
+      "de": ["Singapur"],
+      "en": ["Singapore"],
+      "fr": ["Singapour"]
+    },
+    "aliases": [],
+    "latlng": [1.29, 103.85]
+  },
+  "SI": {
+    "names": {
+      "de": ["Ljubljana"],
+      "en": ["Ljubljana"],
+      "fr": ["Ljubljana"]
+    },
+    "aliases": [],
+    "latlng": [46.06, 14.51]
+  },
+  "SK": {
+    "names": {
+      "de": ["Bratislava"],
+      "en": ["Bratislava"],
+      "fr": ["Bratislava"]
+    },
+    "aliases": ["Pressburg"],
+    "latlng": [48.15, 17.11]
+  },
+  "SL": {
+    "names": {
+      "de": ["Freetown"],
+      "en": ["Freetown"],
+      "fr": ["Freetown"]
+    },
+    "aliases": [],
+    "latlng": [8.48, -13.23]
+  },
+  "SM": {
+    "names": {
+      "de": ["San Marino"],
+      "en": ["San Marino"],
+      "fr": ["Saint-Marin"]
+    },
+    "aliases": [],
+    "latlng": [43.94, 12.45]
+  },
+  "SN": {
+    "names": {
+      "de": ["Dakar"],
+      "en": ["Dakar"],
+      "fr": ["Dakar"]
+    },
+    "aliases": [],
+    "latlng": [14.72, -17.47]
+  },
+  "SO": {
+    "names": {
+      "de": ["Mogadischu"],
+      "en": ["Mogadishu"],
+      "fr": ["Mogadiscio"]
+    },
+    "aliases": [],
+    "latlng": [2.05, 45.32]
+  },
+  "SR": {
+    "names": {
+      "de": ["Paramaribo"],
+      "en": ["Paramaribo"],
+      "fr": ["Paramaribo"]
+    },
+    "aliases": [],
+    "latlng": [5.85, -55.2]
+  },
+  "SS": {
+    "names": {
+      "de": ["Juba"],
+      "en": ["Juba"],
+      "fr": ["Djouba"]
+    },
+    "aliases": [],
+    "latlng": [4.85, 31.58]
+  },
+  "ST": {
+    "names": {
+      "de": ["São Tomé"],
+      "en": ["São Tomé"],
+      "fr": ["São Tomé"]
+    },
+    "aliases": [],
+    "latlng": [0.34, 6.73]
+  },
+  "SV": {
+    "names": {
+      "de": ["San Salvador"],
+      "en": ["San Salvador"],
+      "fr": ["San Salvador"]
+    },
+    "aliases": [],
+    "latlng": [13.69, -89.22]
+  },
+  "SY": {
+    "names": {
+      "de": ["Damaskus"],
+      "en": ["Damascus"],
+      "fr": ["Damas"]
+    },
+    "aliases": [],
+    "latlng": [33.51, 36.29]
+  },
+  "SZ": {
+    "names": {
+      "de": ["Mbabane", "Lobamba"],
+      "en": ["Mbabane", "Lobamba"],
+      "fr": ["Mbabane", "Lobamba"]
+    },
+    "aliases": [],
+    "latlng": [-26.31, 31.14]
+  },
+  "TD": {
+    "names": {
+      "de": ["N’Djamena"],
+      "en": ["N’Djamena"],
+      "fr": ["N’Djamena"]
+    },
+    "aliases": ["Ndjamena"],
+    "latlng": [12.13, 15.06]
+  },
+  "TG": {
+    "names": {
+      "de": ["Lomé"],
+      "en": ["Lomé"],
+      "fr": ["Lomé"]
+    },
+    "aliases": [],
+    "latlng": [6.13, 1.22]
+  },
+  "TH": {
+    "names": {
+      "de": ["Bangkok"],
+      "en": ["Bangkok"],
+      "fr": ["Bangkok"]
+    },
+    "aliases": [],
+    "latlng": [13.76, 100.5]
+  },
+  "TJ": {
+    "names": {
+      "de": ["Duschanbe"],
+      "en": ["Dushanbe"],
+      "fr": ["Douchanbé"]
+    },
+    "aliases": [],
+    "latlng": [38.56, 68.79]
+  },
+  "TL": {
+    "names": {
+      "de": ["Dili"],
+      "en": ["Dili"],
+      "fr": ["Dili"]
+    },
+    "aliases": [],
+    "latlng": [-8.56, 125.57]
+  },
+  "TM": {
+    "names": {
+      "de": ["Aschgabat"],
+      "en": ["Ashgabat"],
+      "fr": ["Achgabat"]
+    },
+    "aliases": [],
+    "latlng": [37.96, 58.33]
+  },
+  "TN": {
+    "names": {
+      "de": ["Tunis"],
+      "en": ["Tunis"],
+      "fr": ["Tunis"]
+    },
+    "aliases": [],
+    "latlng": [36.81, 10.18]
+  },
+  "TO": {
+    "names": {
+      "de": ["Nukuʻalofa"],
+      "en": ["Nukuʻalofa"],
+      "fr": ["Nukuʻalofa"]
+    },
+    "aliases": [],
+    "latlng": [-21.14, -175.2]
+  },
+  "TR": {
+    "names": {
+      "de": ["Ankara"],
+      "en": ["Ankara"],
+      "fr": ["Ankara"]
+    },
+    "aliases": [],
+    "latlng": [39.93, 32.86]
+  },
+  "TT": {
+    "names": {
+      "de": ["Port of Spain"],
+      "en": ["Port of Spain"],
+      "fr": ["Port-d’Espagne"]
+    },
+    "aliases": [],
+    "latlng": [10.65, -61.51]
+  },
+  "TV": {
+    "names": {
+      "de": ["Funafuti"],
+      "en": ["Funafuti"],
+      "fr": ["Funafuti"]
+    },
+    "aliases": [],
+    "latlng": [-8.52, 179.2]
+  },
+  "TW": {
+    "names": {
+      "de": ["Taipeh"],
+      "en": ["Taipei"],
+      "fr": ["Taipei"]
+    },
+    "aliases": [],
+    "latlng": [25.03, 121.57]
+  },
+  "TZ": {
+    "names": {
+      "de": ["Dodoma"],
+      "en": ["Dodoma"],
+      "fr": ["Dodoma"]
+    },
+    "aliases": [],
+    "latlng": [-6.16, 35.75]
+  },
+  "UA": {
+    "names": {
+      "de": ["Kiew"],
+      "en": ["Kyiv"],
+      "fr": ["Kyiv"]
+    },
+    "aliases": ["Kyjiw", "Kiev"],
+    "latlng": [50.45, 30.52]
+  },
+  "UG": {
+    "names": {
+      "de": ["Kampala"],
+      "en": ["Kampala"],
+      "fr": ["Kampala"]
+    },
+    "aliases": [],
+    "latlng": [0.35, 32.58]
+  },
+  "US": {
+    "names": {
+      "de": ["Washington, D.C."],
+      "en": ["Washington, D.C."],
+      "fr": ["Washington, D.C."]
+    },
+    "aliases": ["Washington", "Washington DC"],
+    "latlng": [38.9, -77.04]
+  },
+  "UY": {
+    "names": {
+      "de": ["Montevideo"],
+      "en": ["Montevideo"],
+      "fr": ["Montevideo"]
+    },
+    "aliases": [],
+    "latlng": [-34.9, -56.16]
+  },
+  "UZ": {
+    "names": {
+      "de": ["Taschkent"],
+      "en": ["Tashkent"],
+      "fr": ["Tachkent"]
+    },
+    "aliases": [],
+    "latlng": [41.3, 69.24]
+  },
+  "VA": {
+    "names": {
+      "de": ["Vatikanstadt"],
+      "en": ["Vatican City"],
+      "fr": ["Cité du Vatican"]
+    },
+    "aliases": ["Vatikan"],
+    "latlng": [41.9, 12.45]
+  },
+  "VC": {
+    "names": {
+      "de": ["Kingstown"],
+      "en": ["Kingstown"],
+      "fr": ["Kingstown"]
+    },
+    "aliases": [],
+    "latlng": [13.16, -61.22]
+  },
+  "VE": {
+    "names": {
+      "de": ["Caracas"],
+      "en": ["Caracas"],
+      "fr": ["Caracas"]
+    },
+    "aliases": [],
+    "latlng": [10.49, -66.88]
+  },
+  "VN": {
+    "names": {
+      "de": ["Hanoi"],
+      "en": ["Hanoi"],
+      "fr": ["Hanoï"]
+    },
+    "aliases": [],
+    "latlng": [21.03, 105.85]
+  },
+  "VU": {
+    "names": {
+      "de": ["Port Vila"],
+      "en": ["Port Vila"],
+      "fr": ["Port-Vila"]
+    },
+    "aliases": [],
+    "latlng": [-17.73, 168.32]
+  },
+  "WS": {
+    "names": {
+      "de": ["Apia"],
+      "en": ["Apia"],
+      "fr": ["Apia"]
+    },
+    "aliases": [],
+    "latlng": [-13.83, -171.76]
+  },
+  "XK": {
+    "names": {
+      "de": ["Pristina"],
+      "en": ["Pristina"],
+      "fr": ["Pristina"]
+    },
+    "aliases": ["Prishtina"],
+    "latlng": [42.66, 21.17]
+  },
+  "YE": {
+    "names": {
+      "de": ["Sanaa"],
+      "en": ["Sanaa"],
+      "fr": ["Sanaa"]
+    },
+    "aliases": ["Sana’a"],
+    "latlng": [15.37, 44.19]
+  },
+  "ZA": {
+    "names": {
+      "de": ["Pretoria", "Kapstadt", "Bloemfontein"],
+      "en": ["Pretoria", "Cape Town", "Bloemfontein"],
+      "fr": ["Pretoria", "Le Cap", "Bloemfontein"]
+    },
+    "aliases": ["Tshwane"],
+    "latlng": [-25.75, 28.19]
+  },
+  "ZM": {
+    "names": {
+      "de": ["Lusaka"],
+      "en": ["Lusaka"],
+      "fr": ["Lusaka"]
+    },
+    "aliases": [],
+    "latlng": [-15.39, 28.32]
+  },
+  "ZW": {
+    "names": {
+      "de": ["Harare"],
+      "en": ["Harare"],
+      "fr": ["Harare"]
+    },
+    "aliases": [],
+    "latlng": [-17.83, 31.05]
+  }
+}
