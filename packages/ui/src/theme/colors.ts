@@ -11,6 +11,7 @@ export const colors = {
   card: "#FBF8F1",
   text: "#1C1B17",
   textMuted: "#4A4739",
+  success: "#2E7D32",
   difficultyEasy: "#7A9A00",
   difficultyMedium: "#E39B00",
   difficultyHard: "#0E3B43",

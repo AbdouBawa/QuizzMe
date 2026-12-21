@@ -11,6 +11,8 @@ export const theme = createTheme({
     primary: { main: colors.petrol, contrastText: colors.lime },
     secondary: { main: colors.teal, light: colors.tealLight, contrastText: colors.card },
     error: { main: colors.coral, light: colors.coralLight },
+    success: { main: colors.success },
+    info: { main: colors.lime, contrastText: colors.petrol },
     warning: { main: colors.amber },
     background: { default: colors.sand, paper: colors.card },
     text: { primary: colors.text, secondary: colors.textMuted },
@@ -28,6 +30,16 @@ export const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: { borderRadius: 9999, minHeight: 48 },
+      },
+    },
+    MuiToggleButton: {
+      styleOverrides: {
+        root: { minHeight: 48, fontWeight: 700, textTransform: "none" },
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        rounded: { borderRadius: 24 },
       },
     },
   },

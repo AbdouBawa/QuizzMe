@@ -1,5 +1,6 @@
 // Public API of @quizzme/quiz-core: pure quiz logic without React, browser APIs or Convex.
 export { DEFAULT_MIX, LEVELS, isLevel, type Level, type Mix } from "./model/level";
+export { DUEL_DEFAULTS } from "./model/duel-defaults";
 export {
   DEFAULT_ANSWER_MODES,
   type Answer,

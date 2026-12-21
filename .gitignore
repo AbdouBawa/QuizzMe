@@ -14,3 +14,4 @@ coverage/
 .convex/
 next-env.d.ts
 *.tsbuildinfo
+apps/web/public/flags/
