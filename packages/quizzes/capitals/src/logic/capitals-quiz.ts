@@ -46,6 +46,13 @@ export const capitalsQuiz: QuizDefinition<Country, CapitalPrompt> = {
   items: countries,
   prompt: capitalPrompt,
   buildQuestions: (config, rng) =>
-    buildQuestions({ items: countries, config, rng, prompt: capitalPrompt }),
+    // Wrong options are capitals of the same continent, which are easier to mix up.
+    buildQuestions({
+      items: countries,
+      config,
+      rng,
+      prompt: capitalPrompt,
+      group: (item) => item.continent,
+    }),
   check: (question, answer) => checkAnswer(question, answer, capitalNameIndex()),
 };

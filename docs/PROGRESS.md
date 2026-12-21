@@ -2,7 +2,7 @@
 
 Dieses Dokument ist der aktuelle Arbeitsstand. Eine neue Sitzung liest zuerst `docs/HANDOVER.md`, dann diese Datei.
 
-Stand: 2026-12-21
+Stand: 2026-12-22
 
 ## Erledigt
 
@@ -51,6 +51,13 @@ Stand: 2026-12-21
   - Die Backend-Beispiel-Query importiert jetzt `normalize` statt des entfernten Platzhalters.
   - Vorgriff auf T6 (nur Logik): `flagsQuiz` in `packages/quizzes/flags/src/logic/flags-quiz.ts` mit `FlagPrompt = { kind: "flag", code }` (ISO, klein), Prüfung über einen beim ersten Aufruf gebauten Namensindex. Tests in `tests/flags-quiz.test.ts`. Ansicht und Web folgen in T6.
 
+- **Sperren gehärtet** (2026-12-22, Commit 68bf493): Review von T1–T4 fand Lücken. Geschlossen: abgekürzte `--no-verify`-Formen, Shell-Wrapper (`sh -c`, `echo … | sh`), npm `--force`/`--legacy-peer` in allen Schreibweisen und per Umgebungsvariable, Änderungen an geschützten Configs (Vorher-Nachher-Vergleich: Lockern gesperrt, Verschärfen erlaubt), Schreiben per `git rm`/`chmod`/`node -e`, relative `../view`-Importe in Quiz-Logik (Tests dürfen View testen). Fehlalarme behoben. Pin-Test `packages/config/tests/pinned-config.test.ts`. Ehrliche Grenzen in `docs/AI-SETUP.md`. Live geprüft: 21 Umgehungsversuche direkt gegen `guard.mjs`, alle richtig.
+- **T8 Karten-Quiz** ✅ (2026-12-21, Commit 2761db5): world-atlas 50m, d3-geo, Auto-Zoom auf kleine Länder, 196 Länder (Tuvalu fehlt in der Karte). Nachbarländer als falsche Antworten (`map-neighbors.json`).
+- **T7 Teil A Duell-Backend** ✅ (2026-12-22, Commit d930e64), ADR-0014 und ADR-0015: Duell-Zustandsmaschine in `quiz-core/src/duel`, Convex-Funktionen `players.ensure`, `duels.create/join/start/submitAnswer/view`, interne Runden-Timer. Lösung erst nach Rundenende, Leak-Test über alle Runden und Schwierigkeiten. Gast-Token statt Convex Auth (ADR-0014). Flaggen im Duell über undurchsichtige Asset-IDs (ADR-0015).
+- **Verwechselbare Antworten** ✅ (2026-12-22, ADR-0016, Nutzerwunsch): Flaggen aus kuratierten Gruppen (Wikipedia „Flag families“, Seterra „Similar Flags“) plus Farbtest, Karte aus Nachbarländern, Hauptstädte vom selben Kontinent. Der ähnlichste Kandidat ist immer dabei; bei 6 Antworten werden die besten genommen, ohne Zufall.
+- **Schwierigkeit Leicht / Mittel / Schwer** (Nutzerwunsch): Leicht 4 Antworten, Mittel 6, Schwer nur tippen. Duell wählt nur Quiz + Schwierigkeit, fest 10 Fragen à 15 s. In `docs/HANDOVER.md` eingetragen.
+- **Hauptstädte-Quiz** ✅ (2026-12-22, Nutzeridee): Paket `packages/quizzes/capitals`, 197 Hauptstädte de/en/fr mit Aliasen und Koordinaten. Nur echte Hauptstädte gelten (nicht Den Haag, Abidjan …), Details im Paket-README.
+
 ### T4: Sperren-Tests (2026-12-21)
 
 (a) = Hook-Skript direkt mit JSON auf stdin (`sh <Skript im Scratchpad>`, 28 Fälle, außerdem dauerhaft als Vitest in `scripts/hooks/tests/`: `npx vitest run --project scripts`). (b) = echter Werkzeug-Aufruf der KI mit absichtlichem Verstoß, jeweils mit `--dry-run` bzw. auf Wegwerfdateien. Alle Hooks wurden für den Helfer-Agent **live geladen**, sobald `.claude/settings.json` existierte.
@@ -84,11 +91,14 @@ Stand: 2026-12-21
 
 ## In Arbeit
 
-- Nichts. Nächstes Ticket: T6 (Flaggen-Quiz).
+- T6 Flaggen-Quiz im Browser (Helfer im Worktree): Spiel gegen Bot, Duell-Einrichtung im Spiel-Stil, Enter wählt ersten Vorschlag, eigenes Ergebnis sofort, „Weiter“-Knopf als Timer.
+- Danach: T7 Teil B (Online-Duell im Browser), Registry-Einträge für Karte und Hauptstädte, Spaß-Effekte aus der Recherche (Farbe/Ton, Punkte-Popup, Serie, Konfetti).
 
 ## Gekürzt
 
-- T5: Falsche Antwortoptionen sind zufällig gewählt, nicht nach Ähnlichkeit (z. B. ähnliche Flaggen).
+- ~~T5: zufällige falsche Antworten~~ (auf Nutzerwunsch nachgeholt, ADR-0016).
+- Karten-Quiz nur offline gegen den Bot, nicht im Online-Duell (Lösung steckt in der Form auf der Karte).
+- Bei der Duell-Einrichtung keine Wahl von Fragenanzahl und Zeit mehr (Nutzerwunsch, einfacher Gegner finden).
 - T5: `ProgressStore` ist nur ein minimales Interface, die Umsetzung kommt mit dem Lernmodus.
 
 - Der Linkcheck prüft nur, ob die Zieldatei existiert, keine `#Anker` (`scripts/check-doc-links.mjs`, ADR-0012). Grund: `remark-validate-links` zieht viele Pakete nach sich.
@@ -131,7 +141,11 @@ Tickets T6–T8 in `docs/TICKETS.md`, der Reihe nach. T5 ist fertig.
 
 ## Offene Fragen an den Nutzer
 
-- **Für T7 (Technik, keine Frage an den Nutzer):** Der Prompt einer Flaggen- oder Kartenfrage enthält vermutlich den Dateinamen des Bildes (z. B. `td.svg`), und der verrät die Lösung. T7 muss das lösen (z. B. ein Token pro Runde, über das der Server das Bild ausliefert) oder ausdrücklich als Restrisiko festhalten. Der Prompt ist in `quiz-core` generisch, die Form lässt sich also austauschen.
+- **Abweichung von HANDOVER: kein Convex Auth.** Convex Auth hat in der aktuellen Version (2.1.0) keinen anonymen Gast mehr, die alte Version ist veraltet. Stattdessen eigenes Gast-Token (ADR-0014). Konten kommen später.
+- **Flaggen-IDs im Duell sind fest** (ADR-0015): Wer viel Aufwand treibt, kann eine Tabelle ID → Land bauen. Für ein Spiel unter Freunden akzeptiert.
+- **„Schnelles Spiel“ mit fremden Gegnern?** Bisher nur Einladungslink. Noch nicht gebaut, wartet auf Antwort.
+- **`.claude/worktrees/` in `.oxlintrc.json` ignorieren?** Die Sperre verbietet neue Ignore-Einträge, deshalb nicht gemacht. Folge: `eslint .` stürzt ab, solange Helfer-Worktrees existieren. Lösung bis dahin: Worktrees nach dem Zusammenführen entfernen.
+
 - **Für T7:** Beim Tippen kann der Client die ID des gewählten Autocomplete-Vorschlags mitschicken. Die Namen sind feste Tabellen, Server und Browser kennen also dieselben Namen.
 
 - **Schrift beim Bauen aus dem Internet:** Roboto Flex kommt über `next/font/google`. `npm run build` lädt die Schrift dabei einmal von Google herunter und braucht dafür Internet. Auf Vercel ist das kein Problem. Ein Bau ganz ohne Internet würde scheitern. Ist das in Ordnung? (Vorläufig akzeptiert.)

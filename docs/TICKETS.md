@@ -19,14 +19,20 @@ Jede Sperre einmal direkt (Skript mit stdin-JSON → Exit 2) und einmal über de
 `packages/quiz-core`: Modell, Fragen bauen mit festem Mix (Standard 40/30/30, konfigurierbar), Antwortarten (4/3/tippen, konfigurierbar), Antwortprüfung (Akzente, Groß/klein, Tippfehler per Damerau-Levenshtein, Aliase), Wertung (500 + bis zu 500 Zeitbonus), Ports. `packages/geo-data`: Länderliste mit Schwierigkeit, Aliase DE/EN/FR, Namen per `Intl.DisplayNames`, Autocomplete-Suche.
 Umgesetzt mit zwei Abweichungen (ADR-0013): Suche und Prüfung liegen in `quiz-core` (`createNameIndex`), `geo-data` liefert nur Daten. Die Namen stehen als feste Tabellen in `geo-data`, einmalig aus `Intl.DisplayNames` erzeugt.
 
-## T6 Flaggen-Quiz ⬜
-`packages/quizzes/flags` (logic + view mit `flag-icons`), Screens Start, Duell einrichten, Frage (4/3 Optionen, Tippen mit Autocomplete), Ergebnis nach Prototyp, lokal gegen einen Bot.
+## T6 Flaggen-Quiz 🔄
+`packages/quizzes/flags` (logic + view mit `flag-icons`), Screens Start, Duell einrichten, Frage (4/6 Optionen, Tippen mit Autocomplete), Ergebnis nach Prototyp, lokal gegen einen Bot.
 
-## T7 Echtzeit-Duell ⬜
-Duell-Zustandsautomat in `packages/quiz-core/src/duel`, Convex-Funktionen in `packages/backend/convex` (Mutations mit Serverzeit, Scheduler schließt Runden zur Deadline, Live-Query nur mit `PublicQuestion`, Lösung erst nach Ende der Runde), Convex Auth mit anonymem Gast, Tests mit `convex-test`, Einladungslink `/d/[code]` mit Open-Graph-Vorschau. Kein Deploy.
+## T7 Echtzeit-Duell 🔄 (Teil A Backend ✅, Teil B Web offen)
+Duell-Zustandsautomat in `packages/quiz-core/src/duel`, Convex-Funktionen in `packages/backend/convex` (Mutations mit Serverzeit, Scheduler schließt Runden zur Deadline, Live-Query nur mit `PublicQuestion`, Lösung erst nach Ende der Runde), Gast-Token statt Convex Auth (ADR-0014), Tests mit `convex-test`, Einladungslink `/d/[code]` mit Open-Graph-Vorschau. Kein Deploy.
 
-## T8 Karten-Quiz ⬜
+## T8 Karten-Quiz ✅
 `packages/quizzes/map` mit `world-atlas` + `d3-geo`, markiertes Land, Namen eintippen.
 
 ## Später
 Lernmodus (Leitner), Konten (Convex Auth: Gast wird Konto), Rangliste, Blitz-Modus, weitere Quizze, Capacitor.
+
+## T8b Hauptstädte-Quiz ✅
+Nutzeridee vom 2026-12-21: `packages/quizzes/capitals`, Land gezeigt, Hauptstadt nennen, de/en/fr mit Aliasen.
+
+## T6b Verwechselbare Antworten ✅
+Nutzerwunsch vom 2026-12-21: falsche Antworten aus ähnlichen Flaggen, Nachbarländern, gleichem Kontinent (ADR-0016).
