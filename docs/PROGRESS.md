@@ -69,7 +69,8 @@ Stand: 2026-12-21
 | Falsch-Positive (`head -n`, `cat tsconfig.json 2>/dev/null`, `> /dev/null`, `2>&1`, `git diff x > Datei`) | Exit 0 | `head -n 2 CLAUDE.md`, `cat tsconfig.json 2>/dev/null`: liefen durch |
 | PostToolUse | Befehlsliste per Test | Write mit unbenutzter Variable: Exit 2 mit oxlint-Meldung. Write mit Typfehler: Exit 2 mit tsc-Meldung (fing außerdem einen echten Fehler in meinen Tests) |
 | Stop | `stop_hook_active: true` → Exit 0, Logik per Test mit Test-Doubles (Schleifenschutz, Tests rot, PROGRESS-Erinnerung) | Ein Helfer-Agent löst den Stop-Hook nicht aus, nicht live prüfbar. Die Hauptsitzung sieht ihn beim nächsten Beenden. |
-| Husky Pre-commit mit schlechtem Commit | nicht von mir getestet (Auftrag: der Nutzer prüft nach dem Commit von T3) | |
+| Husky Pre-commit mit schlechtem Commit | – | Hauptsitzung nach Commit 4e40d51: Datei mit `any` in `packages/ui/src` gestaget, `git commit -m …` → Exit 1, lint-staged meldet `no-explicit-any`, HEAD unverändert, Datei danach entfernt. |
+| Sperre live in der Hauptsitzung | – | `HUSKY=0 echo ok` → vom PreToolUse-Hook blockiert („GESPERRT: `HUSKY=0` ist verboten“). PostToolUse meldete in der Hauptsitzung den `any`-Verstoß sofort nach dem Write. |
 
 ## In Arbeit
 
@@ -80,7 +81,6 @@ Stand: 2026-12-21
 - Der Linkcheck prüft nur, ob die Zieldatei existiert, keine `#Anker` (`scripts/check-doc-links.mjs`, ADR-0012). Grund: `remark-validate-links` zieht viele Pakete nach sich.
 - Markdown-Regeln für Leerzeilen um Überschriften und Listen, lose URLs und Tabellenstil sind abgeschaltet (deutsche Prosa, breite Tabellen).
 - Kein SubagentStop-Hook und kein Hook für `MultiEdit` als eigenes Werkzeug: die Doku kennt `MultiEdit` nicht, das Skript behandelt `edits[]` trotzdem vorsichtshalber.
-- Husky-Pre-commit-Test mit schlechtem Commit: macht der Nutzer selbst nach dem Commit von T3.
 
 ## Hinweise für die nächste Sitzung
 
