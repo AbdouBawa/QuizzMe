@@ -33,6 +33,18 @@ const VIOLATIONS: [name: string, path: string, code: string, rule: string][] = [
     RESTRICTED,
   ],
   [
+    "relative ../view import in quiz logic",
+    FLAGS_LOGIC,
+    'import { FLAGS_VIEW_QUIZ_ID } from "../view/index";\nexport const v = FLAGS_VIEW_QUIZ_ID;',
+    RESTRICTED,
+  ],
+  [
+    "relative ../../src/view import in quiz logic",
+    FLAGS_LOGIC,
+    'import { FLAGS_VIEW_QUIZ_ID } from "../../src/view";\nexport const v = FLAGS_VIEW_QUIZ_ID;',
+    RESTRICTED,
+  ],
+  [
     "DOM global in quiz logic",
     FLAGS_LOGIC,
     "export const title = String(document.title);",
@@ -128,6 +140,13 @@ describe("package boundaries", () => {
     const code =
       'import type { QUIZ_CORE_PLACEHOLDER } from "@quizzme/quiz-core";\nexport type CoreId = typeof QUIZ_CORE_PLACEHOLDER;\n';
     expect(await lintAs(GEO, code)).toEqual([]);
+  });
+
+  test("quiz tests may import view helpers relatively", async () => {
+    const code =
+      'import { FLAGS_VIEW_QUIZ_ID } from "../src/view";\nexport const v = FLAGS_VIEW_QUIZ_ID;\n';
+    const messages = await lintAs("packages/quizzes/flags/tests/flags-quiz.test.ts", code);
+    expect(ruleIds(messages)).not.toContain(RESTRICTED);
   });
 
   test.each(["packages/ui/src/theme/colors.ts", LAYOUT, BACKEND, FEATURE])(

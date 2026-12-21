@@ -1,12 +1,13 @@
 // PreToolUse rules for Edit/Write: text that switches off linting or type checking.
-import { relative, sep } from "node:path";
+import { isAbsolute, relative, sep } from "node:path";
 
 /** Exempt from every content rule. */
 const EXEMPT_ALL = [/^docs\//, /(^|\/)_generated\//, /^scripts\/hooks\//];
-/** Exempt only from the comment-word rules (they name those words on purpose). */
+/** Exempt only from the comment-word rules (they name those words on purpose, e.g. in docs). */
 const EXEMPT_COMMENT_WORDS = [
   /^packages\/config\/tests\//,
   /^packages\/config\/eslint\/base\.mjs$/,
+  /\.md$/,
 ];
 
 const MIN_DESCRIPTION = 10;
@@ -63,6 +64,8 @@ function relPath(absPath, projectDir) {
  */
 export function checkContent(absPath, text, projectDir) {
   const rel = relPath(absPath, projectDir);
+  // Only files of this project: scratch files elsewhere (e.g. the scratchpad) are not checked.
+  if (rel.startsWith("..") || isAbsolute(rel)) return null;
   if (EXEMPT_ALL.some((re) => re.test(rel))) return null;
   const loosening = LOOSENING.find((rule) => rule.pattern.test(text));
   if (loosening) return loosening.reason;

@@ -1,11 +1,12 @@
 // Entry point for the Claude Code hooks (see docs/AI-SETUP.md). Usage: node guard.mjs pre|post|stop
 // Reads the hook JSON from stdin. Exit 2 + stderr = block / report to Claude. A broken guard never blocks (exit 0).
 import { readFileSync } from "node:fs";
-import { dirname, isAbsolute, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkBash } from "./bash-rules.mjs";
 import { checkContent } from "./content-rules.mjs";
 import { postCheck } from "./post-check.mjs";
+import { changeOf, checkProtectedChange } from "./protected-rules.mjs";
 import { evaluateStop, realDeps } from "./stop-check.mjs";
 
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -43,6 +44,18 @@ function addedTexts(input) {
   ].filter(Boolean);
 }
 
+/**
+ * @param {string} path
+ * @returns {string} The file content, or "" when it does not exist yet.
+ */
+function currentText(path) {
+  try {
+    return readFileSync(path, "utf8");
+  } catch {
+    return "";
+  }
+}
+
 /** @param {HookInput} input */
 function pre(input) {
   const tool = input.tool_name ?? "";
@@ -52,9 +65,24 @@ function pre(input) {
     if (reason !== null) block(reason);
     return;
   }
+  preFile(args);
+}
+
+/**
+ * Edit, Write, MultiEdit, NotebookEdit: protected config must not be loosened, code must not
+ * switch off linting.
+ * @param {Record<string, unknown>} args
+ */
+function preFile(args) {
   const target = str(args.file_path) || str(args.notebook_path);
   if (target === "") return;
   const abs = isAbsolute(target) ? target : join(projectDir, target);
+  const rel = relative(projectDir, abs).split(sep).join("/");
+  if (!rel.startsWith("..") && !isAbsolute(rel)) {
+    const { before, after } = changeOf(args, currentText(abs));
+    const reason = checkProtectedChange(rel, before, after);
+    if (reason !== null) block(reason);
+  }
   for (const text of addedTexts(args)) {
     const reason = checkContent(abs, text, projectDir);
     if (reason !== null) block(reason);

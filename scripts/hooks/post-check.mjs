@@ -1,6 +1,6 @@
 // PostToolUse: lint (and type check) the file that was just changed. Errors go back to Claude.
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { basename, join, relative, sep } from "node:path";
 
 const CODE = /\.(m?[jt]sx?|cjs|cts)$/;
@@ -8,6 +8,8 @@ const TYPED = /\.(m?tsx?|cts)$/;
 const SKIP =
   /(^|\/)(node_modules|\.next|_generated|\.local|\.convex)\/|^docs\/prototype\/|(^|\/)next-env\.d\.ts$|fixtures\//;
 const MAX_LINES = 60;
+/** JSON files that may contain comments (TypeScript, VS Code). */
+const JSONC = /(^|\/)(tsconfig[\w.-]*|jsconfig[\w.-]*)\.json$|(^|\/)\.vscode\//;
 
 /**
  * Commands to run for one changed file.
@@ -27,6 +29,23 @@ export function commandsFor(rel) {
 }
 
 /**
+ * Strict JSON files must parse. tsconfig files and *.jsonc may hold comments (JSONC): skipped.
+ * @param {string} rel Path relative to the project, with forward slashes.
+ * @param {string} text File content.
+ * @returns {string | null} Error for Claude, or null.
+ */
+export function jsonError(rel, text) {
+  if (!rel.endsWith(".json") || SKIP.test(rel) || JSONC.test(rel)) return null;
+  try {
+    JSON.parse(text);
+    return null;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return `Prüfung für ${rel} fehlgeschlagen (JSON). Die Datei ist kein gültiges JSON:\n${message}`;
+  }
+}
+
+/**
  * @param {string} absPath
  * @param {string} projectDir
  * @returns {string | null} Error output for Claude, or null when everything is fine.
@@ -34,6 +53,8 @@ export function commandsFor(rel) {
 export function postCheck(absPath, projectDir) {
   const rel = relative(projectDir, absPath).split(sep).join("/");
   if (rel.startsWith("..") || !existsSync(absPath)) return null;
+  const json = jsonError(rel, readFileSync(absPath, "utf8"));
+  if (json !== null) return json;
   const commands = commandsFor(rel);
   if (commands.length === 0) return null;
   if (!existsSync(join(projectDir, "apps/web/.next/types/root-params.d.ts"))) {

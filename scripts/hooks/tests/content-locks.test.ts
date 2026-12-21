@@ -1,5 +1,7 @@
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { edit, write } from "./run-guard";
+import { edit, runGuard, write } from "./run-guard";
 
 const COMMENT_WORDS = [
   "/* eslint-disable */",
@@ -46,14 +48,30 @@ describe("content locks", () => {
     expect(write("scripts/hooks/tests/y.ts", "// @ts-ignore\nstrict: false").status).toBe(0);
   });
 
+  test("markdown files may name the banned comment words", () => {
+    for (const file of ["CLAUDE.md", "packages/ui/README.md", ".claude/agents/implementer.md"]) {
+      expect(write(file, "Never write `@ts-ignore` or `eslint-disable`.").status).toBe(0);
+    }
+    expect(write("packages/ui/src/x.ts", "// eslint-disable").status).toBe(2);
+  });
+
+  test("files outside the project (e.g. the scratchpad) are not checked", () => {
+    const outside = runGuard("pre", {
+      tool_name: "Write",
+      tool_input: { file_path: join(tmpdir(), "scratch", "x.ts"), content: "// @ts-ignore\n" },
+    });
+    expect(outside.status).toBe(0);
+  });
+
   test("config tests and base.mjs are exempt only from the comment words", () => {
+    // Edit, not Write: replacing all of base.mjs would also drop its rules (protected-locks).
     for (const file of ["packages/config/tests/t.test.ts", "packages/config/eslint/base.mjs"]) {
-      expect(write(file, "const word = 'eslint-disable';").status).toBe(0);
-      expect(write(file, "const word = '@ts-ignore';").status).toBe(0);
-      expect(write(file, "noInlineConfig: false").status).toBe(2);
-      expect(write(file, "ignoreBuildErrors: true").status).toBe(2);
-      expect(write(file, "ignoreDuringBuilds: true").status).toBe(2);
-      expect(write(file, '"strict": false').status).toBe(2);
+      expect(edit(file, "const word = 'eslint-disable';").status).toBe(0);
+      expect(edit(file, "const word = '@ts-ignore';").status).toBe(0);
+      expect(edit(file, "noInlineConfig: false").status).toBe(2);
+      expect(edit(file, "ignoreBuildErrors: true").status).toBe(2);
+      expect(edit(file, "ignoreDuringBuilds: true").status).toBe(2);
+      expect(edit(file, '"strict": false').status).toBe(2);
     }
   });
 });

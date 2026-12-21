@@ -32,6 +32,11 @@ const VIEW_ENTRY = {
   regex: "^@quizzme/quiz-[a-z-]+/view(/|$)",
   message: "Logic code imports only quiz logic entries, never /view (it would pull in React).",
 };
+/** Relative imports that reach a view folder (`./view`, `../view/x`, `../../view`). */
+const VIEW_RELATIVE = {
+  regex: "^\\.{1,2}/(?:.*/)?view(?:/|$)",
+  message: "Logic code never imports the view folder (it would pull in React).",
+};
 const PARENT_RELATIVE = {
   regex: "^\\.\\./",
   message: "Inside a feature use ./ for siblings and the @/ alias for everything else.",
@@ -165,9 +170,18 @@ export function boundaryConfigs(rootDir) {
       files: ["packages/quizzes/*/**"],
       ignores: ["packages/quizzes/*/src/view/**"],
       rules: {
-        ...restrictedImports({ allow: ["quiz-core", "geo-data"], bans: [...PURE, VIEW_ENTRY] }),
+        ...restrictedImports({
+          allow: ["quiz-core", "geo-data"],
+          bans: [...PURE, VIEW_ENTRY, VIEW_RELATIVE],
+        }),
         ...pureGlobals,
       },
+    },
+    {
+      // Tests may import view helpers relatively to test them; the other logic bans stay.
+      name: "quizzme/boundaries/quiz-tests",
+      files: ["packages/quizzes/*/tests/**"],
+      rules: restrictedImports({ allow: ["quiz-core", "geo-data"], bans: [...PURE, VIEW_ENTRY] }),
     },
     {
       name: "quizzme/boundaries/quiz-view",

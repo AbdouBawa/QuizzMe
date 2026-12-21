@@ -8,3 +8,4 @@ docs/
 package-lock.json
 packages/backend/AGENTS.md
 packages/backend/CLAUDE.md
+.claude/worktrees/

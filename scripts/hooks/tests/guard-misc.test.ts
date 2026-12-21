@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { commandsFor } from "../post-check.mjs";
+import { commandsFor, jsonError } from "../post-check.mjs";
 import { evaluateStop } from "../stop-check.mjs";
 import { projectDir, runGuard } from "./run-guard";
 
@@ -41,6 +41,14 @@ describe("post-edit checks", () => {
   test("code files get oxlint, ESLint and the type check", () => {
     expect(commandsFor("packages/ui/src/a.ts")).toHaveLength(3);
     expect(commandsFor("scripts/x.mjs")).toHaveLength(2);
+  });
+  test("JSON files must parse; tsconfig (JSONC) and generated files are skipped", () => {
+    expect(jsonError("package.json", '{ "name": "x" }')).toBeNull();
+    expect(jsonError("package.json", '{ "name": "x", }')).toContain("kein gültiges JSON");
+    expect(jsonError(".claude/settings.json", "{")).toContain("JSON");
+    expect(jsonError("packages/config/tsconfig.base.json", "{ // comment\n}")).toBeNull();
+    expect(jsonError("packages/x/node_modules/y/package.json", "{")).toBeNull();
+    expect(jsonError("README.md", "{")).toBeNull();
   });
   test("markdown, generated code and other files", () => {
     expect(commandsFor("docs/A.md")).toHaveLength(1);
