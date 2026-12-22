@@ -8,6 +8,6 @@ const LocalDuelPage = dynamic(
   { ssr: false },
 );
 
-export function LocalDuelLoader() {
-  return <LocalDuelPage />;
+export function LocalDuelLoader({ quiz }: { quiz?: string | undefined }) {
+  return <LocalDuelPage quiz={quiz} />;
 }

@@ -2,7 +2,7 @@
 
 import { useTranslations, useLocale } from "next-intl";
 import { useEffect, useState } from "react";
-import { getQuizEntry } from "@/features/duel/registry";
+import { getQuizEntry, isQuizId } from "@/features/duel/registry";
 import { ResultScreen } from "@/features/duel/result/result-screen";
 import { QuestionScreen } from "@/features/duel/question/question-screen";
 import { SetupScreen } from "@/features/duel/setup/setup-screen";
@@ -19,9 +19,9 @@ import { useLocalDuel } from "./use-local-duel";
 
 /**
  * Local duel against the bot: setup → questions → result. A reload brings the game back;
- * leaving the page (back button, header link) ends it.
+ * leaving the page (back button, header link) ends it. `quiz` (from the address) preselects a quiz.
  */
-export function LocalDuelPage() {
+export function LocalDuelPage({ quiz }: { quiz?: string | undefined }) {
   const locale = useLocale();
   const [running, setRunning] = useState<RunningGame | null>(() =>
     resumeAfterReload(locale, Date.now()),
@@ -51,7 +51,10 @@ export function LocalDuelPage() {
     setRunning({ game, initial: newLocalDuel(game, locale) });
   };
 
-  if (!running) return <SetupScreen initial={DEFAULT_SETTINGS} onStart={start} />;
+  if (!running) {
+    const chosen = quiz !== undefined && isQuizId(quiz) ? { quizId: quiz } : {};
+    return <SetupScreen initial={{ ...DEFAULT_SETTINGS, ...chosen }} onStart={start} />;
+  }
   return (
     <LocalDuel
       key={running.game.seed}

@@ -5,13 +5,15 @@
   },
   "Home": {
     "title": "QuizzMe",
-    "greeting": "Hi! Challenge your friends to a quiz duel.",
+    "duel": "1 on 1",
+    "headline": "Who knows the world better?",
+    "text": "Send a link and play flags against each other. Same questions, same time.",
+    "inviteFriend": "Invite a friend",
     "playBot": "Play against the bot",
-    "tagline": "Spot the flag, be faster, win.",
-    "botHint": "Practice against the bot or invite a friend with a link."
+    "versus": "VS",
+    "quizzes": "Quizzes"
   },
   "LanguageSwitcher": {
-    "label": "Change language",
     "switchTo": "Deutsch"
   },
   "Quizzes": {

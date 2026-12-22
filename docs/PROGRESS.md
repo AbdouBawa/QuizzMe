@@ -26,6 +26,8 @@ Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben
 - Online behält der Anfangsbuchstabe die Sprache vom ersten Klick, sonst gäbe es zwei Joker.
 - GitHub-Prüfung bekommt 4 GB Speicher (`NODE_OPTIONS` in `ci.yml`), weil ESLint mit 2 GB abstürzte. Regeln unverändert.
 - In `docs/HANDOVER.md` steht neu die Joker-Vorgabe des Nutzers (zwei pro Duell).
+- Startseite nach dem Prototyp (Nutzerwunsch vom 2026-12-22): „Freund einladen“, „Gegen Bot spielen“, drei Quiz-Kacheln. Eine Kachel öffnet die Einrichtung mit gewähltem Quiz (`/play?quiz=map`). Lernmodus, Anmelden, Rangliste und Profil aus dem Prototyp fehlen auf der Seite, weil es sie noch nicht gibt. „Freund einladen“ startet von dort immer Flaggen auf „Mittel“.
+- Expressive-Formen (cookie, clover, sunny) kommen aus `ExpressiveShape` in `packages/ui`.
 - Deploy-Anleitung `docs/DEPLOY.md` und Build-Skript `scripts/vercel-build.mjs`. Ohne `CONVEX_DEPLOY_KEY` baut Vercel nur die Web-App. Mit echten Konten noch nicht ausprobiert.
 
 ## Als Nächstes

@@ -1,40 +1,41 @@
-import { FLAGS_VIEW_QUIZ_ID } from "@quizzme/quiz-flags/view";
-import { Box, Container, Stack, Typography } from "@quizzme/ui";
+import { Box, Container, ExpressiveShape, Stack, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
+import { DuelHero } from "./duel-hero";
+import { Icon } from "./icons";
 import { LanguageSwitcher } from "./language-switcher";
-import { PlayButton } from "./play-button";
+import { QuizLinks } from "./quiz-links";
 
+/** Start page: invite a friend first, play against the bot second, then all quizzes. */
 export function HomeScreen() {
   const t = useTranslations("Home");
 
   return (
-    <Container component="main" maxWidth="sm" data-quiz={FLAGS_VIEW_QUIZ_ID} sx={{ py: 2 }}>
-      <Stack spacing={3} sx={{ minHeight: "100dvh", justifyContent: "center" }}>
-        <Stack direction="row" sx={{ justifyContent: "flex-end" }}>
-          <LanguageSwitcher />
-        </Stack>
-        <Box
-          sx={{
-            bgcolor: "primary.main",
-            color: "primary.contrastText",
-            borderRadius: "48px 48px 48px 16px",
-            p: { xs: 3, sm: 4 },
-            display: "grid",
-            gap: 2,
-          }}
-        >
-          <Typography variant="h1" sx={{ fontSize: { xs: "3rem", sm: "4rem" } }}>
+    <Container maxWidth="lg" sx={{ py: { xs: 1, md: 2 } }}>
+      <Box
+        component="header"
+        sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", pb: 1.5 }}
+      >
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+          <ExpressiveShape
+            shape="cookie"
+            size={44}
+            bgcolor="primary.main"
+            color="primary.contrastText"
+          >
+            <Icon name="flag" />
+          </ExpressiveShape>
+          <Typography
+            component="span"
+            sx={{ fontSize: "1.5rem", fontWeight: 850, fontVariationSettings: '"wdth" 125' }}
+          >
             {t("title")}
           </Typography>
-          <Typography variant="h5" component="p" sx={{ fontWeight: 700 }}>
-            {t("tagline")}
-          </Typography>
-          <PlayButton />
-        </Box>
-        <Typography variant="h6" component="p">
-          {t("greeting")}
-        </Typography>
-        <Typography color="text.secondary">{t("botHint")}</Typography>
+        </Stack>
+        <LanguageSwitcher />
+      </Box>
+      <Stack component="main" spacing={{ xs: 2.5, md: 4 }}>
+        <DuelHero />
+        <QuizLinks />
       </Stack>
     </Container>
   );
