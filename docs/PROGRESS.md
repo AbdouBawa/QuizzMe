@@ -14,7 +14,7 @@ Stand: 2026-12-22. Kurz halten (etwa eine Bildschirmseite). Ältere Details: Git
 
 ## In Arbeit
 
-Nichts. Der Nutzer kann deployen (`docs/DEPLOY.md`), er legt die Konten bei Vercel und Convex selbst an.
+Nichts. Seit dem 2026-12-22 online: <https://quizz-me.vercel.app> (Vercel Hobby, Convex Free in Irland, Konten vom Nutzer). Jeder Push auf `main` geht dort live.
 
 Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben (Zeitrahmen etwa 1 Stunde) und korrigiert im Nachhinein. Accounts, Keys und Deploy bleiben bei ihm.
 
@@ -33,7 +33,7 @@ Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben
 - Arabisch: Texte, Länder- und Städtenamen hat die KI geschrieben, ein Muttersprachler sollte sie durchsehen. Zusätzliche Schrift Cairo, neue Pakete `@mui/stylis-plugin-rtl` und `stylis`. Der Joker-Buchstabe lässt „ال“ weg, sonst wäre er oft wertlos.
 - Lernmodus (ADR-0017): Abstände 1/3/7 Tage und die Steigerung 4 Antworten → 6 Antworten → Tippen hat die KI gewählt. Eine richtige Antwort mit Joker zählt nicht als gelernt. Wer mehr als zwei Fragen in Folge nicht antwortet, gilt als weg, diese Fragen zählen nicht als Fehler. Dasselbe gilt für eine Frage, die beim Aufgeben noch offen war.
 - Expressive-Formen (cookie, clover, sunny) kommen aus `ExpressiveShape` in `packages/ui`.
-- Deploy-Anleitung `docs/DEPLOY.md` und Build-Skript `scripts/vercel-build.mjs`. Ohne `CONVEX_DEPLOY_KEY` baut Vercel nur die Web-App. Mit echten Konten noch nicht ausprobiert.
+- Deploy-Anleitung `docs/DEPLOY.md` und Build-Skript `scripts/vercel-build.mjs`. Ohne `CONVEX_DEPLOY_KEY` baut Vercel nur die Web-App. Mit den echten Konten ausprobiert: Online-Duell mit zwei Browsern bis zum Ende gespielt.
 
 ## Als Nächstes
 
