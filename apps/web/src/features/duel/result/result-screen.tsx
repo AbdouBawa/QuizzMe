@@ -3,7 +3,7 @@
 import { LEVELS, type Level } from "@quizzme/quiz-core";
 import { Box, Button, Container, Paper, Stack, Typography } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
-import type { QuizEntry } from "@/features/duel/registry";
+import type { QuizEntry } from "@/quiz/registry";
 import type { RoundResult, Scores } from "@/features/duel/types";
 import { Link } from "@/i18n/navigation";
 
@@ -63,6 +63,17 @@ function Missed({ entry, results }: { entry: QuizEntry; results: readonly RoundR
       {missed.map((r) => (
         <Typography key={r.index}>{entry.itemLabel(r.itemId, locale)}</Typography>
       ))}
+      {missed.length > 0 ? (
+        <Button
+          component={Link}
+          href={`/learn?quiz=${entry.definition.id}`}
+          variant="contained"
+          color="secondary"
+          sx={{ minHeight: 48, mt: 1, justifySelf: "start" }}
+        >
+          {t("practice")}
+        </Button>
+      ) : null}
     </Paper>
   );
 }

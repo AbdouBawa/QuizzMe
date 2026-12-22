@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 import { initLocalDuel, localDuelReducer } from "@/features/duel/local/local-duel-reducer";
 import { QuestionScreen, type QuestionScreenProps } from "@/features/duel/question/question-screen";
 import { NO_ANSWER } from "@/features/duel/question/own-answer";
-import { getQuizEntry } from "@/features/duel/registry";
+import { getQuizEntry } from "@/quiz/registry";
 import { DEFAULT_SETTINGS, type DuelSettings } from "@/features/duel/types";
 import de from "../messages/de.json";
 import en from "../messages/en.json";

@@ -11,7 +11,10 @@
     "inviteFriend": "Freund einladen",
     "playBot": "Gegen Bot spielen",
     "versus": "VS",
-    "quizzes": "Quizze"
+    "quizzes": "Quizze",
+    "learn": "Fehler üben",
+    "learnText": "Übe allein, ohne Gegner und ohne Zeitdruck.",
+    "learnWaiting": "{count, plural, one {{count} Fehler wartet} other {{count} Fehler warten}} auf dich."
   },
   "LanguageSwitcher": {
     "label": "Sprache wechseln"
@@ -84,7 +87,8 @@
     "rematch": "Revanche",
     "home": "Zum Start",
     "forfeited": "Du hast aufgegeben.",
-    "opponentForfeited": "{name} hat aufgegeben."
+    "opponentForfeited": "{name} hat aufgegeben.",
+    "practice": "Fehler üben"
   },
   "QuizMap": {
     "question": "Welches Land ist markiert?",
@@ -146,5 +150,45 @@
       "not-joinable": "Diesem Duell kannst du nicht mehr beitreten.",
       "unknown": "Etwas ist schiefgegangen. Versuch es noch einmal."
     }
+  },
+  "Learn": {
+    "title": "Üben",
+    "waiting": "{count, plural, one {{count} Fehler wartet} other {{count} Fehler warten}}",
+    "howItWorks": "Was du falsch hattest, kommt öfter wieder. Was sitzt, kommt seltener.",
+    "nothingDue": "Für heute alles geübt!",
+    "nothingDueText": "{count, plural, one {{count} Fehler kommt} other {{count} Fehler kommen}} an einem anderen Tag wieder dran.",
+    "noMistakes": "Keine offenen Fehler",
+    "noMistakesText": "Was du in einem Duell falsch hast, landet automatisch hier. Oder lerne gleich etwas Neues.",
+    "practiseMistakes": "Fehler üben",
+    "practiseAhead": "Trotzdem üben",
+    "learnNew": "Neues lernen",
+    "mixedUp": "Das verwechselst du",
+    "weakSpot": "Hier machst du die meisten Fehler",
+    "times": "{count}-mal",
+    "weakestContinent": "Die meisten offenen Fehler: {continent} ({count})",
+    "yourMistakes": "Deine Fehler",
+    "steps": "{done} von {total} Schritten geschafft",
+    "more": "und {count} weitere",
+    "known": "Das kannst du schon",
+    "exit": "Beenden",
+    "progress": "{done} von {total}",
+    "progressLabel": "Fortschritt",
+    "dontKnow": "Weiß ich nicht",
+    "solution": "Richtig",
+    "yourPick": "Deine Antwort",
+    "rememberThis": "Merk es dir:",
+    "comesBack": "Kommt gleich noch einmal.",
+    "done": "Geschafft!",
+    "firstTry": "{correct} von {total} auf Anhieb gewusst",
+    "stillOpen": "Das kommt bald wieder",
+    "allKnown": "Alles auf Anhieb gewusst, stark!",
+    "toOverview": "Zur Übersicht"
+  },
+  "Continents": {
+    "africa": "Afrika",
+    "americas": "Amerika",
+    "asia": "Asien",
+    "europe": "Europa",
+    "oceania": "Ozeanien"
   }
 }

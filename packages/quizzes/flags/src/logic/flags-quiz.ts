@@ -1,9 +1,11 @@
 import { countries, countryName, countryNameEntries, type Country } from "@quizzme/geo-data";
 import {
+  buildQuestion,
   buildQuestions,
   checkAnswer,
   createNameIndex,
   type NameIndex,
+  type QuestionSources,
   type QuizDefinition,
 } from "@quizzme/quiz-core";
 import { similarFlags } from "./similar-flags";
@@ -39,20 +41,20 @@ const flagPrompt = (item: Country): FlagPrompt => ({ kind: "flag", code: item.id
 
 const byContinent = (item: Country): string => item.continent;
 
+const sources: QuestionSources<Country, FlagPrompt> = {
+  items: countries,
+  prompt: flagPrompt,
+  similar: similarFlags,
+  group: byContinent,
+};
+
 /** The flags quiz: show a flag, name the country. Wrong options are look-alike flags. */
 export const flagsQuiz: QuizDefinition<Country, FlagPrompt> = {
   id: FLAGS_QUIZ_ID,
   items: countries,
   itemName: countryName,
   prompt: flagPrompt,
-  buildQuestions: (config, rng) =>
-    buildQuestions({
-      items: countries,
-      config,
-      rng,
-      prompt: flagPrompt,
-      similar: similarFlags,
-      group: byContinent,
-    }),
+  buildQuestions: (config, rng) => buildQuestions({ ...sources, config, rng }),
+  buildQuestion: (request, rng) => buildQuestion(sources, request, rng),
   check: (question, answer) => checkAnswer(question, answer, names()),
 };

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { resolveTypedAnswer } from "@/features/duel/question/resolve-typed-answer";
-import { getQuizEntry } from "@/features/duel/registry";
+import { resolveTypedAnswer } from "@/quiz/resolve-typed-answer";
+import { getQuizEntry } from "@/quiz/registry";
 
 const entry = getQuizEntry("flags");
 const submitFor = (typed: string) => resolveTypedAnswer(typed, entry.search(typed, "de", 5));

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { initLocalDuel } from "@/features/duel/local/local-duel-reducer";
-import { getQuizEntry } from "@/features/duel/registry";
+import { getQuizEntry } from "@/quiz/registry";
 
 const duel = () =>
   initLocalDuel({

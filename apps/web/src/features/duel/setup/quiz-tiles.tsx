@@ -2,7 +2,7 @@
 
 import { Box, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
-import { getQuizEntry, QUIZ_IDS, type QuizId } from "@/features/duel/registry";
+import { getQuizEntry, QUIZ_IDS, type QuizId } from "@/quiz/registry";
 import { tileSx } from "./tile-styles";
 
 export interface QuizTilesProps {

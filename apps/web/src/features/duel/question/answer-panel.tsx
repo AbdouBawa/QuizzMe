@@ -3,7 +3,7 @@
 import { CORRECT_POINTS, type Answer } from "@quizzme/quiz-core";
 import { Paper, Stack, Typography } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
-import type { QuizEntry } from "@/features/duel/registry";
+import type { QuizEntry } from "@/quiz/registry";
 import type { PlayerAnswer, RoundResult } from "@/features/duel/types";
 import { NextButton } from "./next-button";
 import { ownAnswer, type OwnAnswerState } from "./own-answer";

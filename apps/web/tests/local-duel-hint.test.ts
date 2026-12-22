@@ -16,7 +16,7 @@ import {
   type GameId,
   type StoragePort,
 } from "@/features/duel/local/local-duel-storage";
-import { QUIZ_IDS, getQuizEntry } from "@/features/duel/registry";
+import { QUIZ_IDS, getQuizEntry } from "@/quiz/registry";
 
 const START = 1_000_000;
 const LIMIT = DUEL_CONFIG.roundMs;

@@ -43,7 +43,10 @@ Nutzerwunsch vom 2026-12-21: falsche Antworten aus ähnlichen Flaggen, Nachbarl�
 ## T9 Arabisch ✅
 Nutzerwunsch vom 2026-12-22: Die ganze App ist auf Arabisch spielbar (`/ar`), von rechts nach links, mit arabischer Schrift. Ländernamen und Hauptstädte auf Arabisch, Tippen verzeiht übliche Schreibweisen (mit und ohne „ال“, ة/ه, ى/ي, Vokalzeichen). Offen: Ein Muttersprachler sollte Texte und Namen einmal durchsehen.
 
+## T10 Lernmodus ✅ (offen: Lernstand auf mehreren Geräten, braucht Konten)
+Nutzerwunsch vom 2026-12-22: Die App merkt sich, wo der Spieler Fehler macht, erkennt Muster und lässt ihn genau das üben. Eigener Bereich `/learn`, erreichbar über die Karte auf der Startseite und den Knopf „Fehler üben“ im Ergebnis. Fehler aus Bot- und Online-Duellen fließen ein. Übungsrunden mit bis zu 10 Fragen ohne Uhr, direkter Vergleich nach einem Fehler, Wiederholung nach 1, 3 und 7 Tagen (ADR-0017). „Neues lernen“ zeigt Items, die noch nie dran waren.
+
 ## Später (nur Vorschläge, erst nach Rückfrage)
-- Lernmodus (Leitner), Konten (Gast wird Konto), Rangliste, Blitz-Modus, weitere Quizze, Capacitor.
+- Konten (Gast wird Konto), Rangliste, Blitz-Modus, weitere Quizze, Capacitor.
 - „Schnelles Spiel“: zufälliger Gegner mit gleichem Quiz und gleicher Schwierigkeit (offene Frage).
 - Spaß-Effekte aus der Recherche: Farbe und Ton bei der Auflösung, Punkte-Popup, Anzeige „Gegner hat geantwortet“, pulsierender Countdown, Serie (nur Anzeige), Konfetti und Rückblick am Ende, Ergebnis teilen wie bei Wordle, Revanche-Knopf.

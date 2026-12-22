@@ -1,4 +1,4 @@
-import type { Suggestion } from "@/features/duel/registry";
+import type { Suggestion } from "@/quiz/registry";
 
 /**
  * What a typed answer submits: an explicitly chosen suggestion wins, otherwise the first

@@ -28,6 +28,8 @@ QuizzMe/
         app/manifest.ts         PWA-Manifest
         features/               fachliche Bereiche der Oberfläche, je ein Ordner
           home/  duel-setup/  duel/  result/  learn/  settings/
+        quiz/                   Quiz-Bausteine für Duell und Lernen: Registry, Antwortfelder, Bild eines Items
+        progress/               Lernstand im Browser: speichern, lesen, Runden aus Duellen eintragen (ADR-0017)
         convex/                 Convex-Client und Provider (die einzige Stelle, die die Convex-URL kennt)
         i18n/                   next-intl: routing.ts, request.ts, navigation.ts
         proxy.ts                Sprachwahl beim ersten Besuch (Next 16: „Proxy“, früher Middleware)
@@ -49,8 +51,8 @@ QuizzMe/
         answer/                 Antwort prüfen und Autocomplete: Normalisieren, Tippfehler (Damerau-Levenshtein), Namensindex (ADR-0013)
         scoring/                500 Punkte + bis zu 500 Zeitbonus
         duel/                   Duell-Zustandsautomat (Phasen, Deadlines) als reine Funktionen
-        learn/                  verteilte Wiederholung (Leitner-Boxen)
-        ports/                  Interfaces: Rng, Clock, ProgressStore
+        learn/                  Lernmodus: Leitner-Boxen, Auswahl der Fragen, Verwechslungen, Übungsrunde
+        ports/                  Interfaces: Rng, Clock
     geo-data/                   @quizzme/geo-data: Länder (ISO, Kontinent, Schwierigkeit), Aliase, Namenstabellen de/en/fr/ar (ADR-0013)
     quizzes/
       flags/                    @quizzme/quiz-flags: src/logic (QuizDefinition) und src/view (React, Flaggenbild)
@@ -164,7 +166,8 @@ Convex übernimmt Speichern, Live-Updates und die Serverzeit. Eigene Interfaces 
 |---|---|---|
 | `Rng` | Zufall beim Bauen der Fragen | Server: aus einem Seed pro Duell; Tests: fester Seed |
 | `Clock` | aktuelle Zeit für die reine Logik | Convex-Mutation: `Date.now()` (Serverzeit); Tests: Testuhr |
-| `ProgressStore` | Lernstand und Fehler aus Duellen | Gast ohne Verbindung: `localStorage`; mit Konto: Convex |
+
+Der Lernstand hat keinen Port: Er liegt nur im `localStorage` (`apps/web/src/progress`). Ein Interface lohnt sich erst, wenn mit den Konten eine zweite Umsetzung kommt (ADR-0017).
 
 Gäste bekommen ein eigenes Gast-Token (ADR-0014), weil Convex Auth 2.1 keinen anonymen Gast mehr kennt. Konten kommen später.
 

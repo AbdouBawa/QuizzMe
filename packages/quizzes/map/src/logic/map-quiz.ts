@@ -1,9 +1,11 @@
 import { countries, countryName, countryNameEntries, type Country } from "@quizzme/geo-data";
 import {
+  buildQuestion,
   buildQuestions,
   checkAnswer,
   createNameIndex,
   type NameIndex,
+  type QuestionSources,
   type QuizDefinition,
 } from "@quizzme/quiz-core";
 import { isOnMap } from "./map-countries";
@@ -43,20 +45,20 @@ const mapPrompt = (item: Country): MapPrompt => ({ kind: "map", countryId: item.
 
 const byContinent = (item: Country): string => item.continent;
 
+const sources: QuestionSources<Country, MapPrompt> = {
+  items: mapCountries,
+  prompt: mapPrompt,
+  similar: mapNeighbors,
+  group: byContinent,
+};
+
 /** The map quiz: highlight a country on the world map, name it. Wrong options are neighbors. */
 export const mapQuiz: QuizDefinition<Country, MapPrompt> = {
   id: MAP_QUIZ_ID,
   items: mapCountries,
   itemName: countryName,
   prompt: mapPrompt,
-  buildQuestions: (config, rng) =>
-    buildQuestions({
-      items: mapCountries,
-      config,
-      rng,
-      prompt: mapPrompt,
-      similar: mapNeighbors,
-      group: byContinent,
-    }),
+  buildQuestions: (config, rng) => buildQuestions({ ...sources, config, rng }),
+  buildQuestion: (request, rng) => buildQuestion(sources, request, rng),
   check: (question, answer) => checkAnswer(question, answer, names()),
 };

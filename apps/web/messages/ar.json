@@ -11,7 +11,10 @@
     "inviteFriend": "ادعُ صديقًا",
     "playBot": "العب ضد الروبوت",
     "versus": "VS",
-    "quizzes": "الاختبارات"
+    "quizzes": "الاختبارات",
+    "learn": "تدرّب على أخطائك",
+    "learnText": "تدرّب وحدك، بلا خصم وبلا ضغط وقت.",
+    "learnWaiting": "عدد الأخطاء التي تنتظرك: {count}"
   },
   "LanguageSwitcher": {
     "label": "تغيير اللغة"
@@ -84,7 +87,8 @@
     "rematch": "مبارزة ثأر",
     "home": "إلى البداية",
     "forfeited": "لقد انسحبت.",
-    "opponentForfeited": "انسحب {name}."
+    "opponentForfeited": "انسحب {name}.",
+    "practice": "تدرّب على الأخطاء"
   },
   "QuizMap": {
     "question": "ما الدولة المحددة؟",
@@ -146,5 +150,45 @@
       "not-joinable": "لم يعد بالإمكان الانضمام إلى هذه المبارزة.",
       "unknown": "حدث خطأ ما. حاول مرة أخرى."
     }
+  },
+  "Learn": {
+    "title": "التدريب",
+    "waiting": "أخطاء بانتظارك: {count}",
+    "howItWorks": "ما أخطأت فيه يعود أكثر، وما تعرفه جيدًا يعود أقل.",
+    "nothingDue": "أنهيت تدريب اليوم!",
+    "nothingDueText": "أخطاء ستعود في يوم آخر: {count}",
+    "noMistakes": "لا توجد أخطاء مفتوحة",
+    "noMistakesText": "كل ما تخطئ فيه في المبارزات يظهر هنا تلقائيًا. أو تعلّم شيئًا جديدًا الآن.",
+    "practiseMistakes": "تدرّب على الأخطاء",
+    "practiseAhead": "تدرّب على أي حال",
+    "learnNew": "تعلّم شيئًا جديدًا",
+    "mixedUp": "تخلط بين هذه",
+    "weakSpot": "هنا أكثر أخطائك",
+    "times": "\u200e{count}×",
+    "weakestContinent": "أكثر الأخطاء المفتوحة: {continent} ({count})",
+    "yourMistakes": "أخطاؤك",
+    "steps": "أنجزت {done} من {total} خطوات",
+    "more": "وغيرها: {count}",
+    "known": "ما تعرفه الآن",
+    "exit": "إنهاء",
+    "progress": "{done} من {total}",
+    "progressLabel": "التقدم",
+    "dontKnow": "لا أعرف",
+    "solution": "الصحيح",
+    "yourPick": "إجابتك",
+    "rememberThis": "تذكّر هذا:",
+    "comesBack": "سيعود بعد قليل.",
+    "done": "أحسنت!",
+    "firstTry": "عرفت {correct} من {total} من المحاولة الأولى",
+    "stillOpen": "ستعود هذه قريبًا",
+    "allKnown": "عرفت كل شيء من المحاولة الأولى، رائع!",
+    "toOverview": "إلى النظرة العامة"
+  },
+  "Continents": {
+    "africa": "أفريقيا",
+    "americas": "الأمريكتان",
+    "asia": "آسيا",
+    "europe": "أوروبا",
+    "oceania": "أوقيانوسيا"
   }
 }

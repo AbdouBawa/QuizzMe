@@ -9,6 +9,7 @@ Stand: 2026-12-22. Kurz halten (etwa eine Bildschirmseite). Ältere Details: Git
 - T7 Online-Duell mit Einladungslink (nur Flaggen): `/de/invite`, der Freund öffnet `/d/<Code>`. Mit zwei getrennten Browsern komplett durchgespielt.
 - Spielbildschirm nach Rückmeldung umgebaut: alles passt ohne Scrollen auf den Bildschirm, Karte mit klar markiertem Land.
 - Sprachen: Deutsch, Englisch und Arabisch (T9, `/ar`, von rechts nach links). Umschalten über den Sprach-Knopf oben auf der Startseite.
+- Lernmodus (T10, `/de/learn`): merkt sich Fehler aus Duellen, zeigt Verwechslungen und den schwächsten Kontinent, übt sie in kurzen Runden.
 - GitHub-Prüfung: `.github/workflows/ci.yml` (npm ci, lint, typecheck, test, build, format:check, Node aus `.nvmrc`).
 
 ## In Arbeit
@@ -27,8 +28,9 @@ Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben
 - Online behält der Anfangsbuchstabe die Sprache vom ersten Klick, sonst gäbe es zwei Joker.
 - GitHub-Prüfung bekommt 4 GB Speicher (`NODE_OPTIONS` in `ci.yml`), weil ESLint mit 2 GB abstürzte. Regeln unverändert.
 - In `docs/HANDOVER.md` steht neu die Joker-Vorgabe des Nutzers (zwei pro Duell).
-- Startseite nach dem Prototyp (Nutzerwunsch vom 2026-12-22): „Freund einladen“, „Gegen Bot spielen“, drei Quiz-Kacheln. Eine Kachel öffnet die Einrichtung mit gewähltem Quiz (`/play?quiz=map`). Lernmodus, Anmelden, Rangliste und Profil aus dem Prototyp fehlen auf der Seite, weil es sie noch nicht gibt. „Freund einladen“ startet von dort immer Flaggen auf „Mittel“.
+- Startseite nach dem Prototyp (Nutzerwunsch vom 2026-12-22): „Freund einladen“, „Gegen Bot spielen“, drei Quiz-Kacheln. Eine Kachel öffnet die Einrichtung mit gewähltem Quiz (`/play?quiz=map`). Anmelden, Rangliste und Profil aus dem Prototyp fehlen auf der Seite, weil es sie noch nicht gibt. „Freund einladen“ startet von dort immer Flaggen auf „Mittel“.
 - Arabisch: Texte, Länder- und Städtenamen hat die KI geschrieben, ein Muttersprachler sollte sie durchsehen. Zusätzliche Schrift Cairo, neue Pakete `@mui/stylis-plugin-rtl` und `stylis`. Der Joker-Buchstabe lässt „ال“ weg, sonst wäre er oft wertlos.
+- Lernmodus (ADR-0017): Abstände 1/3/7 Tage und die Steigerung 4 Antworten → 6 Antworten → Tippen hat die KI gewählt. Eine richtige Antwort mit Joker zählt nicht als gelernt. Wer mehr als zwei Fragen in Folge nicht antwortet, gilt als weg, diese Fragen zählen nicht als Fehler.
 - Expressive-Formen (cookie, clover, sunny) kommen aus `ExpressiveShape` in `packages/ui`.
 - Deploy-Anleitung `docs/DEPLOY.md` und Build-Skript `scripts/vercel-build.mjs`. Ohne `CONVEX_DEPLOY_KEY` baut Vercel nur die Web-App. Mit echten Konten noch nicht ausprobiert.
 
@@ -50,5 +52,5 @@ Tickets in der Reihenfolge von `docs/TICKETS.md`. Beim Online-Duell fehlen noch:
 
 - Karten-Quiz nur gegen den Bot, nicht online (die Lösung steckt in der Form auf der Karte).
 - Keine Wahl von Fragenanzahl und Zeit (Nutzerwunsch, damit Gegner dieselben Einstellungen haben).
-- `ProgressStore` nur als Interface, Umsetzung kommt mit dem Lernmodus.
+- Lernstand nur in diesem Browser (`localStorage`). Löscht man die Browserdaten, ist er weg. Abgleich zwischen Geräten kommt mit den Konten.
 - Linkcheck prüft keine `#Anker` (ADR-0012). Einige Markdown-Stilregeln sind aus (deutsche Prosa, breite Tabellen).

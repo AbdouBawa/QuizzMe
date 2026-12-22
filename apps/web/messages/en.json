@@ -11,7 +11,10 @@
     "inviteFriend": "Invite a friend",
     "playBot": "Play against the bot",
     "versus": "VS",
-    "quizzes": "Quizzes"
+    "quizzes": "Quizzes",
+    "learn": "Practise mistakes",
+    "learnText": "Practise alone, no opponent and no time pressure.",
+    "learnWaiting": "{count, plural, one {{count} mistake is} other {{count} mistakes are}} waiting for you."
   },
   "LanguageSwitcher": {
     "label": "Change language"
@@ -84,7 +87,8 @@
     "rematch": "Rematch",
     "home": "Home",
     "forfeited": "You gave up.",
-    "opponentForfeited": "{name} gave up."
+    "opponentForfeited": "{name} gave up.",
+    "practice": "Practise mistakes"
   },
   "QuizMap": {
     "question": "Which country is highlighted?",
@@ -146,5 +150,45 @@
       "not-joinable": "You can no longer join this duel.",
       "unknown": "Something went wrong. Please try again."
     }
+  },
+  "Learn": {
+    "title": "Practise",
+    "waiting": "{count, plural, one {{count} mistake is waiting} other {{count} mistakes are waiting}}",
+    "howItWorks": "What you got wrong comes back more often. What you know comes back less.",
+    "nothingDue": "All done for today!",
+    "nothingDueText": "{count, plural, one {{count} mistake comes} other {{count} mistakes come}} back on another day.",
+    "noMistakes": "No open mistakes",
+    "noMistakesText": "Whatever you get wrong in a duel ends up here automatically. Or learn something new right away.",
+    "practiseMistakes": "Practise mistakes",
+    "practiseAhead": "Practise anyway",
+    "learnNew": "Learn something new",
+    "mixedUp": "You mix these up",
+    "weakSpot": "Where you make the most mistakes",
+    "times": "{count}×",
+    "weakestContinent": "Most open mistakes: {continent} ({count})",
+    "yourMistakes": "Your mistakes",
+    "steps": "{done} of {total} steps done",
+    "more": "and {count} more",
+    "known": "What you know already",
+    "exit": "Stop",
+    "progress": "{done} of {total}",
+    "progressLabel": "Progress",
+    "dontKnow": "I don't know",
+    "solution": "Correct",
+    "yourPick": "Your answer",
+    "rememberThis": "Remember this one:",
+    "comesBack": "It comes back in a moment.",
+    "done": "Done!",
+    "firstTry": "{correct} of {total} right at the first try",
+    "stillOpen": "These come back soon",
+    "allKnown": "Everything right at the first try, great!",
+    "toOverview": "To the overview"
+  },
+  "Continents": {
+    "africa": "Africa",
+    "americas": "Americas",
+    "asia": "Asia",
+    "europe": "Europe",
+    "oceania": "Oceania"
   }
 }

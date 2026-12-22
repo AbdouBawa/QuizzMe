@@ -3,7 +3,7 @@
 import { Autocomplete, Button, Stack, TextField } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import type { QuizEntry, Suggestion } from "@/features/duel/registry";
+import type { QuizEntry, Suggestion } from "@/quiz/registry";
 import { resolveTypedAnswer } from "./resolve-typed-answer";
 
 export interface TypeAnswerProps {

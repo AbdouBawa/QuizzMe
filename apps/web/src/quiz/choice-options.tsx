@@ -2,7 +2,7 @@
 
 import { Box, Button } from "@quizzme/ui";
 import { useLocale } from "next-intl";
-import type { QuizEntry } from "@/features/duel/registry";
+import type { QuizEntry } from "@/quiz/registry";
 
 export interface ChoiceOptionsProps {
   readonly entry: QuizEntry;

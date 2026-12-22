@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test, vi } from "vitest";
 import { ResultScreen } from "@/features/duel/result/result-screen";
-import { getQuizEntry } from "@/features/duel/registry";
+import { getQuizEntry } from "@/quiz/registry";
 import de from "../messages/de.json";
 
 // The locale-aware Link needs the Next runtime; a plain anchor is enough for this test.

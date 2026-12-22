@@ -6,15 +6,18 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useState } from "react";
 import { useDuelActions, type MemberState } from "@/convex/duel-client";
 import { QuestionScreen } from "@/features/duel/question/question-screen";
-import { getQuizEntry } from "@/features/duel/registry";
+import { getQuizEntry } from "@/quiz/registry";
 import { ResultScreen } from "@/features/duel/result/result-screen";
 import type { Scores } from "@/features/duel/types";
+import { useRecordRounds } from "@/progress/use-record-rounds";
 import { useRouter } from "@/i18n/navigation";
 import { Lobby } from "./lobby";
 import { errorKey, Loading, type ErrorKey } from "./online-message";
 import { timeLeft } from "./server-clock";
 import { ownState, revealOf, type PendingAnswer } from "./to-screen-props";
 import { useClockOffset, useServerNow } from "./use-server-now";
+
+const NO_ROUNDS: NonNullable<MemberState["results"]> = [];
 
 const ignoreClick = () => {
   // The server starts the next round for both players at the same time.
@@ -36,6 +39,8 @@ export interface OnlineDuelProps {
 export function OnlineDuel({ token, inviteCode, duel }: OnlineDuelProps) {
   const { start } = useDuelActions();
   const offset = useClockOffset(token);
+  // The server sends all rounds once the duel is over.
+  useRecordRounds(getQuizEntry(duel.quizId), inviteCode, duel.results ?? NO_ROUNDS);
   // True once a question was on screen: then the last solution is shown before the result.
   // After a reload of a finished duel it stays false, and the result comes at once.
   const [played, setPlayed] = useState(false);

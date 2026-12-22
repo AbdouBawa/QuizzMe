@@ -1,4 +1,10 @@
-import { countryName, countryNameEntries, type Country } from "@quizzme/geo-data";
+import {
+  countryName,
+  countryNameEntries,
+  getCountry,
+  type Continent,
+  type Country,
+} from "@quizzme/geo-data";
 import {
   capitalName,
   capitalNameIndex,
@@ -53,6 +59,8 @@ export interface QuizEntry {
   /** Accessible label of the prompt: the neutral text unless the quiz names the question's subject. */
   promptLabel(question: PublicQuestion, locale: string, neutral: string): string;
   itemLabel(id: string, locale: string): string;
+  /** Part of the world an item belongs to; null if unknown. */
+  continentOf(id: string): Continent | null;
   search(input: string, locale: string, limit: number): Suggestion[];
 }
 
@@ -70,6 +78,8 @@ function erasePrompt<P>(
   ErasedPrompt.displayName = `Prompt(${view.quizId})`;
   return ErasedPrompt;
 }
+
+const continentOf = (id: string): Continent | null => getCountry(id)?.continent ?? null;
 
 let countryNames: NameIndex | undefined;
 
@@ -96,6 +106,7 @@ function countryEntry<P>(
     Preview: view.Preview ?? null,
     promptLabel: (_question, _locale, neutral) => neutral,
     itemLabel: (id, locale) => definition.itemName(id, locale),
+    continentOf,
     search: countrySearch,
   };
 }
@@ -110,6 +121,7 @@ const capitalsEntry: QuizEntry = {
   promptLabel: ({ prompt }, locale, neutral) =>
     isCapitalPrompt(prompt) ? countryName(prompt.countryId, locale) : neutral,
   itemLabel: (id, locale) => capitalsQuiz.itemName(id, locale),
+  continentOf,
   search: (input, locale, limit) =>
     capitalNameIndex()
       .search(input, limit)

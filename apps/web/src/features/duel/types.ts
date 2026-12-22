@@ -4,7 +4,7 @@ import {
   type DuelDifficulty,
   type Level,
 } from "@quizzme/quiz-core";
-import type { QuizId } from "./registry";
+import type { QuizId } from "@/quiz/registry";
 
 /** The one difficulty setting of a duel (see DUEL_PRESETS in quiz-core). */
 export type DifficultyId = DuelDifficulty;

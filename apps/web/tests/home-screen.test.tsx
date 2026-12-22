@@ -5,7 +5,7 @@ import { cleanup, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { LocalDuelPage } from "@/features/duel/local/local-duel-page";
-import { QUIZ_IDS } from "@/features/duel/registry";
+import { QUIZ_IDS } from "@/quiz/registry";
 import { HomeScreen } from "@/features/home/home-screen";
 import { renderGerman } from "./dom-helpers";
 

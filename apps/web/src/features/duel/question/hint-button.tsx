@@ -3,7 +3,7 @@
 import { HINTS_PER_DUEL, type Hint } from "@quizzme/quiz-core";
 import { Box, Button, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
-import { VISUALLY_HIDDEN } from "./visually-hidden";
+import { VISUALLY_HIDDEN } from "@/quiz/visually-hidden";
 
 export interface HintButtonProps {
   /** Choice questions lose half of the answers, typed ones show the first letter. */

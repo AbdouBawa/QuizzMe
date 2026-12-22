@@ -2,10 +2,11 @@
 
 import { useTranslations, useLocale } from "next-intl";
 import { useEffect, useState } from "react";
-import { getQuizEntry, isQuizId } from "@/features/duel/registry";
+import { getQuizEntry, isQuizId } from "@/quiz/registry";
 import { ResultScreen } from "@/features/duel/result/result-screen";
 import { QuestionScreen } from "@/features/duel/question/question-screen";
 import { SetupScreen } from "@/features/duel/setup/setup-screen";
+import { useRecordRounds } from "@/progress/use-record-rounds";
 import { DEFAULT_SETTINGS, type DuelSettings } from "@/features/duel/types";
 import {
   browserStorage,
@@ -73,6 +74,7 @@ function LocalDuel({ running, onRematch }: { running: RunningGame; onRematch: ()
   const duel = useLocalDuel(initial);
   const { phase, round, roundStartedAt, revealStartedAt, me, opponent, hint, results } = duel.state;
   const { forfeited } = duel;
+  useRecordRounds(entry, String(game.seed), results);
 
   // Keep the game for a reload; giving up ends it for good. The clock is not a dependency,
   // so nothing is written while only time passes.

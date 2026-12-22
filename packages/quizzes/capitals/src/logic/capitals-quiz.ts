@@ -1,9 +1,11 @@
 import { countries, type Country } from "@quizzme/geo-data";
 import {
+  buildQuestion,
   buildQuestions,
   checkAnswer,
   createNameIndex,
   type NameIndex,
+  type QuestionSources,
   type QuizDefinition,
 } from "@quizzme/quiz-core";
 import { capitalName, capitalNameEntries } from "./capitals";
@@ -40,20 +42,20 @@ export function capitalNameIndex(): NameIndex {
 
 const capitalPrompt = (item: Country): CapitalPrompt => ({ kind: "capital", countryId: item.id });
 
+// Wrong options are capitals of the same continent, which are easier to mix up.
+const sources: QuestionSources<Country, CapitalPrompt> = {
+  items: countries,
+  prompt: capitalPrompt,
+  group: (item) => item.continent,
+};
+
 /** The capitals quiz: show a country, name its capital. Options are country ids. */
 export const capitalsQuiz: QuizDefinition<Country, CapitalPrompt> = {
   id: CAPITALS_QUIZ_ID,
   items: countries,
   itemName: capitalName,
   prompt: capitalPrompt,
-  buildQuestions: (config, rng) =>
-    // Wrong options are capitals of the same continent, which are easier to mix up.
-    buildQuestions({
-      items: countries,
-      config,
-      rng,
-      prompt: capitalPrompt,
-      group: (item) => item.continent,
-    }),
+  buildQuestions: (config, rng) => buildQuestions({ ...sources, config, rng }),
+  buildQuestion: (request, rng) => buildQuestion(sources, request, rng),
   check: (question, answer) => checkAnswer(question, answer, capitalNameIndex()),
 };

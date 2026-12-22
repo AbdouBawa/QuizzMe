@@ -3,9 +3,10 @@ import { useTranslations } from "next-intl";
 import { DuelHero } from "./duel-hero";
 import { Icon } from "./icons";
 import { LanguageSwitcher } from "./language-switcher";
+import { LearnCard } from "./learn-card";
 import { QuizLinks } from "./quiz-links";
 
-/** Start page: invite a friend first, play against the bot second, then all quizzes. */
+/** Start page: invite a friend first, play against the bot second, then practising and all quizzes. */
 export function HomeScreen() {
   const t = useTranslations("Home");
 
@@ -35,6 +36,7 @@ export function HomeScreen() {
       </Box>
       <Stack component="main" spacing={{ xs: 2.5, md: 4 }}>
         <DuelHero />
+        <LearnCard />
         <QuizLinks />
       </Stack>
     </Container>

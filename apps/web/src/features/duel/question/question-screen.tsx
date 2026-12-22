@@ -3,15 +3,15 @@
 import { DUEL_CONFIG, type Answer, type Hint, type PublicQuestion } from "@quizzme/quiz-core";
 import { Box, Container, Paper, Typography } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
-import type { QuizEntry } from "@/features/duel/registry";
+import type { QuizEntry } from "@/quiz/registry";
 import type { DifficultyId, RoundResult, Scores } from "@/features/duel/types";
 import { AnswerPanel } from "./answer-panel";
-import { ChoiceOptions } from "./choice-options";
+import { ChoiceOptions } from "@/quiz/choice-options";
 import { GiveUp } from "./give-up";
 import { HintButton } from "./hint-button";
 import { ownAnswer, ownAnswerFromReveal, type OwnAnswerState } from "./own-answer";
 import { ScoreHeader } from "./score-header";
-import { TypeAnswer } from "./type-answer";
+import { TypeAnswer } from "@/quiz/type-answer";
 
 /** Purely presentational: the same screen serves the local bot duel and the online duel. */
 export interface QuestionScreenProps {

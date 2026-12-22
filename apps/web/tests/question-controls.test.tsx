@@ -5,8 +5,8 @@ import { act, cleanup, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { GiveUp } from "@/features/duel/question/give-up";
 import { NextButton } from "@/features/duel/question/next-button";
-import { TypeAnswer } from "@/features/duel/question/type-answer";
-import { getQuizEntry } from "@/features/duel/registry";
+import { TypeAnswer } from "@/quiz/type-answer";
+import { getQuizEntry } from "@/quiz/registry";
 import { renderGerman } from "./dom-helpers";
 
 afterEach(cleanup);

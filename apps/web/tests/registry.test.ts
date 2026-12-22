@@ -2,8 +2,8 @@ import { DUEL_CONFIG, DUEL_PRESETS, createSeededRng } from "@quizzme/quiz-core";
 import { flagsQuiz } from "@quizzme/quiz-flags";
 import { flagsView } from "@quizzme/quiz-flags/view";
 import { describe, expect, test } from "vitest";
-import { resolveTypedAnswer } from "@/features/duel/question/resolve-typed-answer";
-import { getQuizEntry, QUIZ_IDS, QUIZ_REGISTRY } from "@/features/duel/registry";
+import { resolveTypedAnswer } from "@/quiz/resolve-typed-answer";
+import { getQuizEntry, QUIZ_IDS, QUIZ_REGISTRY } from "@/quiz/registry";
 import de from "../messages/de.json";
 import en from "../messages/en.json";
 

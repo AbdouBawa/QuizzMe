@@ -31,7 +31,12 @@ Feste Begriffe für Doku **und** Code. In Klammern der englische Name im Code.
 | Duell-Phase | `DuelPhase` | Stand eines Duells: `lobby`, `countdown`, `round-open`, `round-closed`, `finished`. |
 | Draht-Prompt | `WirePrompt` | Der Prompt, wie ihn der Client bekommt, z. B. `{ kind: "flag-asset", asset }` mit undurchsichtiger Asset-ID (ADR-0015). |
 | Konto | `account` | Angemeldeter Nutzer mit Profil und Rangliste. |
-| Lernkarte | `ReviewItem` | Ein Item im Lernmodus mit Wiederholungsplan (verteilte Wiederholung). |
+| Lernkarte | `ReviewItem` | Lernstand eines Items: Box, nächster Termin, Anzahl Fehler und womit es verwechselt wurde (ADR-0017). |
+| Box | `box` | Lernstufe einer Lernkarte, 1 (gerade falsch) bis 5 (gelernt, `LEARNED_BOX`). Falsch → zurück in Box 1. |
+| Offener Fehler | `openMistakes` | Lernkarte, die noch nicht gelernt ist. **Fällig** (`dueMistakes`) heißt: Ihr Termin ist erreicht. |
+| Verwechslung | `Confusion` | Zwei Items, die der Spieler durcheinanderbringt, z. B. Norwegen und Island. |
+| Schwachstelle | `weakestGroup` | Gruppe (Kontinent) mit den meisten offenen Fehlern, erst ab 3. |
+| Übungsrunde | `PracticeSession` | Bis zu 10 Fragen im Lernmodus ohne Zeitdruck. Falsches kommt in derselben Übungsrunde noch einmal. |
 | Alias | `alias` | Andere gültige Schreibweise, z. B. „Chad“ für „Tschad“. |
 | Namensindex | `NameIndex` | Alle gültigen Namen der Items. `match` prüft eine getippte Antwort, `search` liefert Vorschläge fürs Autocomplete. |
 | Normalisieren | `normalize` | Text vergleichbar machen: klein, ohne Akzente, ohne Satzzeichen. |

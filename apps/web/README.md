@@ -5,6 +5,12 @@ Die Next.js-App (App Router) mit Seiten unter `src/app/[locale]`, Oberflächen-B
 - **Exportiert:** nichts (ist die App)
 - **Hängt ab von:** `@quizzme/ui`, `@quizzme/quiz-flags` (Ansicht), `@quizzme/config`, `convex` und `@quizzme/backend` (beide nur in `src/convex/`); weitere laut `docs/ARCHITECTURE.md`
 
+## Lernmodus
+
+- `src/features/learn/`: Übersicht und Übungsrunde. Seite: `/learn` (mit `?quiz=map` direkt zur Karte).
+- `src/progress/`: Lernstand im `localStorage` (Schlüssel `quizzme.learning.v1`). Duelle tragen ihre Runden hier ein.
+- `src/quiz/`: Quiz-Bausteine, die Duell und Lernmodus teilen.
+
 ## Online-Duell
 
 - `src/convex/`: Provider, Hooks und Fehlercodes; nur hier wird Convex importiert.

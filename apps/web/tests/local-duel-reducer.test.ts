@@ -6,7 +6,7 @@ import {
   totalScores,
   type LocalDuelState,
 } from "@/features/duel/local/local-duel-reducer";
-import { getQuizEntry } from "@/features/duel/registry";
+import { getQuizEntry } from "@/quiz/registry";
 import { DEFAULT_SETTINGS, type DuelSettings } from "@/features/duel/types";
 
 const START = 1_000_000;

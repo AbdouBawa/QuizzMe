@@ -11,7 +11,7 @@ import {
   type Level,
   type Question,
 } from "@quizzme/quiz-core";
-import { getQuizEntry, isQuizId } from "@/features/duel/registry";
+import { getQuizEntry, isQuizId } from "@/quiz/registry";
 import type { DuelSettings, PlayerAnswer, RoundResult } from "@/features/duel/types";
 import {
   catchUp,
