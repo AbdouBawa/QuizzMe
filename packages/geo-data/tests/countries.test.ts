@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { countries, EXCLUDED_COUNTRY_IDS, getCountry, parseCountries } from "../src/countries";
+import { countries, getCountry, parseCountries } from "../src/countries";
 import { countryName, countryNameEntries } from "../src/names";
 import de from "../src/data/names/de.json";
 import en from "../src/data/names/en.json";
@@ -13,8 +13,7 @@ describe("countries", () => {
     for (const country of countries) expect(regions.of(country.id), country.id).toBeTruthy();
   });
 
-  test("Israel is excluded from the country list (user decision)", () => {
-    expect(EXCLUDED_COUNTRY_IDS).toEqual(["IL"]);
+  test("Israel is not in the country data (user decision)", () => {
     expect(getCountry("IL")).toBeUndefined();
     expect(countries.some((c) => c.id === "IL")).toBe(false);
     expect(countryNameEntries().some((entry) => entry.id === "IL")).toBe(false);
@@ -45,9 +44,7 @@ describe("countries", () => {
 describe("names", () => {
   test("static tables cover every country in de, en and fr", () => {
     for (const table of [de, en, fr] as Record<string, string>[]) {
-      // The generated tables still list excluded countries; they are never read (see countries.ts).
-      const ids = Object.keys(table).filter((id) => !EXCLUDED_COUNTRY_IDS.includes(id));
-      expect(ids.toSorted()).toEqual(countries.map((c) => c.id));
+      expect(Object.keys(table).toSorted()).toEqual(countries.map((c) => c.id));
     }
   });
 

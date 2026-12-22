@@ -78,7 +78,6 @@ export const FLAG_ASSETS: Readonly<Record<string, string>> = {
   HU: "ciY0SK0EGz2z",
   ID: "2SG8ecmFtOyU",
   IE: "tUWl_mCiZeTD",
-  IL: "rbByNexbY8PQ",
   IN: "fAamyvajDdK7",
   IQ: "SHPtzXQriSmN",
   IR: "RbSa5Mxgv2Kq",

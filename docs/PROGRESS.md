@@ -20,13 +20,12 @@ Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben
 
 - Test-Werkzeuge jsdom und @testing-library/react für Klick-Tests in `apps/web` (vom Nutzer erlaubt).
 - Verlassen der Spielseite beendet das Spiel gegen den Bot, nur Neuladen dieser Seite stellt es wieder her.
-- Joker: kein Punktabzug, dafür nur zwei pro Duell. Gestrichene Antworten bleiben blass stehen, damit nichts springt. Der Bot kann trotz Joker eine gestrichene Antwort wählen.
+- Joker: Gestrichene Antworten bleiben blass stehen, damit nichts springt. Der Bot kann trotz Joker eine gestrichene Antwort wählen.
 - Aufgeben im Online-Duell heißt verloren, auch mit mehr Punkten.
 - Karte: Bei einsamen Inseln zoomt sie heraus, bis zwei größere Länder zu sehen sind.
 - Online behält der Anfangsbuchstabe die Sprache vom ersten Klick, sonst gäbe es zwei Joker.
 - GitHub-Prüfung bekommt 4 GB Speicher (`NODE_OPTIONS` in `ci.yml`), weil ESLint mit 2 GB abstürzte. Regeln unverändert.
 - In `docs/HANDOVER.md` steht neu die Joker-Vorgabe des Nutzers (zwei pro Duell).
-- Unbenutzt: `assets.ts` enthält noch die Flagge von Israel. Gefragt oder angeboten wird sie nie.
 - Deploy-Anleitung `docs/DEPLOY.md` und Build-Skript `scripts/vercel-build.mjs`. Ohne `CONVEX_DEPLOY_KEY` baut Vercel nur die Web-App. Mit echten Konten noch nicht ausprobiert.
 
 ## Als Nächstes
@@ -37,7 +36,6 @@ Tickets in der Reihenfolge von `docs/TICKETS.md`. Beim Online-Duell fehlen noch:
 
 - `.claude/worktrees/**` in `.oxlintrc.json` ignorieren? Sonst prüft `eslint .` die Helfer-Kopien mit und stürzt bei mehreren ab.
 - Node: Auf dem Mac läuft Node 26, `.nvmrc` sagt 22. Lokal auf 22 wechseln (nvm/fnm) oder `.nvmrc` anheben?
-- Zeit nach mehrfachem Neuladen: Der Nutzer sah sie stehen bleiben, im Test mit 9 Neuladungen lief sie weiter. Beim nächsten Mal genaue Schritte notieren.
 - „Schnelles Spiel“ gegen fremde Gegner? Bisher nur Einladungslink.
 - Kein Convex Auth, sondern eigenes Gast-Token (ADR-0014). In Ordnung?
 - Flaggen-IDs im Duell sind fest (ADR-0015), mit viel Aufwand erratbar. Für Spiele unter Freunden in Ordnung?

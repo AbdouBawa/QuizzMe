@@ -65,7 +65,10 @@
     "hintTaken": "Joker played",
     "hintLetter": "Starts with {letter}",
     "hintRemoved": "Removed: {answers}",
-    "hintBadge": "Joker"
+    "hintBadge": "Joker",
+    "hintFree": "A joker costs no points",
+    "hintCost": "Joker −0",
+    "pointsParts": "{base} + {speed} speed"
   },
   "Result": {
     "won": "You won!",

@@ -1,7 +1,7 @@
 "use client";
 
 import { HINTS_PER_DUEL, type Hint } from "@quizzme/quiz-core";
-import { Box, Button } from "@quizzme/ui";
+import { Box, Button, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
 import { VISUALLY_HIDDEN } from "./visually-hidden";
 
@@ -59,7 +59,7 @@ export function HintButton(props: HintButtonProps) {
   const blocked = props.timeLeftMs <= 0 || hint !== null || left === 0;
   const label = props.kind === "choice" ? t("hintButton") : t("hintLetterButton");
   return (
-    <Box sx={{ position: "relative", justifySelf: "center" }}>
+    <Box sx={{ position: "relative", justifySelf: "center", textAlign: "center" }}>
       {/* Not `disabled`: keyboard users would lose the focus in the middle of the round. */}
       <Button
         variant="contained"
@@ -82,6 +82,9 @@ export function HintButton(props: HintButtonProps) {
           {t("hintsLeft", { left })}
         </Box>
       </Button>
+      <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+        {t("hintFree")}
+      </Typography>
       <HintNews hint={hint} removedLabels={props.removedLabels} />
     </Box>
   );

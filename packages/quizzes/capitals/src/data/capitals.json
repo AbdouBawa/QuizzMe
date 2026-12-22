@@ -692,15 +692,6 @@
     "aliases": [],
     "latlng": [53.35, -6.26]
   },
-  "IL": {
-    "names": {
-      "de": ["Jerusalem"],
-      "en": ["Jerusalem"],
-      "fr": ["Jérusalem"]
-    },
-    "aliases": [],
-    "latlng": [31.78, 35.22]
-  },
   "IN": {
     "names": {
       "de": ["Neu-Delhi"],

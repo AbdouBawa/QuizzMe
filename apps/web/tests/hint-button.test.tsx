@@ -44,6 +44,20 @@ describe("hint button", () => {
     expect(screen.getAllByText(/^Beginnt mit \p{Lu}$/u)).toHaveLength(2);
   });
 
+  test.each([true, false])("the result shows how the points came about (joker: %s)", (joker) => {
+    renderGerman(<LocalDuelPage />);
+    fireEvent.click(button("Gegen Bot spielen"));
+    expect(screen.getByText("Ein Joker kostet keine Punkte")).toBeTruthy();
+    if (joker) fireEvent.click(button(/^Joker 50:50/));
+    const open = document.querySelector('button[data-look="idle"]');
+    if (open) fireEvent.click(open);
+    const right = screen.queryByText("Richtig!") !== null;
+    const speed = right ? [String.raw`500 \+ \d+ Tempo`] : [];
+    const expected = [...speed, ...(joker ? ["Joker −0"] : [])].join(" · ");
+    const verdict = screen.getByText(right ? "Richtig!" : "Leider falsch.");
+    expect(verdict.nextElementSibling?.textContent).toMatch(new RegExp(`^${expected}$`));
+  });
+
   test("the opponent's hint is shown on their card only", () => {
     renderGerman(
       <ScoreHeader

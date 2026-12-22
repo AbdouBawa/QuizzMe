@@ -158,6 +158,7 @@ export function QuestionScreen(props: QuestionScreenProps) {
             own={own}
             reveal={reveal}
             opponentName={props.opponentName}
+            hintUsed={props.hint !== null}
             isLast={props.round >= props.total}
             revealMs={props.revealMsLeft ?? DUEL_CONFIG.revealMs}
             onNext={props.onNext}

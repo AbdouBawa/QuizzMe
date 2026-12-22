@@ -1,6 +1,6 @@
 "use client";
 
-import type { Answer } from "@quizzme/quiz-core";
+import { CORRECT_POINTS, type Answer } from "@quizzme/quiz-core";
 import { Paper, Stack, Typography } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
 import type { QuizEntry } from "@/features/duel/registry";
@@ -13,6 +13,8 @@ export interface AnswerPanelProps {
   readonly own: OwnAnswerState;
   readonly reveal: RoundResult | null;
   readonly opponentName: string;
+  /** Whether the player used a joker in this round. */
+  readonly hintUsed: boolean;
   readonly isLast: boolean;
   /** Time until the next question starts by itself. */
   readonly revealMs: number;
@@ -39,7 +41,35 @@ function ResultLine(props: { name: string; text: string; result: PlayerAnswer | 
   );
 }
 
-function OwnSection(props: { entry: QuizEntry; own: OwnAnswerState; solutionId: string | null }) {
+/** "Correct!" and, next to it, how the points came about (a joker takes none away). */
+function Verdict({ result, hintUsed }: { result: PlayerAnswer; hintUsed: boolean }) {
+  const t = useTranslations("Question");
+  const parts = [
+    ...(result.correct
+      ? [t("pointsParts", { base: CORRECT_POINTS, speed: result.points - CORRECT_POINTS })]
+      : []),
+    ...(hintUsed ? [t("hintCost")] : []),
+  ];
+  return (
+    <Stack
+      direction="row"
+      sx={{ justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 1 }}
+    >
+      <Typography sx={{ fontWeight: 850, color: result.correct ? "success.main" : "error.main" }}>
+        {result.correct ? t("correct") : t("wrong")}
+      </Typography>
+      <Typography variant="caption" color="text.secondary">
+        {parts.join(" · ")}
+      </Typography>
+    </Stack>
+  );
+}
+
+interface OwnSectionProps extends Pick<AnswerPanelProps, "entry" | "own" | "hintUsed"> {
+  readonly solutionId: string | null;
+}
+
+function OwnSection(props: OwnSectionProps) {
   const t = useTranslations("Question");
   const locale = useLocale();
   const { entry, own, solutionId } = props;
@@ -51,11 +81,7 @@ function OwnSection(props: { entry: QuizEntry; own: OwnAnswerState; solutionId: 
   const result = own.kind === "judged" ? own.result : null;
   return (
     <>
-      {result ? (
-        <Typography sx={{ fontWeight: 850, color: result.correct ? "success.main" : "error.main" }}>
-          {result.correct ? t("correct") : t("wrong")}
-        </Typography>
-      ) : null}
+      {result ? <Verdict result={result} hintUsed={props.hintUsed} /> : null}
       {solutionId !== null && !result?.correct ? (
         <Typography>{t("solution", { name: entry.itemLabel(solutionId, locale) })}</Typography>
       ) : null}
@@ -92,6 +118,7 @@ export function AnswerPanel({
   own,
   reveal,
   opponentName,
+  hintUsed,
   isLast,
   revealMs,
   onNext,
@@ -106,7 +133,7 @@ export function AnswerPanel({
         aria-live="polite"
         sx={{ flex: 1, minWidth: 0, px: 2, py: 1, display: "grid", alignContent: "center" }}
       >
-        <OwnSection entry={entry} own={own} solutionId={solutionId} />
+        <OwnSection entry={entry} own={own} hintUsed={hintUsed} solutionId={solutionId} />
         <OpponentSection entry={entry} reveal={reveal} name={opponentName} />
       </Paper>
       {reveal ? (
