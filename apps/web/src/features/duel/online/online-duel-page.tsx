@@ -83,7 +83,8 @@ function JoinPreview({ token, inviteCode }: JoinPreviewProps) {
   const t = useTranslations("Online");
   const query = useDuelState(token, inviteCode);
   if (query.status !== "ready" || query.duel?.role !== "visitor") return null;
-  const { hostName, quizId, difficulty } = query.duel;
+  const { hostName, quizId, difficulty, joinable } = query.duel;
+  if (!joinable) return <Typography color="error">{t("errors.duel-full")}</Typography>;
   return (
     <>
       <Typography>{t("joinHost", { name: hostName })}</Typography>

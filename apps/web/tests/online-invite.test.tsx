@@ -163,6 +163,13 @@ describe("joining", () => {
     expect(localStorage.getItem(NAME_KEY)).toBe("Ben");
   });
 
+  test("a new guest learns that a duel is full before typing a name", () => {
+    setQuery({ status: "ready", duel: { ...INVITED, joinable: false } });
+    renderGerman(<OnlineDuelPage inviteCode={CODE} />);
+    expect(screen.getByText("Dieses Duell hat schon zwei Spieler.")).toBeDefined();
+    expect(screen.queryByText("Karte · Mittel")).toBeNull();
+  });
+
   test("a full duel is explained", async () => {
     actions.join.mockRejectedValue(failure("duel-full"));
     renderGerman(<OnlineDuelPage inviteCode={CODE} />);

@@ -3,7 +3,7 @@
 Das Hauptstadt-Quiz: Ein Land wird gezeigt (Flagge und Name), die Spielerin nennt die Hauptstadt (Auswahl oder Eingabe).
 
 - **Exportiert:** `.` → `src/logic/index.ts` (für Server und Browser): `CAPITALS_QUIZ_ID`, `capitalsQuiz`, `CapitalPrompt`, `isCapitalPrompt`, `capitalName(countryId, locale)`, `capitalNameEntries()`, `capitalNameIndex()`, `CAPITALS`, `parseCapitals`. `./view` → `src/view/index.ts` (React, nur Browser): `CapitalQuestionPrompt` und `capitalsView` für die Registry der Duell-Ansichten.
-- **Hängt ab von:** `@quizzme/quiz-core`, `@quizzme/geo-data` (Logik), `@quizzme/ui` (Ansicht); fremd: `flag-icons` (nur CSS-Klassen).
+- **Hängt ab von:** `@quizzme/quiz-core`, `@quizzme/geo-data` (Logik), `@quizzme/ui` (Ansicht); fremd: `flag-icons` (nur die Flaggenbilder).
 - **Frage:** Item ist das Land (`Country` aus `@quizzme/geo-data`), Prompt ist `{ kind: "capital", countryId }`. Auswahl-Optionen sind Länder-IDs; die Ansicht zeigt dafür `capitalName(id, locale)`. Eingaben werden gegen alle Hauptstadtnamen aller Sprachen plus Aliase geprüft (Tippfehler wie bei den Ländern).
 - **Hinweis für Online-Duelle:** Die `countryId` im Prompt ist zugleich die Lösungs-ID. Das ist hier gewollt (das Land ist ja die Frage), aber ein manipulierter Client könnte damit bei Auswahl-Fragen die richtige Option erkennen. Bewusst so entschieden (ADR-0019).
 - **Vertrag für `label`:** Anders als bei der Karte ist `label` hier der **lokalisierte Ländername** (z. B. `countryName(id, locale)` aus `@quizzme/geo-data`), der groß unter der Flagge steht. Die Ansicht darf `@quizzme/geo-data` nicht importieren, deshalb übergibt die Web-App den Text. Die Flagge kommt als Bild von `/flags/<code>.svg`; die Dateien muss die Web-App bereitstellen.
