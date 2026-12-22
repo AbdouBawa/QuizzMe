@@ -24,6 +24,9 @@ Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben
 - Aufgeben im Online-Duell heißt verloren, auch mit mehr Punkten.
 - Karte: Bei einsamen Inseln zoomt sie heraus, bis zwei größere Länder zu sehen sind.
 - Online behält der Anfangsbuchstabe die Sprache vom ersten Klick, sonst gäbe es zwei Joker.
+- GitHub-Prüfung bekommt 4 GB Speicher (`NODE_OPTIONS` in `ci.yml`), weil ESLint mit 2 GB abstürzte. Regeln unverändert.
+- In `docs/HANDOVER.md` steht neu die Joker-Vorgabe des Nutzers (zwei pro Duell).
+- Unbenutzt: `assets.ts` enthält noch die Flagge von Israel. Gefragt oder angeboten wird sie nie.
 - Deploy-Anleitung `docs/DEPLOY.md` und Build-Skript `scripts/vercel-build.mjs`. Ohne `CONVEX_DEPLOY_KEY` baut Vercel nur die Web-App. Mit echten Konten noch nicht ausprobiert.
 
 ## Als Nächstes
