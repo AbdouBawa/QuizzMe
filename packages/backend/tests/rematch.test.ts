@@ -23,8 +23,15 @@ async function finishedDuel(t: TestConvex): Promise<string> {
   return inviteCode;
 }
 
-const ask = (t: TestConvex, token: string, inviteCode: string) =>
-  t.mutation(api.rematch.ask, { token, inviteCode });
+const SAME = { quizId: "capitals", difficulty: "hard" } as const;
+const MAP = { quizId: "map", difficulty: "easy" } as const;
+
+const ask = (
+  t: TestConvex,
+  token: string,
+  inviteCode: string,
+  settings?: { quizId: "flags" | "map" | "capitals"; difficulty: "easy" | "medium" | "hard" },
+) => t.mutation(api.rematch.ask, { token, inviteCode, ...(settings && { settings }) });
 
 async function member(t: TestConvex, token: string, inviteCode: string) {
   const state = await t.query(api.online.state, { token, inviteCode });
@@ -46,14 +53,23 @@ describe("asking", () => {
   test("one player asks, the other one sees it, nothing starts yet", async () => {
     const t = newConvex();
     const inviteCode = await finishedDuel(t);
-    expect((await member(t, HOST, inviteCode)).rematch).toEqual({ askedBy: null, next: null });
+    expect((await member(t, HOST, inviteCode)).rematch).toEqual({
+      askedBy: null,
+      next: null,
+      settings: SAME,
+    });
     expect(await ask(t, HOST, inviteCode)).toEqual({ inviteCode: null });
     // A double click is not an agreement.
     expect(await ask(t, HOST, inviteCode)).toEqual({ inviteCode: null });
-    expect((await member(t, HOST, inviteCode)).rematch).toEqual({ askedBy: "me", next: null });
+    expect((await member(t, HOST, inviteCode)).rematch).toEqual({
+      askedBy: "me",
+      next: null,
+      settings: SAME,
+    });
     expect((await member(t, GUEST, inviteCode)).rematch).toEqual({
       askedBy: "opponent",
       next: null,
+      settings: SAME,
     });
     expect(await duelCount(t)).toBe(1);
   });
@@ -95,7 +111,11 @@ describe("agreeing", () => {
       isHost: true,
       isRematch: true,
       me: { score: 0 },
-      rematch: { askedBy: null, next: null },
+      rematch: {
+        askedBy: null,
+        next: null,
+        settings: SAME,
+      },
     });
     await expect(t.mutation(api.duels.start, { token: second, inviteCode: next })).rejects.toThrow(
       "not-host",
@@ -123,7 +143,9 @@ describe("agreeing", () => {
     await t.mutation(api.duels.start, { token: HOST, inviteCode: late });
     expect((await member(t, HOST, late)).phase).not.toBe("lobby");
   });
+});
 
+describe("the new duel", () => {
   test("the questions are new", async () => {
     const t = newConvex();
     await agreed(t, await finishedDuel(t));
@@ -152,5 +174,51 @@ describe("agreeing", () => {
     await t.mutation(api.forfeit.giveUp, { token: HOST, inviteCode: next });
     const third = await agreed(t, next, GUEST, HOST);
     expect((await member(t, GUEST, third)).isHost).toBe(true);
+  });
+});
+
+describe("another game", () => {
+  test("the proposal is shown and played once the other one wants the same", async () => {
+    const t = newConvex();
+    const inviteCode = await finishedDuel(t);
+    await ask(t, HOST, inviteCode, MAP);
+    expect((await member(t, GUEST, inviteCode)).rematch).toEqual({
+      askedBy: "opponent",
+      next: null,
+      settings: MAP,
+    });
+    const { inviteCode: next } = await ask(t, GUEST, inviteCode, MAP);
+    if (next === null) throw new Error("no rematch");
+    expect(await member(t, HOST, next)).toMatchObject({ ...MAP, isHost: true });
+    // Nobody can change it after both agreed.
+    expect(await ask(t, GUEST, inviteCode, SAME)).toEqual({ inviteCode: next });
+    expect(await duelCount(t)).toBe(2);
+  });
+
+  test("something else is a counter-proposal, not an agreement", async () => {
+    const t = newConvex();
+    const inviteCode = await finishedDuel(t);
+    await ask(t, HOST, inviteCode, MAP);
+    expect(await ask(t, GUEST, inviteCode, { ...MAP, difficulty: "medium" })).toEqual({
+      inviteCode: null,
+    });
+    expect((await member(t, HOST, inviteCode)).rematch).toMatchObject({
+      askedBy: "opponent",
+      settings: { quizId: "map", difficulty: "medium" },
+    });
+    // The old proposal is gone: asking for it again is a new one.
+    expect(await ask(t, HOST, inviteCode, MAP)).toEqual({ inviteCode: null });
+    const { inviteCode: next } = await ask(t, GUEST, inviteCode, MAP);
+    expect(next).not.toBeNull();
+    expect(await duelCount(t)).toBe(2);
+  });
+
+  test("a changed proposal cannot be accepted by a click on the old one", async () => {
+    const t = newConvex();
+    const inviteCode = await finishedDuel(t);
+    await ask(t, HOST, inviteCode);
+    await ask(t, HOST, inviteCode, MAP);
+    expect(await ask(t, GUEST, inviteCode, SAME)).toEqual({ inviteCode: null });
+    expect(await duelCount(t)).toBe(1);
   });
 });

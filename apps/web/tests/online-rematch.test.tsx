@@ -34,13 +34,18 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 const NEXT = "XYZ789";
-const finished = (rematch: MemberState["rematch"]): MemberState => ({
+const SAME = { quizId: "flags", difficulty: "easy" } as const;
+const OTHER = { quizId: "capitals", difficulty: "hard" } as const;
+const finished = ({
+  settings = SAME,
+  ...rematch
+}: Partial<MemberState["rematch"]>): MemberState => ({
   ...PLAYING,
   phase: "finished",
   round: CLOSED,
   outcome: "draw",
   results: [],
-  rematch,
+  rematch: { askedBy: null, next: null, ...rematch, settings },
 });
 const LIVE = finished({ askedBy: null, next: null });
 const ASKED = finished({ askedBy: "me", next: null });
@@ -54,6 +59,8 @@ const setVisible = (visible: boolean) => {
 beforeEach(() => {
   mocks.router.replace.mockReset();
   resetClient();
+  // jsdom has no layout, so it does not know scrolling.
+  Element.prototype.scrollIntoView = vi.fn();
   actions.askRematch.mockResolvedValue({ inviteCode: null });
 });
 afterEach(() => {
@@ -67,7 +74,11 @@ describe("whoever asks", () => {
     show(LIVE);
     await openLink();
     click("Revanche");
-    expect(actions.askRematch).toHaveBeenCalledWith({ token: TOKEN, inviteCode: CODE });
+    expect(actions.askRematch).toHaveBeenCalledWith({
+      token: TOKEN,
+      inviteCode: CODE,
+      settings: SAME,
+    });
     show(ASKED);
     expect(screen.getByRole("status").textContent).toMatch(/Warte auf .*Ben/);
     click("Revanche");
@@ -161,5 +172,77 @@ describe("the opponent", () => {
     expect(screen.getByText(/Revanche gegen .*Ben/)).toBeDefined();
     expect(screen.getByText(/Es geht los, sobald .*Ben.* das Duell startet\./)).toBeDefined();
     expect(screen.queryByText("Ben ist da!")).toBeNull();
+  });
+});
+
+describe("another game against the same friend", () => {
+  test("the player chooses quiz and difficulty and proposes them", async () => {
+    show(LIVE);
+    await openLink();
+    click("Anderes Spiel wählen");
+    click(/Hauptstädte/);
+    click(/Schwer/);
+    click("Vorschlagen");
+    expect(actions.askRematch).toHaveBeenCalledWith({
+      token: TOKEN,
+      inviteCode: CODE,
+      settings: OTHER,
+    });
+    await pass(0);
+    show(finished({ askedBy: "me", settings: OTHER }));
+    expect(screen.getByRole("status").textContent).toMatch(/Warte auf .*Hauptstädte · Schwer/);
+    expect(screen.queryByRole("button", { name: "Vorschlagen" })).toBeNull();
+  });
+
+  test("the friend sees the game before accepting exactly that one", async () => {
+    show(finished({ askedBy: "opponent", settings: OTHER }));
+    await openLink();
+    expect(screen.getByRole("status").textContent).toMatch(/Revanche!Hauptstädte · Schwer/);
+    click("Revanche annehmen");
+    expect(actions.askRematch).toHaveBeenCalledWith(expect.objectContaining({ settings: OTHER }));
+  });
+
+  test("the friend can propose something else, or change their mind", async () => {
+    show(finished({ askedBy: "opponent", settings: OTHER }));
+    await openLink();
+    click("Anderes Spiel wählen");
+    click("Abbrechen");
+    expect(screen.getByRole("button", { name: "Revanche annehmen" })).toBeDefined();
+    click("Anderes Spiel wählen");
+    click(/Karte/);
+    click("Vorschlagen");
+    expect(actions.askRematch).toHaveBeenCalledWith(
+      expect.objectContaining({ settings: { quizId: "map", difficulty: "hard" } }),
+    );
+  });
+
+  test("while choosing they see a proposal of the friend, and nothing changes while sending", async () => {
+    actions.askRematch.mockReturnValue(new Promise(vi.fn()));
+    show(LIVE);
+    await openLink();
+    click("Anderes Spiel wählen");
+    expect(screen.getByRole("status").textContent).toBe("");
+    show(finished({ askedBy: "opponent", settings: OTHER }));
+    expect(screen.getByRole("status").textContent).toMatch(/Revanche!Hauptstädte · Schwer/);
+    expect(screen.getByRole("button", { name: /Flaggen/ }).getAttribute("aria-pressed")).toBe(
+      "true",
+    );
+    click("Vorschlagen");
+    expect(screen.getByRole("button", { name: /Karte/ }).matches(":disabled")).toBe(true);
+    expect(screen.getByRole("button", { name: "Abbrechen" }).matches(":disabled")).toBe(true);
+  });
+
+  test("whoever waits can still change the proposal; a failure keeps the choice", async () => {
+    actions.askRematch.mockRejectedValue(failure("something"));
+    show(ASKED);
+    await openLink();
+    click("Anderes Spiel wählen");
+    click(/Karte/);
+    click("Vorschlagen");
+    await pass(0);
+    expect(screen.getByRole("alert").textContent).toMatch(/Etwas ist schiefgegangen/);
+    expect(screen.getByRole("button", { name: /Karte/ }).getAttribute("aria-pressed")).toBe("true");
+    click("Abbrechen");
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

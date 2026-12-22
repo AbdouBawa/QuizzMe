@@ -212,7 +212,7 @@ describe("the end", () => {
     show(FINISHED);
     await openLink();
     expect(screen.getByText("Verloren")).toBeDefined();
-    expect(screen.getByRole("link", { name: "Neues Duell" }).getAttribute("href")).toBe("/play");
+    expect(screen.getByRole("link", { name: "Anderer Gegner" }).getAttribute("href")).toBe("/play");
   });
 
   test("giving up is sent to the server after the confirmation", async () => {

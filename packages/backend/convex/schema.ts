@@ -2,6 +2,7 @@ import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 import {
   answerValidator,
+  choiceValidator,
   configValidator,
   difficultyValidator,
   hintValidator,
@@ -32,8 +33,9 @@ export default defineSchema({
     roundIndex: v.number(),
     /** Set when a player gave up; decides the outcome regardless of points. */
     forfeitedBy: v.optional(v.id("players")),
-    /** Who asked for a rematch first, and the new duel once both agreed (ADR-0020). */
+    /** Rematch: who made the standing proposal, what they want, the new duel once both agreed. */
     rematchBy: v.optional(v.id("players")),
+    rematchChoice: v.optional(choiceValidator),
     rematchId: v.optional(v.id("duels")),
     /** This duel is a rematch: both players are in from the start. */
     isRematch: v.optional(v.boolean()),

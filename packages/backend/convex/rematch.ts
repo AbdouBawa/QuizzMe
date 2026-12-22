@@ -1,21 +1,29 @@
-// Rematch (ADR-0020): both players have to want it. Then a new duel with the same two players
-// waits in its lobby, and whoever asked first is its host and starts it.
+// Rematch (ADR-0020, ADR-0021): one player proposes a quiz and a difficulty, the other one wants
+// the same or proposes something else. Once both agree, a new duel with the same two players waits
+// in its lobby, and whoever made the accepted proposal is its host and starts it.
 import type { DuelPhase } from "@quizzme/quiz-core";
-import { ConvexError } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, type QueryCtx } from "./_generated/server";
 import { requirePlayer } from "./guest";
 import { insertDuel, isMember, requireDuel, startDuel } from "./lobby";
-import { codeValidator, tokenValidator } from "./validators";
+import { choiceValidator, codeValidator, tokenValidator, type DuelChoice } from "./validators";
 
 /** Later than this the opponent has probably left the lobby, so nothing starts by itself. */
 const AUTO_START_MS = 60_000;
 
 /** What the players of a finished duel see about its rematch. */
 export interface RematchState {
+  /** Whose proposal stands. */
   readonly askedBy: "me" | "opponent" | null;
+  /** The proposal; until there is one, the settings of the finished duel. */
+  readonly settings: DuelChoice;
   /** The new duel, once both agreed. */
   readonly next: { readonly inviteCode: string; readonly phase: DuelPhase } | null;
+}
+
+function proposal({ rematchChoice, quizId, difficulty }: Doc<"duels">): DuelChoice {
+  return rematchChoice ?? { quizId, difficulty };
 }
 
 export async function rematchState(
@@ -28,14 +36,23 @@ export async function rematchState(
   const next = rematchId === undefined ? null : await ctx.db.get("duels", rematchId);
   return {
     askedBy: rematchBy === undefined ? null : asker,
+    settings: proposal(duel),
     next: next === null ? null : { inviteCode: next.inviteCode, phase: next.phase },
   };
 }
 
-/** Asks for a rematch, or accepts the opponent's. The code is null until both agreed. */
+/**
+ * Says what the caller wants to play next (default: the same again). If the opponent's proposal is
+ * the same, both agreed. Otherwise it replaces the standing proposal, so nobody accepts something
+ * they have not seen. The code is null until both agreed.
+ */
 export const ask = mutation({
-  args: { token: tokenValidator, inviteCode: codeValidator },
-  handler: async (ctx, { token, inviteCode }): Promise<{ inviteCode: string | null }> => {
+  args: {
+    token: tokenValidator,
+    inviteCode: codeValidator,
+    settings: v.optional(choiceValidator),
+  },
+  handler: async (ctx, { token, inviteCode, settings }): Promise<{ inviteCode: string | null }> => {
     const { _id: playerId } = await requirePlayer(ctx, token);
     const duel = await requireDuel(ctx, inviteCode);
     if (!isMember(duel, playerId)) throw new ConvexError("not-a-member");
@@ -45,13 +62,17 @@ export const ask = mutation({
       const existing = await ctx.db.get("duels", rematchId);
       return { inviteCode: existing?.inviteCode ?? null };
     }
-    if (rematchBy === undefined) await ctx.db.patch("duels", duelId, { rematchBy: playerId });
-    if (rematchBy === undefined || rematchBy === playerId) return { inviteCode: null };
+    const wanted = settings ?? { quizId, difficulty };
+    const offered = proposal(duel);
+    const same = wanted.quizId === offered.quizId && wanted.difficulty === offered.difficulty;
+    if (rematchBy === undefined || rematchBy === playerId || !same) {
+      await ctx.db.patch("duels", duelId, { rematchBy: playerId, rematchChoice: wanted });
+      return { inviteCode: null };
+    }
     const next = await insertDuel(ctx, {
       hostId: rematchBy,
       guestId: playerId,
-      quizId,
-      difficulty,
+      ...offered,
       isRematch: true,
     });
     await ctx.db.patch("duels", duelId, { rematchId: next.duelId });

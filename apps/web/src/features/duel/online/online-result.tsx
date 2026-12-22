@@ -30,7 +30,7 @@ export function OnlineResult({ token, inviteCode, duel }: OnlineResultProps) {
       rematch={<Rematch token={token} inviteCode={inviteCode} duel={duel} />}
       otherDuel={
         <Button component={Link} href="/play" variant="outlined" sx={{ minHeight: 56 }}>
-          {t("newDuel")}
+          {t("otherOpponent")}
         </Button>
       }
     />

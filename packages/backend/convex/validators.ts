@@ -56,6 +56,13 @@ export const difficultyValidator = v.union(
   v.literal("hard"),
 );
 
+/** What the players choose for a duel. */
+export const choiceValidator = v.object({
+  quizId: quizIdValidator,
+  difficulty: difficultyValidator,
+});
+export type DuelChoice = Infer<typeof choiceValidator>;
+
 /** Level mix and answer mode per level, fixed when the duel is created. */
 export const settingsValidator = v.object({
   mix: v.object({ easy: v.number(), medium: v.number(), hard: v.number() }),

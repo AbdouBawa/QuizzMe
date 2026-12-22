@@ -1,95 +1,62 @@
 "use client";
 
-import { Stack, Typography } from "@quizzme/ui";
+import { Box, Button, Stack, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useDuelActions, type MemberState } from "@/convex/duel-client";
+import { useState } from "react";
+import type { MemberState } from "@/convex/duel-client";
 import { RematchButton } from "@/features/duel/result/rematch-button";
-import { useRouter } from "@/i18n/navigation";
-import { errorKey, type ErrorKey } from "./online-message";
+import { SettingsFields } from "@/features/duel/setup/settings-fields";
+import type { DuelSettings } from "@/features/duel/types";
+import { DuelInfo } from "./duel-info";
 import { opponentName } from "./to-screen-props";
+import { useRematch, type RematchProps } from "./use-rematch";
 
-/** Runs `action` once the tab is visible: at once, or when the player comes back to it. */
-function whenVisible(action: () => void): () => void {
-  if (document.visibilityState === "visible") {
-    action();
-    return () => {
-      // Nothing left to cancel.
-    };
-  }
-  const check = () => {
-    if (document.visibilityState !== "visible") return;
-    document.removeEventListener("visibilitychange", check);
-    action();
-  };
-  document.addEventListener("visibilitychange", check);
-  return () => {
-    document.removeEventListener("visibilitychange", check);
-  };
-}
+const NEWS = { me: "rematchWaiting", opponent: "rematchAsked" } as const;
+/** Keeps the buttons in view while the player chooses. The outline hides tiles beside it. */
+const STICKY = {
+  position: "sticky",
+  bottom: 0,
+  zIndex: 1,
+  py: 1.5,
+  bgcolor: "background.default",
+  outline: "8px solid",
+  outlineColor: "background.default",
+};
 
-export interface RematchProps {
-  readonly token: string;
-  readonly inviteCode: string;
-  readonly duel: MemberState;
+/** As a ref: brings the choice into view once, when it opens, also for keyboards. */
+function goThere(element: HTMLElement | null) {
+  element?.focus({ preventScroll: true });
+  element?.scrollIntoView();
 }
 
 /**
- * Same opponent, same settings, no new link. Whoever asked first waits here; their page starts
- * the new duel, so it never runs without them.
+ * Whose proposal stands, and for which game. While choosing, only one of the opponent matters,
+ * because "propose" would replace it.
  */
-export function Rematch({ token, inviteCode, duel }: RematchProps) {
+function News({ duel, choosing }: { duel: MemberState; choosing: boolean }) {
   const t = useTranslations("Online");
-  const { askRematch, beginRematch } = useDuelActions();
-  const router = useRouter();
-  const [error, setError] = useState<ErrorKey | null>(null);
-  const [sending, setSending] = useState(false);
-  const open = useRef(false);
-  useEffect(() => {
-    open.current = true;
-    return () => {
-      open.current = false;
-    };
-  }, []);
-  const { askedBy, next } = duel.rematch;
-  // An old result opened again later must not pull the player into another duel.
-  const [waited] = useState(next === null);
-  const name = opponentName(duel);
-
-  const enter = useCallback(
-    (code: string) => {
-      // An answer that arrives late must not pull the player out of another page.
-      if (open.current) router.replace(`/d/${code}`);
-    },
-    [router],
+  const { askedBy, settings } = duel.rematch;
+  const hidden = choosing && askedBy !== "opponent";
+  return (
+    <Box component="output" sx={{ display: "block", textAlign: "center" }}>
+      {askedBy === null || hidden ? null : (
+        <Typography component="span" sx={{ display: "block", fontWeight: 800 }}>
+          {t(NEWS[askedBy], { name: opponentName(duel) })}
+        </Typography>
+      )}
+      {hidden ? null : <DuelInfo {...settings} />}
+    </Box>
   );
+}
 
-  const toStart = waited && askedBy === "me" && next?.phase === "lobby" ? next.inviteCode : null;
-  useEffect(() => {
-    if (toStart === null) return;
-    return whenVisible(() => {
-      const go = () => {
-        enter(toStart);
-      };
-      // If it does not start, the lobby of the new duel offers the button for it.
-      beginRematch({ token, inviteCode: toStart }).then(go, go);
-    });
-  }, [toStart, beginRematch, token, enter]);
-
-  const ask = () => {
-    setError(null);
-    setSending(true);
-    askRematch({ token, inviteCode }).then(
-      ({ inviteCode: code }) => {
-        if (code === null) setSending(false);
-        else enter(code);
-      },
-      (failure: unknown) => {
-        setSending(false);
-        setError(errorKey(failure));
-      },
-    );
-  };
+/** Same opponent, no new link: the same game again, or another quiz and difficulty. */
+export function Rematch(props: RematchProps) {
+  const t = useTranslations("Online");
+  const { duel } = props;
+  const { error, sending, enter, propose, clearError } = useRematch(props);
+  /** What the player is choosing right now; null while they are not choosing. */
+  const [choice, setChoice] = useState<DuelSettings | null>(null);
+  const { askedBy, next, settings } = duel.rematch;
 
   if (next !== null) {
     return (
@@ -101,22 +68,52 @@ export function Rematch({ token, inviteCode, duel }: RematchProps) {
       />
     );
   }
-  const news = { me: "rematchWaiting", opponent: "rematchAsked" } as const;
+  const choosing = choice !== null;
+  const answer = askedBy === "opponent" ? t("rematchAccept") : undefined;
   return (
-    <Stack spacing={1}>
-      <Typography component="output" sx={{ fontWeight: 800, textAlign: "center" }}>
-        {askedBy === null ? null : t(news[askedBy], { name })}
-      </Typography>
-      <RematchButton
-        label={askedBy === "opponent" ? t("rematchAccept") : undefined}
-        waiting={sending || askedBy === "me"}
-        onClick={ask}
-      />
-      {error === null ? null : (
-        <Typography role="alert" color="error">
-          {t(`errors.${error}`)}
-        </Typography>
-      )}
+    <Stack spacing={1.5}>
+      {choosing ? (
+        <Box
+          component="fieldset"
+          ref={goThere}
+          tabIndex={-1}
+          disabled={sending}
+          aria-label={t("rematchChoose")}
+          sx={{ display: "grid", gap: 2, border: 0, p: 0, minWidth: 0, scrollMarginTop: 12 }}
+        >
+          <SettingsFields value={choice} onChange={setChoice} />
+        </Box>
+      ) : null}
+      <Stack spacing={1.5} sx={choosing ? STICKY : null}>
+        <News duel={duel} choosing={choosing} />
+        {error === null ? null : (
+          <Typography role="alert" color="error">
+            {t(`errors.${error}`)}
+          </Typography>
+        )}
+        <Stack direction={choosing ? "row" : "column"} spacing={1.5}>
+          <RematchButton
+            label={choosing ? t("rematchPropose") : answer}
+            waiting={sending || (!choosing && askedBy === "me")}
+            onClick={() => {
+              propose(choice ?? settings, () => {
+                setChoice(null);
+              });
+            }}
+          />
+          <Button
+            variant="outlined"
+            disabled={sending}
+            sx={{ minHeight: 56, flexShrink: 0 }}
+            onClick={() => {
+              clearError();
+              setChoice(choosing ? null : settings);
+            }}
+          >
+            {t(choosing ? "rematchCancel" : "rematchChoose")}
+          </Button>
+        </Stack>
+      </Stack>
     </Stack>
   );
 }

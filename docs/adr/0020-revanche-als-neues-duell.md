@@ -1,6 +1,6 @@
 # ADR-0020: Revanche als neues, verknüpftes Duell
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [ADR-0021](0021-revanche-mit-anderem-spiel.md) (Quiz und Stufe wählbar)
 - **Datum:** 2026-12-22
 - **Entschieden von:** Nutzer (Revanche ohne neuen Link), KI (Ablauf)
 
@@ -24,5 +24,4 @@ Nach einem Online-Duell musste man für die nächste Runde einen neuen Link vers
 ## Folgen
 
 - Eine Revanche geht auch nach dem Aufgeben und beliebig oft hintereinander.
-- Quiz und Stufe wechseln geht nur über „Neues Duell“ mit neuem Link.
 - Es gibt keine Anzeige, ob der andere noch da ist. Eine Anfrage bleibt stehen, bis er antwortet.

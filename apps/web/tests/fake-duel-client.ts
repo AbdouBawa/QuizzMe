@@ -125,6 +125,6 @@ export const PLAYING: MemberState = {
   results: null,
   forfeited: null,
   isRematch: false,
-  rematch: { askedBy: null, next: null },
+  rematch: { askedBy: null, next: null, settings: { quizId: "flags", difficulty: "easy" } },
 };
 export const LOBBY: MemberState = { ...PLAYING, phase: "lobby", opponent: null, round: null };

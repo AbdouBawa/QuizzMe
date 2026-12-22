@@ -7,7 +7,7 @@ Stand: 2026-12-22. Kurz halten (etwa eine Bildschirmseite). Ältere Details: Git
 - Fertig: T1–T5, T7 Teil A (Duell-Backend), T8 (Karte), T8b (Hauptstädte), T6b (verwechselbare Antworten). Sperren gehärtet (Commit 68bf493).
 - Gegen den Bot spielbar: `/de/play`. Flaggen, Karte und Hauptstädte, Leicht/Mittel/Schwer, mit zwei Jokern pro Duell, die Punkte kosten (T6c).
 - T7 Online-Duell mit Einladungslink, mit allen drei Quizzen (ADR-0019): `/de/invite`, der Freund öffnet `/d/<Code>`. Mit zwei getrennten Browsern komplett durchgespielt.
-- Revanche ohne neuen Link (ADR-0020): Beide drücken auf der Ergebnisseite, dann läuft ein neues Duell mit denselben Einstellungen.
+- Revanche ohne neuen Link (ADR-0020, ADR-0021): Auf der Ergebnisseite dasselbe Spiel noch einmal oder ein anderes Quiz und eine andere Stufe vorschlagen. Der andere nimmt an oder schlägt etwas anderes vor.
 - Spielbildschirm nach Rückmeldung umgebaut: alles passt ohne Scrollen auf den Bildschirm, Karte mit klar markiertem Land.
 - Sprachen: Deutsch, Englisch und Arabisch (T9, `/ar`, von rechts nach links). Umschalten über den Sprach-Knopf oben auf der Startseite.
 - Lernmodus (T10, `/de/learn`): merkt sich Fehler aus Duellen, zeigt Verwechslungen und den schwächsten Kontinent, übt sie in kurzen Runden.

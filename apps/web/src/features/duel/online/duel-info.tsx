@@ -8,7 +8,7 @@ export function DuelInfo({ quizId, difficulty }: DuelSettings) {
   const quizzes = useTranslations("Quizzes");
   const levels = useTranslations("Levels");
   return (
-    <Typography sx={{ fontWeight: 800, fontSize: "1.15rem" }}>
+    <Typography component="span" sx={{ display: "block", fontWeight: 800, fontSize: "1.15rem" }}>
       {t("duelInfo", { quiz: quizzes(quizId), level: levels(difficulty) })}
     </Typography>
   );
