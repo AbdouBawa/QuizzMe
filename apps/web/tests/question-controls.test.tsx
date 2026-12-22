@@ -72,6 +72,11 @@ describe("typing an answer", () => {
   test("Enter in an empty field submits nothing", () => {
     expect(typeAndPress("", ["Enter"])).not.toHaveBeenCalled();
   });
+
+  test("the Enter that submits does nothing else, so it cannot press the next button", () => {
+    expect(typeAndPress("xyxy", [])).not.toHaveBeenCalled();
+    expect(fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" })).toBe(false);
+  });
 });
 
 describe("time left on the Weiter button", () => {

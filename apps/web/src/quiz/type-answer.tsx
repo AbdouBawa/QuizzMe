@@ -41,7 +41,9 @@ export function TypeAnswer({ entry, disabled, letter, onSubmit }: TypeAnswerProp
           setInput(value);
         }}
         autoHighlight
-        onChange={(_event, value) => {
+        onChange={(event, value) => {
+          // The same key press must not also trigger a button that takes the focus afterwards.
+          event.preventDefault();
           // A string means Enter without a highlighted suggestion: fall back to the first one.
           if (value === null) return;
           submit(

@@ -15,7 +15,10 @@ export interface CapitalQuestionPromptProps {
 export function CapitalQuestionPrompt({ question, label }: CapitalQuestionPromptProps) {
   const code = question.prompt.countryId.toLowerCase();
   return (
-    <Stack spacing={1} sx={{ alignItems: "center", height: "100%" }}>
+    <Stack
+      spacing={1}
+      sx={{ alignItems: "center", height: "100%", width: "100%", containerType: "inline-size" }}
+    >
       <Box
         component="img"
         src={`${FLAG_ASSET_BASE}/${code}.svg`}
@@ -36,7 +39,8 @@ export function CapitalQuestionPrompt({ question, label }: CapitalQuestionPrompt
         sx={{
           textAlign: "center",
           fontWeight: 800,
-          fontSize: { xs: "1.5rem", sm: "2rem" },
+          // Follows the width of the picture, so long names also fit in small previews.
+          fontSize: "clamp(0.875rem, 6.7cqi, 2rem)",
           lineHeight: 1.15,
         }}
       >
