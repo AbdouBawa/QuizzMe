@@ -28,7 +28,14 @@ describe("lobby", () => {
       "duel-full",
     );
     const preview = await t.query(api.duels.view, { token: STRANGER, inviteCode });
-    expect(preview).toEqual({ role: "visitor", phase: "lobby", hostName: "Ada", joinable: false });
+    expect(preview).toEqual({
+      role: "visitor",
+      phase: "lobby",
+      quizId: "flags",
+      difficulty: "medium",
+      hostName: "Ada",
+      joinable: false,
+    });
   });
 
   test("every duel has the fixed format: 10 questions, medium difficulty by default", async () => {

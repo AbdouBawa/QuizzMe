@@ -1,10 +1,12 @@
 "use client";
 
+import { Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useDuelActions, useDuelState } from "@/convex/duel-client";
 import { OnlineProvider } from "@/convex/online-provider";
 import { ConnectionNotice } from "./connection-notice";
+import { DuelInfo } from "./duel-info";
 import { guestStorage, loadGuest, saveName, type Guest } from "./guest-storage";
 import { NameForm } from "./name-form";
 import { OnlineDuel } from "./online-duel";
@@ -62,11 +64,32 @@ function GuestGate({ inviteCode }: { inviteCode: string }) {
         submitLabel={t("join")}
         initialName=""
         onSubmit={enter}
-      />
+      >
+        <JoinPreview token={token} inviteCode={inviteCode} />
+      </NameForm>
     );
   }
   if (!known) return <Loading />;
   return <LiveDuel token={token} name={name} inviteCode={inviteCode} onJoin={enter} />;
+}
+
+interface JoinPreviewProps {
+  readonly token: string;
+  readonly inviteCode: string;
+}
+
+/** Tells a new guest who invites them to what, as soon as the server has answered. */
+function JoinPreview({ token, inviteCode }: JoinPreviewProps) {
+  const t = useTranslations("Online");
+  const query = useDuelState(token, inviteCode);
+  if (query.status !== "ready" || query.duel?.role !== "visitor") return null;
+  const { hostName, quizId, difficulty } = query.duel;
+  return (
+    <>
+      <Typography>{t("joinHost", { name: hostName })}</Typography>
+      <DuelInfo quizId={quizId} difficulty={difficulty} />
+    </>
+  );
 }
 
 interface LiveDuelProps {
@@ -99,6 +122,8 @@ function LiveDuel({ token, name, inviteCode, onJoin }: LiveDuelProps) {
       submitLabel={t("join")}
       initialName={name}
       onSubmit={onJoin}
-    />
+    >
+      <DuelInfo quizId={duel.quizId} difficulty={duel.difficulty} />
+    </NameForm>
   );
 }

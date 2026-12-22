@@ -88,12 +88,16 @@ describe("online.state", () => {
     });
   });
 
-  test("a stranger sees only the join preview", async () => {
+  test("a stranger sees only the join preview, with or without a name", async () => {
     const t = newConvex();
     const inviteCode = await openDuel(t);
+    const nameless = await t.query(api.online.state, { token: STRANGER, inviteCode });
     await t.mutation(api.players.ensure, { token: STRANGER, name: "Eve" });
-    expect(await t.query(api.online.state, { token: STRANGER, inviteCode })).toEqual({
+    expect(await t.query(api.online.state, { token: STRANGER, inviteCode })).toEqual(nameless);
+    expect(nameless).toEqual({
       role: "visitor",
+      quizId: "flags",
+      difficulty: "medium",
       phase: "round-open",
       hostName: "Ada",
       joinable: false,

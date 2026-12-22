@@ -1,13 +1,13 @@
 import type { PublicQuestion } from "@quizzme/quiz-core";
 import { useMemo } from "react";
-import { mapShapeKey, type MapPrompt } from "../logic";
 import { focusOn } from "./focus";
 import { mapColors } from "./map-colors";
+import { targetShapeKey, type MapViewPrompt } from "./map-view-prompt";
 import { useWorld } from "./use-world";
 import { toViewBoxAttribute } from "./zoom";
 
 export interface MapQuestionPromptProps {
-  readonly question: PublicQuestion<MapPrompt>;
+  readonly question: PublicQuestion<MapViewPrompt>;
   /** Accessible name of the map image, e.g. "Highlighted country on the world map". */
   readonly label: string;
 }
@@ -15,7 +15,7 @@ export interface MapQuestionPromptProps {
 /** The world map, zoomed to the highlighted country of the question. */
 export function MapQuestionPrompt({ question, label }: MapQuestionPromptProps) {
   const shapes = useWorld();
-  const targetKey = mapShapeKey(question.prompt.countryId);
+  const targetKey = targetShapeKey(question.prompt);
   const focus = useMemo(() => focusOn(shapes ?? [], targetKey), [shapes, targetKey]);
   const strokeWidth = focus.viewBox.width / 400;
   return (

@@ -19,3 +19,23 @@ export function isOnMap(countryId: string): boolean {
 export function mapShapeKey(countryId: string): string | undefined {
   return MAP_SHAPE_KEYS.get(countryId);
 }
+
+/** Stands for a shape whose key is a name (Kosovo has no ISO number). No country has this number. */
+const UNNUMBERED = "000";
+
+const refOf = (key: string): string => (/^\d+$/.test(key) ? key : UNNUMBERED);
+
+const KEYS_BY_REF: ReadonlyMap<string, string> = new Map(
+  [...MAP_SHAPE_KEYS.values()].map((key) => [refOf(key), key]),
+);
+
+/** Number of a country's shape as sent in online duels: neither its id nor its name. */
+export function mapShapeRef(countryId: string): string | undefined {
+  const key = mapShapeKey(countryId);
+  return key === undefined ? undefined : refOf(key);
+}
+
+/** The shape key behind a number from `mapShapeRef`. */
+export function shapeKeyOfRef(ref: string): string | undefined {
+  return KEYS_BY_REF.get(ref);
+}

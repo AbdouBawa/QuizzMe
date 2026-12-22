@@ -7,7 +7,7 @@
     "title": "QuizzMe",
     "duel": "1 gegen 1",
     "headline": "Wer kennt die Welt besser?",
-    "text": "Schick einen Link und spielt Flaggen gegeneinander. Gleiche Fragen, gleiche Zeit.",
+    "text": "Schick einen Link und spielt gegeneinander. Gleiche Fragen, gleiche Zeit.",
     "inviteFriend": "Freund einladen",
     "playBot": "Gegen Bot spielen",
     "versus": "VS",
@@ -40,8 +40,7 @@
     "rules": "{count} Fragen · {seconds} Sekunden pro Frage",
     "playBot": "Gegen Bot spielen",
     "inviteFriend": "Freund einladen",
-    "bot": "Bot",
-    "onlineFlagsOnly": "Online gibt es bisher nur Flaggen."
+    "bot": "Bot"
   },
   "Question": {
     "progress": "Frage {round} von {total}",
@@ -108,15 +107,16 @@
   },
   "Online": {
     "inviteTitle": "Freund einladen",
-    "inviteText": "Flaggen-Duell, Schwierigkeit {level}. Wie heißt du?",
+    "inviteText": "Wie heißt du?",
+    "inviteChoose": "Wähle ein Quiz und die Schwierigkeit. Danach bekommst du den Link für deinen Freund.",
     "name": "Dein Name",
     "create": "Duell erstellen",
     "joinTitle": "Du wurdest herausgefordert!",
     "joinText": "Gib deinen Namen ein und spiel mit. Du brauchst kein Konto.",
-    "joinHost": "{name} fordert dich zum Flaggen-Duell heraus.",
+    "joinHost": "{name} fordert dich zum Duell heraus.",
     "join": "Mitspielen",
     "lobbyTitle": "Gleich geht es los",
-    "lobbyLevel": "Flaggen · {level}",
+    "duelInfo": "{quiz} · {level}",
     "shareText": "Schick diesen Link an deinen Freund:",
     "link": "Einladungslink",
     "copy": "Link kopieren",
@@ -137,7 +137,7 @@
     "unavailableText": "Online-Duelle sind noch nicht eingerichtet. Gegen den Bot kannst du schon spielen.",
     "errorTitle": "Das hat nicht geklappt",
     "previewTitle": "Du wurdest zum Quiz-Duell herausgefordert!",
-    "previewText": "Flaggen erkennen, schneller sein, gewinnen. Tippe auf den Link und spiel sofort mit.",
+    "previewText": "Schneller antworten, mehr Punkte holen, gewinnen. Tippe auf den Link und spiel sofort mit.",
     "errors": {
       "already-started": "Das Duell läuft schon.",
       "answered": "Du hast schon geantwortet, ein Joker geht nicht mehr.",

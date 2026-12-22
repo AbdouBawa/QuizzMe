@@ -12,13 +12,14 @@ import {
   codeValidator,
   difficultyValidator,
   localeValidator,
+  quizIdValidator,
   tokenValidator,
 } from "./validators";
 
 export const create = mutation({
   args: {
     token: tokenValidator,
-    quizId: v.literal("flags"),
+    quizId: quizIdValidator,
     difficulty: v.optional(difficultyValidator),
   },
   handler: async (ctx, { token, quizId, difficulty }): Promise<{ inviteCode: string }> => {

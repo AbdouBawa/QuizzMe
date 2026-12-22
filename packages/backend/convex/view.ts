@@ -16,8 +16,9 @@ import {
 import type { Doc, Id } from "./_generated/dataModel";
 import type { QueryCtx } from "./_generated/server";
 import { isMember } from "./lobby";
-import { duelQuestion, type QuizId, type WirePrompt } from "./registry";
+import { duelQuestion, type WirePrompt } from "./registry";
 import { findRound } from "./rounds";
+import type { QuizId } from "./validators";
 
 export interface AnswerResult {
   readonly answer: Answer;
@@ -72,6 +73,8 @@ export interface MemberView {
 export interface VisitorView {
   readonly role: "visitor";
   readonly phase: DuelPhase;
+  readonly quizId: QuizId;
+  readonly difficulty: DuelDifficulty;
   readonly hostName: string;
   readonly joinable: boolean;
 }
@@ -208,6 +211,8 @@ export async function visitorView(ctx: QueryCtx, duel: Doc<"duels">): Promise<Vi
   return {
     role: "visitor",
     phase: duel.phase,
+    quizId: duel.quizId,
+    difficulty: duel.difficulty,
     hostName: host?.name ?? "",
     joinable: duel.phase === "lobby" && duel.guestId === null,
   };

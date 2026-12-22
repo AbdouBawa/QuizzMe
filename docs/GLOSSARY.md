@@ -29,7 +29,7 @@ Feste Begriffe für Doku **und** Code. In Klammern der englische Name im Code.
 | Gast | `guest` | Spieler ohne Anmeldung, erkannt am Gast-Token. Kann später Konto werden. |
 | Gast-Token | `guestToken` | Geheime Zufallszeichenkette im Browser, die einen Gast ausweist. Der Server speichert nur ihren Hash (ADR-0014). |
 | Duell-Phase | `DuelPhase` | Stand eines Duells: `lobby`, `countdown`, `round-open`, `round-closed`, `finished`. |
-| Draht-Prompt | `WirePrompt` | Der Prompt, wie ihn der Client bekommt, z. B. `{ kind: "flag-asset", asset }` mit undurchsichtiger Asset-ID (ADR-0015). |
+| Draht-Prompt | `WirePrompt` | Der Prompt, wie ihn der Client bekommt, z. B. `{ kind: "flag-asset", asset }` mit undurchsichtiger Asset-ID (ADR-0015); für Karte und Hauptstädte siehe ADR-0019. |
 | Konto | `account` | Angemeldeter Nutzer mit Profil und Rangliste. |
 | Lernkarte | `ReviewItem` | Lernstand eines Items: Box, nächster Termin, Anzahl Fehler und womit es verwechselt wurde (ADR-0017). |
 | Box | `box` | Lernstufe einer Lernkarte, 1 (gerade falsch) bis 5 (gelernt, `LEARNED_BOX`). Falsch → zurück in Box 1. |

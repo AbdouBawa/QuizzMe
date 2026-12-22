@@ -6,33 +6,18 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { DuelSettings } from "@/features/duel/types";
 import { Link } from "@/i18n/navigation";
-import { DifficultyCards } from "./difficulty-cards";
 import { InviteButton } from "./invite-button";
-import { QuizTiles } from "./quiz-tiles";
+import { SettingsFields } from "./settings-fields";
 
 export interface SetupScreenProps {
   readonly initial: DuelSettings;
   readonly onStart: (settings: DuelSettings) => void;
 }
 
-function SectionTitle({ children }: { children: string }) {
-  return (
-    <Typography
-      component="h2"
-      sx={{ fontWeight: 850, fontSize: "1.25rem", fontVariationSettings: '"wdth" 115' }}
-    >
-      {children}
-    </Typography>
-  );
-}
-
 /** Pick a quiz and a difficulty, then play. Length and round time are fixed (DUEL_CONFIG). */
 export function SetupScreen({ initial, onStart }: SetupScreenProps) {
   const t = useTranslations("Setup");
   const [settings, setSettings] = useState(initial);
-  const update = (patch: Partial<DuelSettings>) => {
-    setSettings((current) => ({ ...current, ...patch }));
-  };
 
   return (
     <Container component="main" maxWidth="sm" sx={{ py: 3 }}>
@@ -45,24 +30,7 @@ export function SetupScreen({ initial, onStart }: SetupScreenProps) {
             {t("back")}
           </Button>
         </Stack>
-        <Stack spacing={1.5}>
-          <SectionTitle>{t("chooseQuiz")}</SectionTitle>
-          <QuizTiles
-            value={settings.quizId}
-            onChange={(quizId) => {
-              update({ quizId });
-            }}
-          />
-        </Stack>
-        <Stack spacing={1.5}>
-          <SectionTitle>{t("difficulty")}</SectionTitle>
-          <DifficultyCards
-            value={settings.difficulty}
-            onChange={(difficulty) => {
-              update({ difficulty });
-            }}
-          />
-        </Stack>
+        <SettingsFields value={settings} onChange={setSettings} />
         <Typography color="text.secondary" sx={{ textAlign: "center" }}>
           {t("rules", { count: DUEL_CONFIG.roundCount, seconds: DUEL_CONFIG.roundMs / 1000 })}
         </Typography>

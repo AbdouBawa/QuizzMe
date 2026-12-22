@@ -3,9 +3,8 @@ import { DUEL_CONFIG, DUEL_PRESETS, type DuelDifficulty } from "@quizzme/quiz-co
 import { ConvexError } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
-import type { QuizId } from "./registry";
 import { createRound } from "./rounds";
-import { INVITE_ALPHABET, INVITE_LENGTH, parseInviteCode } from "./validators";
+import { INVITE_ALPHABET, INVITE_LENGTH, parseInviteCode, type QuizId } from "./validators";
 
 const MAX_CODE_ATTEMPTS = 10;
 

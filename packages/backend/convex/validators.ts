@@ -1,6 +1,6 @@
 // Shared argument validators and input checks. Validators cannot express patterns,
 // so the string formats are checked by the assert* helpers inside each function.
-import { ConvexError, v } from "convex/values";
+import { ConvexError, v, type Infer } from "convex/values";
 
 /** 32 random bytes, base64url without padding (generated in the browser). */
 const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
@@ -40,6 +40,10 @@ export const roundStatusValidator = v.union(
   v.literal("open"),
   v.literal("closed"),
 );
+
+/** The quizzes that can be played online. */
+export const quizIdValidator = v.union(v.literal("flags"), v.literal("map"), v.literal("capitals"));
+export type QuizId = Infer<typeof quizIdValidator>;
 
 const modeValidator = v.union(
   v.object({ kind: v.literal("choice"), optionCount: v.number() }),

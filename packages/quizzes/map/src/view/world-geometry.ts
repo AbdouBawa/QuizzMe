@@ -74,7 +74,7 @@ export function loadWorld(): Promise<MapShape[]> {
       return project(data);
     })
     .catch((error: unknown) => {
-      world = undefined; // allow a retry on the next mount
+      world = undefined; // allow another try
       throw error;
     });
   return world;

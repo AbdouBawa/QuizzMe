@@ -20,7 +20,7 @@ export async function findPlayer(ctx: QueryCtx, token: string): Promise<Doc<"pla
     .unique();
 }
 
-/** The calling player. Every public duel function starts with this. */
+/** The calling player. Every public duel function starts with this, except the join preview. */
 export async function requirePlayer(ctx: QueryCtx, token: string): Promise<Doc<"players">> {
   const player = await findPlayer(ctx, token);
   if (player === null) throw new ConvexError("unknown-player");

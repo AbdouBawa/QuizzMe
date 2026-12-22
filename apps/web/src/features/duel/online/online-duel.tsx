@@ -3,7 +3,7 @@
 import { DUEL_CONFIG, type Answer } from "@quizzme/quiz-core";
 import { Container, Typography } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useDuelActions, type MemberState } from "@/convex/duel-client";
 import { QuestionScreen } from "@/features/duel/question/question-screen";
 import { getQuizEntry } from "@/quiz/registry";
@@ -39,6 +39,9 @@ export interface OnlineDuelProps {
 export function OnlineDuel({ token, inviteCode, duel }: OnlineDuelProps) {
   const { start } = useDuelActions();
   const offset = useClockOffset(token);
+  const { preload } = getQuizEntry(duel.quizId);
+  // From the lobby on, so no loading time counts against the first question.
+  useEffect(preload, [preload]);
   // The server sends all rounds once the duel is over. It accepts the code in any case.
   useRecordRounds(getQuizEntry(duel.quizId), inviteCode.toUpperCase(), duel.results ?? NO_ROUNDS);
   // True once a question was on screen: then the last solution is shown before the result.

@@ -13,8 +13,10 @@
     "dev": "node ../../scripts/convex-local.mjs dev"
   },
   "dependencies": {
+    "@quizzme/quiz-capitals": "*",
     "@quizzme/quiz-core": "*",
     "@quizzme/quiz-flags": "*",
+    "@quizzme/quiz-map": "*",
     "convex": "^1.52.0"
   },
   "devDependencies": {

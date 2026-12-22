@@ -1,10 +1,12 @@
 // Shared setup for the duel tests: two guests, a started duel, fake timers.
 import { countryName } from "@quizzme/geo-data";
+import { capitalName } from "@quizzme/quiz-capitals";
 import type { Answer, DuelDifficulty } from "@quizzme/quiz-core";
 import { convexTest } from "convex-test";
 import { vi } from "vitest";
 import { api } from "../convex/_generated/api";
 import schema from "../convex/schema";
+import type { QuizId } from "../convex/validators";
 
 const modules = import.meta.glob("../convex/**/*.ts");
 
@@ -34,13 +36,23 @@ export async function advance(t: TestConvex, ms: number): Promise<void> {
   await t.finishInProgressScheduledFunctions();
 }
 
+export const ONLINE_QUIZZES = ["flags", "map", "capitals"] as const satisfies QuizId[];
+
+/** What the player has to name in a quiz, in the given language. */
+export const answerName = (quizId: QuizId, itemId: string, locale: string): string =>
+  quizId === "capitals" ? capitalName(itemId, locale) : countryName(itemId, locale);
+
 /** Host and guest exist and are in a lobby; returns the invite code. */
-export async function lobby(t: TestConvex, difficulty?: DuelDifficulty): Promise<string> {
+export async function lobby(
+  t: TestConvex,
+  difficulty?: DuelDifficulty,
+  quizId: QuizId = "flags",
+): Promise<string> {
   await t.mutation(api.players.ensure, { token: HOST, name: "Ada" });
   await t.mutation(api.players.ensure, { token: GUEST, name: "Ben" });
   const { inviteCode } = await t.mutation(api.duels.create, {
     token: HOST,
-    quizId: "flags",
+    quizId,
     difficulty,
   });
   await t.mutation(api.duels.join, { token: GUEST, inviteCode });
@@ -48,8 +60,12 @@ export async function lobby(t: TestConvex, difficulty?: DuelDifficulty): Promise
 }
 
 /** A started duel whose first round is open. */
-export async function openDuel(t: TestConvex, difficulty?: DuelDifficulty): Promise<string> {
-  const inviteCode = await lobby(t, difficulty);
+export async function openDuel(
+  t: TestConvex,
+  difficulty?: DuelDifficulty,
+  quizId: QuizId = "flags",
+): Promise<string> {
+  const inviteCode = await lobby(t, difficulty, quizId);
   await t.mutation(api.duels.start, { token: HOST, inviteCode });
   await advance(t, 3_000);
   return inviteCode;
@@ -78,7 +94,7 @@ export async function correctAnswer(
   if (view?.role !== "member" || view.round?.question == null) throw new Error("no open question");
   return view.round.question.mode.kind === "choice"
     ? { kind: "choice", itemId }
-    : { kind: "text", text: countryName(itemId, "de") };
+    : { kind: "text", text: answerName(view.quizId, itemId, "de") };
 }
 
 /** A wrong answer of the right kind. */

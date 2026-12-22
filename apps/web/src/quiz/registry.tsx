@@ -20,8 +20,8 @@ import {
 } from "@quizzme/quiz-core";
 import { flagsQuiz } from "@quizzme/quiz-flags";
 import { flagsView, isFlagViewPrompt } from "@quizzme/quiz-flags/view";
-import { isMapPrompt, mapQuiz } from "@quizzme/quiz-map";
-import { mapView } from "@quizzme/quiz-map/view";
+import { mapQuiz } from "@quizzme/quiz-map";
+import { isMapViewPrompt, mapView } from "@quizzme/quiz-map/view";
 import type { ComponentType } from "react";
 
 /** Props of a quiz prompt component: the open question and a neutral accessible label. */
@@ -36,6 +36,8 @@ export interface QuizView<P> {
   readonly Prompt: ComponentType<PromptProps<P>>;
   /** Small decorative picture for the quiz tile in the setup. */
   readonly Preview?: ComponentType;
+  /** Loads what the first question needs, if that takes a moment. */
+  readonly preload?: () => Promise<unknown>;
 }
 
 /** An autocomplete suggestion, already localized. */
@@ -56,6 +58,8 @@ export interface QuizEntry {
   readonly definition: QuizDefinition;
   readonly Prompt: ComponentType<PromptProps>;
   readonly Preview: ComponentType | null;
+  /** Starts loading what the prompt needs, so the first question shows at once. */
+  readonly preload: () => void;
   /** Accessible label of the prompt: the neutral text unless the quiz names the question's subject. */
   promptLabel(question: PublicQuestion, locale: string, neutral: string): string;
   itemLabel(id: string, locale: string): string;
@@ -78,6 +82,18 @@ function erasePrompt<P>(
   ErasedPrompt.displayName = `Prompt(${view.quizId})`;
   return ErasedPrompt;
 }
+
+const noop = () => {
+  // Nothing to load ahead.
+};
+
+/** A failed preload is not an error yet: the prompt tries again and reports it. */
+const preloadOf = ({ preload }: Pick<QuizView<never>, "preload">): (() => void) =>
+  preload === undefined
+    ? noop
+    : () => {
+        preload().catch(noop);
+      };
 
 const continentOf = (id: string): Continent | null => getCountry(id)?.continent ?? null;
 
@@ -104,6 +120,7 @@ function countryEntry<P>(
     definition,
     Prompt: erasePrompt(view, isPrompt),
     Preview: view.Preview ?? null,
+    preload: preloadOf(view),
     promptLabel: (_question, _locale, neutral) => neutral,
     itemLabel: (id, locale) => definition.itemName(id, locale),
     continentOf,
@@ -117,6 +134,7 @@ const capitalsEntry: QuizEntry = {
   definition: capitalsQuiz,
   Prompt: erasePrompt(capitalsView, isCapitalPrompt),
   Preview: capitalsView.Preview,
+  preload: noop,
   // The prompt shows the country, so its label is the localized country name.
   promptLabel: ({ prompt }, locale, neutral) =>
     isCapitalPrompt(prompt) ? countryName(prompt.countryId, locale) : neutral,
@@ -130,7 +148,7 @@ const capitalsEntry: QuizEntry = {
 
 export const QUIZ_REGISTRY = {
   flags: countryEntry("QuizFlags", flagsQuiz, flagsView, isFlagViewPrompt),
-  map: countryEntry("QuizMap", mapQuiz, mapView, isMapPrompt),
+  map: countryEntry("QuizMap", mapQuiz, mapView, isMapViewPrompt),
   capitals: capitalsEntry,
 } as const satisfies Record<string, QuizEntry>;
 

@@ -3,6 +3,7 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import type { VisitorState } from "@/convex/duel-client";
 import { NAME_KEY } from "@/features/duel/online/guest-storage";
 import { InvitePage } from "@/features/duel/online/invite-page";
 import { OnlineDuelPage } from "@/features/duel/online/online-duel-page";
@@ -40,7 +41,18 @@ vi.mock("@/i18n/navigation", () => ({
   useRouter: () => mocks.router,
 }));
 
+const INVITED: VisitorState = {
+  role: "visitor",
+  phase: "lobby",
+  quizId: "map",
+  difficulty: "medium",
+  hostName: "Ben",
+  joinable: true,
+};
+
 const startButton = () => screen.getByRole<HTMLButtonElement>("button", { name: "Duell starten" });
+const inviteTarget = () =>
+  screen.getByRole("link", { name: "Freund einladen" }).getAttribute("href");
 const enterName = (name: string) => {
   fireEvent.change(screen.getByLabelText("Dein Name"), { target: { value: name } });
 };
@@ -58,30 +70,50 @@ afterEach(() => {
 });
 
 describe("inviting", () => {
-  test("the name creates the duel and leads to its link", async () => {
+  test.each(["flags", "map", "capitals"])(
+    "%s: the name creates the duel and leads to its link",
+    async (quiz) => {
+      actions.create.mockResolvedValue({ inviteCode: CODE });
+      renderGerman(<InvitePage quiz={quiz} difficulty="hard" />);
+      // Already chosen in the setup, so nothing to choose again.
+      expect(screen.queryByText("Quiz wählen")).toBeNull();
+      enterName("  Ada ");
+      click("Duell erstellen");
+      await pass(0);
+      expect(actions.ensurePlayer).toHaveBeenCalledWith({ token: TOKEN, name: "Ada" });
+      expect(actions.create).toHaveBeenCalledWith({
+        token: TOKEN,
+        quizId: quiz,
+        difficulty: "hard",
+      });
+      expect(mocks.router.replace).toHaveBeenCalledWith(`/d/${CODE}`);
+    },
+  );
+
+  test.each([undefined, "nonsense"])("without a quiz (%s) it is chosen here", async (quiz) => {
     actions.create.mockResolvedValue({ inviteCode: CODE });
-    renderGerman(<InvitePage difficulty="hard" />);
-    enterName("  Ada ");
+    renderGerman(<InvitePage quiz={quiz} difficulty="medium" />);
+    click("Hauptstädte");
+    click(/^Leicht/);
+    enterName("Ada");
     click("Duell erstellen");
     await pass(0);
-    expect(actions.ensurePlayer).toHaveBeenCalledWith({ token: TOKEN, name: "Ada" });
     expect(actions.create).toHaveBeenCalledWith({
       token: TOKEN,
-      quizId: "flags",
-      difficulty: "hard",
+      quizId: "capitals",
+      difficulty: "easy",
     });
-    expect(mocks.router.replace).toHaveBeenCalledWith(`/d/${CODE}`);
   });
 
-  test("the setup offers it for flags only", () => {
+  test("the setup offers it for every quiz", () => {
     renderGerman(
       <SetupScreen initial={{ quizId: "flags", difficulty: "easy" }} onStart={vi.fn()} />,
     );
-    const link = screen.getByRole("link", { name: "Freund einladen" });
-    expect(link.getAttribute("href")).toBe("/invite?difficulty=easy");
+    expect(inviteTarget()).toBe("/invite?quiz=flags&difficulty=easy");
     click("Karte");
-    expect(screen.queryByRole("link", { name: "Freund einladen" })).toBeNull();
-    expect(screen.getByText("Online gibt es bisher nur Flaggen.")).toBeDefined();
+    expect(inviteTarget()).toBe("/invite?quiz=map&difficulty=easy");
+    click("Hauptstädte");
+    expect(inviteTarget()).toBe("/invite?quiz=capitals&difficulty=easy");
   });
 
   test("without a Convex URL there is a message instead of a crash", () => {
@@ -119,8 +151,11 @@ describe("waiting as a guest", () => {
 });
 
 describe("joining", () => {
-  test("a new guest gives a name, joins and is remembered", async () => {
+  test("a new guest sees the duel, gives a name, joins and is remembered", async () => {
+    setQuery({ status: "ready", duel: INVITED });
     renderGerman(<OnlineDuelPage inviteCode={CODE} />);
+    expect(screen.getByText("Ben fordert dich zum Duell heraus.")).toBeDefined();
+    expect(screen.getByText("Karte · Mittel")).toBeDefined();
     enterName("Ben");
     click("Mitspielen");
     await pass(0);
@@ -138,12 +173,10 @@ describe("joining", () => {
   });
 
   test("a known guest sees who invited and joins with a click, not automatically", async () => {
-    setQuery({
-      status: "ready",
-      duel: { role: "visitor", phase: "lobby", hostName: "Ben", joinable: true },
-    });
+    setQuery({ status: "ready", duel: INVITED });
     await openLink();
-    expect(screen.getByText("Ben fordert dich zum Flaggen-Duell heraus.")).toBeDefined();
+    expect(screen.getByText("Ben fordert dich zum Duell heraus.")).toBeDefined();
+    expect(screen.getByText("Karte · Mittel")).toBeDefined();
     expect(actions.join).not.toHaveBeenCalled();
     click("Mitspielen");
     await pass(0);

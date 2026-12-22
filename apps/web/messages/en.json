@@ -7,7 +7,7 @@
     "title": "QuizzMe",
     "duel": "1 on 1",
     "headline": "Who knows the world better?",
-    "text": "Send a link and play flags against each other. Same questions, same time.",
+    "text": "Send a link and play against each other. Same questions, same time.",
     "inviteFriend": "Invite a friend",
     "playBot": "Play against the bot",
     "versus": "VS",
@@ -40,8 +40,7 @@
     "rules": "{count} questions · {seconds} seconds each",
     "playBot": "Play against the bot",
     "inviteFriend": "Invite a friend",
-    "bot": "Bot",
-    "onlineFlagsOnly": "Online play is only available for flags so far."
+    "bot": "Bot"
   },
   "Question": {
     "progress": "Question {round} of {total}",
@@ -108,15 +107,16 @@
   },
   "Online": {
     "inviteTitle": "Invite a friend",
-    "inviteText": "Flag duel, difficulty {level}. What is your name?",
+    "inviteText": "What is your name?",
+    "inviteChoose": "Choose a quiz and the difficulty. Then you get the link for your friend.",
     "name": "Your name",
     "create": "Create duel",
     "joinTitle": "You have been challenged!",
     "joinText": "Enter your name and play. You do not need an account.",
-    "joinHost": "{name} challenges you to a flag duel.",
+    "joinHost": "{name} challenges you to a duel.",
     "join": "Join",
     "lobbyTitle": "Almost ready",
-    "lobbyLevel": "Flags · {level}",
+    "duelInfo": "{quiz} · {level}",
     "shareText": "Send this link to your friend:",
     "link": "Invite link",
     "copy": "Copy link",
@@ -137,7 +137,7 @@
     "unavailableText": "Online duels are not set up yet. You can already play against the bot.",
     "errorTitle": "That did not work",
     "previewTitle": "You have been challenged to a quiz duel!",
-    "previewText": "Spot the flags, be faster, win. Tap the link and play right away.",
+    "previewText": "Answer faster, score more, win. Tap the link and play right away.",
     "errors": {
       "already-started": "The duel is already running.",
       "answered": "You have already answered, so a joker is no longer possible.",

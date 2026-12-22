@@ -6,6 +6,7 @@ import {
   difficultyValidator,
   hintValidator,
   phaseValidator,
+  quizIdValidator,
   roundStatusValidator,
   settingsValidator,
 } from "./validators";
@@ -19,7 +20,7 @@ export default defineSchema({
   /** Questions are rebuilt from `seed` on every call; only the solution id per round is stored. */
   duels: defineTable({
     inviteCode: v.string(),
-    quizId: v.literal("flags"),
+    quizId: quizIdValidator,
     hostId: v.id("players"),
     guestId: v.union(v.id("players"), v.null()),
     phase: phaseValidator,

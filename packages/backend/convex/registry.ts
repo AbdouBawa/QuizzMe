@@ -9,17 +9,24 @@ import {
   type PublicQuestion,
   type Question,
   type QuestionSettings,
+  type QuizDefinition,
+  type QuizItem,
 } from "@quizzme/quiz-core";
+import { capitalsQuiz, type CapitalPrompt } from "@quizzme/quiz-capitals";
 import { flagsQuiz, type FlagPrompt } from "@quizzme/quiz-flags";
+import { mapQuiz, mapShapeRef, type MapPrompt } from "@quizzme/quiz-map";
 import { FLAG_ASSETS } from "./assets";
+import type { QuizId } from "./validators";
 
-export type QuizId = "flags";
-
-/** Prompt as sent to clients. Flags: an opaque asset id, never the country code (ADR-0015). */
-export interface WirePrompt {
-  readonly kind: "flag-asset";
-  readonly asset: string;
-}
+/**
+ * Prompt as sent to clients. Flags: an opaque asset id, never the country code (ADR-0015).
+ * Map: the number of the marked shape, never the country id. Capitals: the country, because it is
+ * the question itself (ADR-0019).
+ */
+export type WirePrompt =
+  | { readonly kind: "flag-asset"; readonly asset: string }
+  | { readonly kind: "map-shape"; readonly shape: string }
+  | CapitalPrompt;
 
 /** One duel question on the server: solution, public part and answer check. */
 export interface DuelQuestion {
@@ -41,23 +48,41 @@ const toFlagWire = (prompt: FlagPrompt): WirePrompt => ({
   asset: flagAssetId(prompt.code),
 });
 
-function toDuelQuestion(question: Question<FlagPrompt>, seed: number): DuelQuestion {
-  return {
-    itemId: question.itemId,
-    publicQuestion: toPublicQuestion({ ...question, prompt: toFlagWire(question.prompt) }),
-    // Names in every language count, so the locale is informational only.
-    check: (answer) => flagsQuiz.check(question, answer, "en"),
-    hint: (locale) => createHint(question, flagsQuiz.itemName(question.itemId, locale), seed),
-  };
+function toMapWire(prompt: MapPrompt): WirePrompt {
+  const shape = mapShapeRef(prompt.countryId);
+  if (shape === undefined) throw new Error(`No map shape for ${prompt.countryId}`);
+  return { kind: "map-shape", shape };
 }
+
+const toCapitalWire = ({ countryId }: CapitalPrompt): WirePrompt => ({
+  kind: "capital",
+  countryId,
+});
 
 type QuestionSource = (seed: number, count: number, settings: QuestionSettings) => DuelQuestion[];
 
-const QUIZZES: Readonly<Record<QuizId, QuestionSource>> = {
-  flags: (seed, count, settings) =>
-    flagsQuiz
+/** Adapts a quiz: same questions for the same seed, with the prompt a client may see. */
+function sourceOf<I extends QuizItem, P>(
+  quiz: QuizDefinition<I, P>,
+  toWire: (prompt: P) => WirePrompt,
+): QuestionSource {
+  const toDuelQuestion = (question: Question<P>, seed: number): DuelQuestion => ({
+    itemId: question.itemId,
+    publicQuestion: toPublicQuestion({ ...question, prompt: toWire(question.prompt) }),
+    // Names in every language count, so the locale is informational only.
+    check: (answer) => quiz.check(question, answer, "en"),
+    hint: (locale) => createHint(question, quiz.itemName(question.itemId, locale), seed),
+  });
+  return (seed, count, settings) =>
+    quiz
       .buildQuestions({ count, ...settings }, createSeededRng(seed))
-      .map((question) => toDuelQuestion(question, seed)),
+      .map((question) => toDuelQuestion(question, seed));
+}
+
+const QUIZZES: Readonly<Record<QuizId, QuestionSource>> = {
+  flags: sourceOf(flagsQuiz, toFlagWire),
+  map: sourceOf(mapQuiz, toMapWire),
+  capitals: sourceOf(capitalsQuiz, toCapitalWire),
 };
 
 /** What fixes the questions of a duel (a subset of the duel document). */

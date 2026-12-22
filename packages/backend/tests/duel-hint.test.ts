@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { countryName } from "@quizzme/geo-data";
 import { api } from "../convex/_generated/api";
 import {
   GUEST,
   HOST,
+  ONLINE_QUIZZES,
   STRANGER,
   advance,
+  answerName,
   correctAnswer,
   newConvex,
   openDuel,
@@ -48,10 +49,14 @@ describe("duels.requestHint", () => {
     },
   );
 
-  test.each(["de", "en"] as const)("hard: first letter of the %s name, once", async (locale) => {
+  test.each(
+    ONLINE_QUIZZES.flatMap((quizId) =>
+      (["de", "en"] as const).map((locale) => ({ quizId, locale })),
+    ),
+  )("$quizId, hard: first letter of the $locale name, once", async ({ quizId, locale }) => {
     const t = newConvex();
-    const code = await openDuel(t, "hard");
-    const letter = countryName(await solution(t, 0), locale).charAt(0);
+    const code = await openDuel(t, "hard", quizId);
+    const letter = answerName(quizId, await solution(t, 0), locale).charAt(0);
     expect(await ask(t, HOST, code, locale)).toEqual({ kind: "letter", letter });
     // Asking again in another language does not reveal a second letter.
     const other = locale === "de" ? "en" : "de";

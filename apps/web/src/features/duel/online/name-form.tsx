@@ -2,7 +2,7 @@
 
 import { Button, Container, Stack, TextField, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { MAX_NAME_LENGTH } from "./guest-storage";
 import { errorKey, type ErrorKey } from "./online-message";
 
@@ -13,10 +13,13 @@ export interface NameFormProps {
   readonly initialName: string;
   /** Runs with the trimmed name; a rejection is shown as a message. */
   readonly onSubmit: (name: string) => Promise<void>;
+  /** What the duel is about, above the name field. */
+  readonly children?: ReactNode;
 }
 
 /** Asks for the player's name before creating or joining a duel. */
-export function NameForm({ title, text, submitLabel, initialName, onSubmit }: NameFormProps) {
+export function NameForm(props: NameFormProps) {
+  const { title, text, submitLabel, initialName, onSubmit, children } = props;
   const t = useTranslations("Online");
   const [name, setName] = useState(initialName);
   const [busy, setBusy] = useState(false);
@@ -45,6 +48,7 @@ export function NameForm({ title, text, submitLabel, initialName, onSubmit }: Na
           {title}
         </Typography>
         <Typography>{text}</Typography>
+        {children}
         <TextField
           label={t("name")}
           value={name}

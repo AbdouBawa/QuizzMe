@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { DUEL_CONFIG, DUEL_DIFFICULTIES, DUEL_PRESETS } from "@quizzme/quiz-core";
+import { mapQuiz, mapShapeKey, mapShapeRef } from "@quizzme/quiz-map";
 import { api } from "../convex/_generated/api";
 import { duelQuestions } from "../convex/registry";
+import type { QuizId } from "../convex/validators";
 import {
   GUEST,
   HOST,
+  ONLINE_QUIZZES,
   STRANGER,
   advance,
   newConvex,
@@ -56,10 +59,33 @@ function leaves(value: unknown, path = ""): Leaf[] {
   return [{ path, value, isKey: false }];
 }
 
+const CASES = ONLINE_QUIZZES.flatMap((quizId) =>
+  DUEL_DIFFICULTIES.map((difficulty) => ({ quizId, difficulty })),
+);
+
+/** A choice question lists the solution among its options. */
+const IN_OPTIONS = /^\.round\.question\.options\[\d+\]$/;
+/** Where the solution's id may appear. Capitals ask about a country, so it is in the question. */
+const ALLOWED_PATHS: Readonly<Record<QuizId, RegExp>> = {
+  flags: IN_OPTIONS,
+  map: IN_OPTIONS,
+  capitals: /^\.round\.question\.(?:options\[\d+\]|prompt\.countryId)$/,
+};
+/** Exactly what the prompt of a quiz looks like for a client. */
+const wirePrompt = (quizId: QuizId, itemId: string): unknown =>
+  ({
+    flags: { kind: "flag-asset", asset: expect.stringMatching(/^[A-Za-z0-9_-]{12}$/) as unknown },
+    map: { kind: "map-shape", shape: expect.stringMatching(/^\d{3}$/) as unknown },
+    capitals: { kind: "capital", countryId: itemId },
+  })[quizId];
+
+/** The player's own choice, shown back after a reload. Its value is still compared below. */
+const OWN_ANSWER = ".myAnswer.itemId";
+
 /** Asserts that a view of a not yet closed round reveals nothing about the solution. */
-function expectNoLeak(view: unknown, solutionId: string): void {
+function expectNoLeak(view: unknown, solutionId: string, quizId: QuizId): void {
   const all = leaves(view);
-  const keys = all.filter((leaf) => leaf.isKey);
+  const keys = all.filter((leaf) => leaf.isKey && leaf.path !== OWN_ANSWER);
   expect(keys.filter((leaf) => SECRET_KEYS.has(String(leaf.value)))).toEqual([]);
   const hits = all.filter(
     (leaf) =>
@@ -67,24 +93,32 @@ function expectNoLeak(view: unknown, solutionId: string): void {
       typeof leaf.value === "string" &&
       leaf.value.toLowerCase() === solutionId.toLowerCase(),
   );
-  // A choice question lists the solution among its options; that is the only allowed place.
-  for (const hit of hits) expect(hit.path).toMatch(/^\.round\.question\.options\[\d+\]$/);
+  for (const hit of hits) expect(hit.path).toMatch(ALLOWED_PATHS[quizId]);
 }
 
-async function viewOf(t: TestConvex, who: string, inviteCode: string): Promise<unknown> {
-  return await t.query(api.duels.view, { token: who, inviteCode });
+/** Everything a client can ask about its duel. The web app uses `online.state`. */
+async function viewsOf(t: TestConvex, who: string, inviteCode: string): Promise<unknown[]> {
+  const args = { token: who, inviteCode };
+  return [await t.query(api.duels.view, args), await t.query(api.online.state, args)];
 }
 
 describe("no solution before the round closes", () => {
-  test.each(DUEL_DIFFICULTIES)(
-    "%s: every round, both players, before and after one answer",
-    async (difficulty) => {
+  test.each(CASES)(
+    "$quizId, $difficulty: every round, both players, before and after one answer",
+    async ({ quizId, difficulty }) => {
       const t = newConvex();
-      const inviteCode = await openDuel(t, difficulty);
+      const inviteCode = await openDuel(t, difficulty, quizId);
+      const check = async (solutionId: string) => {
+        for (const who of [HOST, GUEST]) {
+          for (const view of await viewsOf(t, who, inviteCode)) {
+            expectNoLeak(view, solutionId, quizId);
+          }
+        }
+      };
       const preset = DUEL_PRESETS[difficulty].answerModes;
       for (let index = 0; index < 10; index++) {
         const solutionId = await solution(t, index);
-        for (const who of [HOST, GUEST]) expectNoLeak(await viewOf(t, who, inviteCode), solutionId);
+        await check(solutionId);
         const view = await t.query(api.duels.view, { token: HOST, inviteCode });
         const question = view?.role === "member" ? view.round?.question : null;
         if (question == null) throw new Error("question missing");
@@ -92,9 +126,7 @@ describe("no solution before the round closes", () => {
         if (question.mode.kind === "choice") {
           expect(question.options).toHaveLength(question.mode.optionCount);
         }
-        // The prompt is exactly the opaque asset id, never the country code.
-        expect(Object.keys(question.prompt).toSorted()).toEqual(["asset", "kind"]);
-        expect(question.prompt.asset).toMatch(/^[A-Za-z0-9_-]{12}$/);
+        expect(question.prompt).toEqual(wirePrompt(quizId, solutionId));
         if (question.mode.kind === "type") expect(question.options).toBeNull();
         const answer = await wrongAnswer(t, inviteCode, index);
         await t.mutation(api.duels.submitAnswer, {
@@ -103,7 +135,7 @@ describe("no solution before the round closes", () => {
           roundIndex: index,
           answer,
         });
-        for (const who of [HOST, GUEST]) expectNoLeak(await viewOf(t, who, inviteCode), solutionId);
+        await check(solutionId);
         await advance(t, 15_000);
         await advance(t, 3_000);
       }
@@ -115,9 +147,18 @@ describe("no solution before the round closes", () => {
     const inviteCode = await openDuel(t);
     const solutionId = await solution(t, 0);
     await advance(t, 15_000);
-    expect(await viewOf(t, GUEST, inviteCode)).toMatchObject({
+    expect(await t.query(api.duels.view, { token: GUEST, inviteCode })).toMatchObject({
       round: { index: 0, status: "closed", result: { solutionItemId: solutionId } },
     });
+  });
+});
+
+describe("map questions", () => {
+  test("no country is sent by name, not even one without an ISO number", () => {
+    const refs = mapQuiz.items.map((country) => mapShapeRef(country.id));
+    for (const ref of refs) expect(ref).toMatch(/^\d{3}$/);
+    expect(new Set(refs).size).toBe(refs.length);
+    expect(mapShapeKey("XK")).toBe("Kosovo");
   });
 });
 
@@ -132,9 +173,11 @@ describe("identity", () => {
     await expect(submit(STRANGER)).rejects.toThrow("not-a-member");
     await expect(submit(token("x"))).rejects.toThrow("unknown-player");
     await expect(submit("short")).rejects.toThrow("invalid-token");
-    expect(await viewOf(t, STRANGER, inviteCode)).toEqual({
+    expect(await t.query(api.duels.view, { token: STRANGER, inviteCode })).toEqual({
       role: "visitor",
       phase: "round-open",
+      quizId: "flags",
+      difficulty: "medium",
       hostName: "Ada",
       joinable: false,
     });
@@ -178,10 +221,10 @@ describe("answer checks", () => {
 });
 
 describe("Israel (IL) is not in the pool (user decision)", () => {
-  test.each(DUEL_DIFFICULTIES)("%s: the duel never asks or offers IL", (difficulty) => {
+  test.each(CASES)("$quizId, $difficulty: never asked or offered", ({ quizId, difficulty }) => {
     for (let seed = 0; seed < 25; seed++) {
       const questions = duelQuestions({
-        quizId: "flags",
+        quizId,
         seed,
         config: DUEL_CONFIG,
         settings: DUEL_PRESETS[difficulty],

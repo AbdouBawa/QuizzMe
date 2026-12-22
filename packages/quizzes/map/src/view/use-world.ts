@@ -1,21 +1,30 @@
 import { useEffect, useState } from "react";
 import { loadWorld, type MapShape } from "./world-geometry";
 
-/** The projected world shapes, or null while loading (or if loading failed). */
+/** Pause before the next try after a failed download. */
+const RETRY_MS = 1_500;
+
+/** The projected world shapes, or null until they are loaded. A failed download is retried. */
 export function useWorld(): readonly MapShape[] | null {
   const [shapes, setShapes] = useState<readonly MapShape[] | null>(null);
   useEffect(() => {
     let active = true;
-    loadWorld().then(
-      (loaded) => {
-        if (active) setShapes(loaded);
-      },
-      (error: unknown) => {
-        console.error(error);
-      },
-    );
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const load = () => {
+      loadWorld().then(
+        (loaded) => {
+          if (active) setShapes(loaded);
+        },
+        (error: unknown) => {
+          console.error(error);
+          if (active) timer = setTimeout(load, RETRY_MS);
+        },
+      );
+    };
+    load();
     return () => {
       active = false;
+      clearTimeout(timer);
     };
   }, []);
   return shapes;

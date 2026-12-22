@@ -3,21 +3,21 @@
 Das Convex-Backend: Schema, Queries, Mutations und Scheduler in `convex/`, Tests mit `convex-test` in `tests/`; `convex/_generated` wird committet.
 
 - **Exportiert:** die erzeugte Convex-`api` aus `convex/_generated` (nur für `apps/web/src/convex`)
-- **Hängt ab von:** `@quizzme/quiz-core`, `@quizzme/quiz-flags` (Logik-Einstieg), `@quizzme/config`; in Tests `@quizzme/geo-data`
+- **Hängt ab von:** `@quizzme/quiz-core`, `@quizzme/quiz-flags`, `@quizzme/quiz-map`, `@quizzme/quiz-capitals` (Logik-Einstiege), `@quizzme/config`; in Tests `@quizzme/geo-data`
 
 ## Öffentliche Funktionen
 
-Jede Funktion bekommt den Gast-Token (`token`, ADR-0014) und prüft zuerst mit `requirePlayer`, wer aufruft.
+Jede Funktion bekommt den Gast-Token (`token`, ADR-0014) und prüft zuerst mit `requirePlayer`, wer aufruft. Ausnahme: `online.state` zeigt die Einladungs-Vorschau auch Gästen, die noch keinen Namen haben (ADR-0019).
 
-| Funktion             | Argumente                                                               | Ergebnis                                                                                                                                                                          |
-| -------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `players.ensure`     | `token`, `name`                                                         | `{ name }`; legt den Gast an oder benennt ihn um                                                                                                                                  |
-| `duels.create`       | `token`, `quizId: "flags"`, `difficulty?: "easy" \| "medium" \| "hard"` | `{ inviteCode }` (6 Zeichen)                                                                                                                                                      |
-| `duels.join`         | `token`, `inviteCode`                                                   | `null`; erneutes Beitreten ändert nichts, ein Dritter bekommt `duel-full`                                                                                                         |
-| `duels.start`        | `token`, `inviteCode`                                                   | `null`; nur der Gastgeber, nur mit Gegner                                                                                                                                         |
-| `duels.submitAnswer` | `token`, `inviteCode`, `roundIndex`, `answer`                           | `{ accepted: true }`; sonst Fehler `not-open`, `late`, `duplicate`, `invalid-answer`, `not-a-member`                                                                              |
-| `duels.requestHint`  | `token`, `inviteCode`, `roundIndex`, `locale`                           | `Hint`; ein zweiter Aufruf in derselben Runde liefert denselben Joker, sonst Fehler `not-open`, `late`, `answered`, `no-hints-left` (zwei pro Duell), `not-a-member`              |
-| `duels.view`         | `token`, `inviteCode`                                                   | Live-Ansicht (`role: "member"`) oder Vorschau (`role: "visitor"`), `null` ohne Duell; mit `myHint`, `myHintsLeft`, `opponentHintUsed`; `hintBonus` pro Spieler ist bis zum Ende 0 |
+| Funktion             | Argumente                                                                                      | Ergebnis                                                                                                                                                                                                      |
+| -------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `players.ensure`     | `token`, `name`                                                                                | `{ name }`; legt den Gast an oder benennt ihn um                                                                                                                                                              |
+| `duels.create`       | `token`, `quizId: "flags" \| "map" \| "capitals"`, `difficulty?: "easy" \| "medium" \| "hard"` | `{ inviteCode }` (6 Zeichen)                                                                                                                                                                                  |
+| `duels.join`         | `token`, `inviteCode`                                                                          | `null`; erneutes Beitreten ändert nichts, ein Dritter bekommt `duel-full`                                                                                                                                     |
+| `duels.start`        | `token`, `inviteCode`                                                                          | `null`; nur der Gastgeber, nur mit Gegner                                                                                                                                                                     |
+| `duels.submitAnswer` | `token`, `inviteCode`, `roundIndex`, `answer`                                                  | `{ accepted: true }`; sonst Fehler `not-open`, `late`, `duplicate`, `invalid-answer`, `not-a-member`                                                                                                          |
+| `duels.requestHint`  | `token`, `inviteCode`, `roundIndex`, `locale`                                                  | `Hint`; ein zweiter Aufruf in derselben Runde liefert denselben Joker, sonst Fehler `not-open`, `late`, `answered`, `no-hints-left` (zwei pro Duell), `not-a-member`                                          |
+| `duels.view`         | `token`, `inviteCode`                                                                          | Live-Ansicht (`role: "member"`) oder Vorschau (`role: "visitor"`, mit Quiz und Schwierigkeit), `null` ohne Duell; mit `myHint`, `myHintsLeft`, `opponentHintUsed`; `hintBonus` pro Spieler ist bis zum Ende 0 |
 
 Für die Web-App (T7):
 
@@ -31,7 +31,7 @@ Für die Web-App (T7):
 
 - `duels.ts`: die öffentlichen Duell-Funktionen, dünn. Logik in `lobby.ts`, `play.ts`, `view.ts`.
 - `rounds.ts`: interne Funktionen `open` und `close` für den Scheduler. Beide tun nichts, wenn die Runde schon weiter ist.
-- `registry.ts`: baut die Fragen eines Duells aus dem Seed neu und macht aus dem Flaggen-Prompt den `WirePrompt` mit Asset-ID (ADR-0015).
+- `registry.ts`: baut die Fragen eines Duells aus dem Seed neu und macht aus dem Prompt des Quiz den `WirePrompt` für den Client (ADR-0015, ADR-0019).
 - `assets.ts`: erzeugt von `scripts/flag-assets.mjs`, nicht von Hand ändern.
 - `guest.ts`, `players.ts`, `validators.ts`: Gast-Token, Spieler, Eingabeprüfung.
 

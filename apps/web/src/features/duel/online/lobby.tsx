@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { MemberState } from "@/convex/duel-client";
 import { Link } from "@/i18n/navigation";
+import { DuelInfo } from "./duel-info";
 import { errorKey, type ErrorKey } from "./online-message";
 
 /** The link to share. Without a language, so the friend gets the page in their own. */
@@ -59,7 +60,6 @@ export interface LobbyProps {
 /** Before the duel: share the link, wait for the opponent, then the host starts. */
 export function Lobby({ duel, inviteCode, onStart }: LobbyProps) {
   const t = useTranslations("Online");
-  const levels = useTranslations("Levels");
   const [error, setError] = useState<ErrorKey | null>(null);
   const { opponent, isHost } = duel;
   const status = opponent === null ? t("waiting") : t("opponentHere", { name: opponent.name });
@@ -69,7 +69,7 @@ export function Lobby({ duel, inviteCode, onStart }: LobbyProps) {
         <Typography variant="h2" component="h1" color="primary" sx={{ fontSize: "2rem" }}>
           {t("lobbyTitle")}
         </Typography>
-        <Typography>{t("lobbyLevel", { level: levels(duel.difficulty) })}</Typography>
+        <DuelInfo quizId={duel.quizId} difficulty={duel.difficulty} />
         {isHost && opponent === null ? <ShareLink inviteCode={inviteCode} /> : null}
         <Typography component="output" sx={{ fontWeight: 700 }}>
           {status}

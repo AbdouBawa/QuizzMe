@@ -28,8 +28,8 @@ Nutzerauftrag vom 2026-12-22: Platzhalter-Tabelle `examples` und Beispiel-Query 
 ## T6c Joker ✅
 Nutzeridee vom 2026-12-22, zuerst als Hinweis-Knopf mit halben Punkten gebaut, am selben Tag nach Rückmeldung umgebaut. Zwei Joker pro Duell (Vorgabe des Nutzers). Ein Joker kostet 200 Punkte bei richtiger Antwort, jeder gesparte bringt am Ende 100 (Nutzerwunsch vom 2026-12-22, Werte von der KI, ADR-0018). Leicht und Mittel: 50:50, die Hälfte der Antworten fällt weg. Schwer: der Anfangsbuchstabe steht am Eingabefeld. Der Knopf liegt direkt unter den Antworten und zeigt, wie viele Joker übrig sind; „Aufgeben“ sitzt klein oben rechts. Beide Spieler sehen, wer einen Joker gespielt hat (auch der Bot). Logik in `quiz-core/src/hint`, online prüft der Server (`duels.requestHint`, Tabelle `hints`).
 
-## T7 Echtzeit-Duell ✅ (nur Flaggen; offen: Teilen-Menü, Name und Bild in der Link-Vorschau, Revanche)
-Duell-Zustandsautomat in `packages/quiz-core/src/duel`, Convex-Funktionen in `packages/backend/convex` (Mutations mit Serverzeit, Scheduler schließt Runden zur Deadline, Live-Query nur mit `PublicQuestion`, Lösung erst nach Ende der Runde), Gast-Token statt Convex Auth (ADR-0014), Tests mit `convex-test`, Einladungslink `/d/[code]` mit Open-Graph-Vorschau. Kein Deploy.
+## T7 Echtzeit-Duell ✅ (offen: Teilen-Menü, Name und Bild in der Link-Vorschau, Revanche)
+Duell-Zustandsautomat in `packages/quiz-core/src/duel`, Convex-Funktionen in `packages/backend/convex` (Mutations mit Serverzeit, Scheduler schließt Runden zur Deadline, Live-Query nur mit `PublicQuestion`, Lösung erst nach Ende der Runde), Gast-Token statt Convex Auth (ADR-0014), Tests mit `convex-test`, Einladungslink `/d/[code]` mit Open-Graph-Vorschau. Flaggen, Karte und Hauptstädte (Nutzerwunsch vom 2026-12-22, ADR-0019).
 
 ## T8 Karten-Quiz ✅
 `packages/quizzes/map` mit `world-atlas` + `d3-geo`, markiertes Land, Namen eintippen.

@@ -19,7 +19,7 @@ export type DuelQuery =
   | { readonly status: "error"; readonly error: Error }
   | { readonly status: "ready"; readonly duel: DuelState | null };
 
-/** Live state of a duel. The guest must exist on the server (`ensurePlayer`) before this runs. */
+/** Live state of a duel. A guest the server does not know yet gets the join preview. */
 export function useDuelState(token: string, inviteCode: string): DuelQuery {
   const result = useQueryResult({ query: api.online.state, args: { token, inviteCode } });
   if (result.status === "pending") return { status: "loading" };

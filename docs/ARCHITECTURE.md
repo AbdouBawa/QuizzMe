@@ -144,7 +144,7 @@ Spieler B ─┘   useMutation          │ Mutations: anlegen, beitreten, antwo
                                     └─────────────────────────────────────────────┘
 ```
 
-1. **Anlegen:** A ruft die Mutation `duels.create` auf. Der Server baut mit `quiz-core` alle Fragen des Duells (mit Lösung), speichert sie und gibt einen Code zurück (`/d/K7P2`).
+1. **Anlegen:** A ruft die Mutation `duels.create` auf. Der Server baut mit `quiz-core` alle Fragen des Duells aus einem geheimen Startwert (Seed), speichert Startwert und Lösung je Runde und gibt einen Code zurück (`/d/K7P2`).
 2. **Beitreten:** B öffnet den Link und ruft `duels.join` auf. Sind beide da, setzt der Server Startzeit und Deadline der ersten Runde (`Date.now()` in einer Mutation ist die Serverzeit) und plant mit `ctx.scheduler.runAt(deadline, internal.rounds.close, …)` das Ende.
 3. **Live-Ansicht:** Beide Clients hängen an einer Query `duels.view`. Sie gibt nur `PublicQuestion` zurück und aktualisiert sich bei jeder Änderung von selbst. Es gibt kein Polling und keinen eigenen Realtime-Kanal.
 4. **Antworten:** `duels.answer` prüft mit `check`, misst die Zeit mit der Serveruhr und vergibt 500 Punkte plus bis zu 500 Zeitbonus (mit Joker 200 weniger). Antworten nach der Deadline zählen nicht.
@@ -230,7 +230,7 @@ Mit `npm view` geprüft am 2026-12-21.
 
 - `quiz-core`, `geo-data` und `quizzes/*/src/logic` importieren kein React, kein MUI, kein Next, kein Convex und keine Browser-Globals.
 - Die Pfeile oben sind die einzigen erlaubten Paketabhängigkeiten. Ein Paket importiert ein anderes nur über dessen Namen (`@quizzme/…`), nie über relative Pfade nach `../../packages`.
-- `packages/backend` importiert nur Logik-Einstiege (`@quizzme/quiz-flags`, nie `/view`).
+- `packages/backend` importiert nur Logik-Einstiege (z. B. `@quizzme/quiz-flags`, nie `/view`).
 - Die Web-App spricht Convex nur über die erzeugte `api` und den Provider in `apps/web/src/convex/` an.
 - `@mui/*` nur in `packages/ui` (und der MUI-Integration im Root-Layout von `apps/web`). Features nutzen die Bausteine aus `@quizzme/ui`.
 - Farben nur aus dem Theme: keine Hex-Farben außerhalb von `packages/ui/src/theme/`.

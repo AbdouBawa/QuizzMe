@@ -3,7 +3,7 @@
 import { PLAYERS_PER_DUEL, type Answer, type Level } from "@quizzme/quiz-core";
 import type { Doc, Id } from "./_generated/dataModel";
 import { query, type QueryCtx } from "./_generated/server";
-import { requirePlayer } from "./guest";
+import { findPlayer } from "./guest";
 import { findDuel, isMember } from "./lobby";
 import { duelQuestions } from "./registry";
 import { findRound } from "./rounds";
@@ -131,13 +131,17 @@ async function memberState(
   };
 }
 
-/** Live state of a duel: members see their duel, everyone else only a join preview. */
+/**
+ * Live state of a duel: members see their duel, everyone else only a join preview. The preview
+ * also works before the visitor has a name, so they know what they are joining.
+ */
 export const state = query({
   args: { token: tokenValidator, inviteCode: codeValidator },
   handler: async (ctx, { token, inviteCode }): Promise<MemberState | VisitorView | null> => {
-    const player = await requirePlayer(ctx, token);
+    const player = await findPlayer(ctx, token);
     const duel = await findDuel(ctx, inviteCode);
     if (duel === null) return null;
+    if (player === null) return await visitorView(ctx, duel);
     const { _id: playerId } = player;
     return isMember(duel, playerId)
       ? await memberState(ctx, duel, player)
