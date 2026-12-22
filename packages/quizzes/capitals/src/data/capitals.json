@@ -134,7 +134,7 @@
       "de": ["Dhaka"],
       "en": ["Dhaka"],
       "fr": ["Dacca"],
-      "ar": ["دكا"]
+      "ar": ["دكا", "داكا"]
     },
     "aliases": ["Dakka"],
     "latlng": [23.81, 90.41]
@@ -774,7 +774,7 @@
       "de": ["Neu-Delhi"],
       "en": ["New Delhi"],
       "fr": ["New Delhi"],
-      "ar": ["نيودلهي"]
+      "ar": ["نيودلهي", "دلهي"]
     },
     "aliases": [],
     "latlng": [28.61, 77.21]
@@ -1404,7 +1404,7 @@
       "de": ["Ostjerusalem"],
       "en": ["East Jerusalem"],
       "fr": ["Jérusalem-Est"],
-      "ar": ["القدس الشرقية", "القدس"]
+      "ar": ["القدس الشرقية", "القدس", "رام الله"]
     },
     "aliases": ["Ramallah"],
     "latlng": [31.78, 35.24]

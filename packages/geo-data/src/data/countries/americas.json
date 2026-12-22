@@ -5,7 +5,7 @@
   { "id": "BO", "level": "medium", "aliases": {} },
   { "id": "BR", "level": "easy", "aliases": {} },
   { "id": "BS", "level": "medium", "aliases": { "ar": ["البهاما", "الباهاماس"] } },
-  { "id": "BZ", "level": "hard", "aliases": {} },
+  { "id": "BZ", "level": "hard", "aliases": { "ar": ["بيليز"] } },
   { "id": "CA", "level": "easy", "aliases": {} },
   { "id": "CL", "level": "easy", "aliases": {} },
   { "id": "CO", "level": "easy", "aliases": {} },

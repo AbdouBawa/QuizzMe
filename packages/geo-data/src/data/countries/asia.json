@@ -6,7 +6,7 @@
       "de": ["VAE", "Emirate"],
       "en": ["UAE", "Emirates"],
       "fr": ["EAU", "Émirats"],
-      "ar": ["الإمارات"]
+      "ar": ["الإمارات العربية المتحدة"]
     }
   },
   { "id": "AF", "level": "medium", "aliases": {} },
@@ -65,7 +65,7 @@
     }
   },
   { "id": "QA", "level": "medium", "aliases": {} },
-  { "id": "SA", "level": "easy", "aliases": { "ar": ["السعودية"] } },
+  { "id": "SA", "level": "easy", "aliases": { "ar": ["المملكة العربية السعودية"] } },
   { "id": "SG", "level": "medium", "aliases": {} },
   { "id": "SY", "level": "medium", "aliases": {} },
   { "id": "TH", "level": "easy", "aliases": { "ar": ["تايلند"] } },
@@ -76,15 +76,14 @@
     "aliases": {
       "de": ["Osttimor"],
       "en": ["East Timor"],
-      "fr": ["Timor-Leste"],
-      "ar": ["تيمور الشرقية"]
+      "fr": ["Timor-Leste"]
     }
   },
   { "id": "TM", "level": "hard", "aliases": {} },
   {
     "id": "TR",
     "level": "easy",
-    "aliases": { "de": ["Türkiye"], "en": ["Turkey"], "fr": ["Türkiye"], "ar": ["تركيا"] }
+    "aliases": { "de": ["Türkiye"], "en": ["Turkey"], "fr": ["Türkiye"] }
   },
   {
     "id": "TW",

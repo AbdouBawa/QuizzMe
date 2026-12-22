@@ -86,23 +86,43 @@ function rank(candidate: IndexedName, key: string): number | null {
   return damerauLevenshtein(key, prefix, tolerance) <= tolerance ? 3 : null;
 }
 
+/** The typed text, then without an article the name may not have: "البيرو" for "بيرو". */
+function inputKeys(input: string): string[] {
+  const keys = [normalize(input), normalize(withoutArabicArticle(input))];
+  return [...new Set(keys)].filter((key) => key !== "");
+}
+
+/** How well a name fits any of the keys; the text as typed wins over the one without article. */
+function bestRank(candidate: IndexedName, keys: readonly string[]): number | null {
+  const ranks = keys.flatMap((key, index) => {
+    const score = rank(candidate, key);
+    return score === null ? [] : [score + index / 2];
+  });
+  return ranks.length > 0 ? Math.min(...ranks) : null;
+}
+
 /** Builds an index over the given entries. Exact matches win; typos only if unambiguous. */
 export function createNameIndex(entries: readonly NameEntry[]): NameIndex {
   const names = buildNames(entries);
   return {
     match(input) {
-      const key = normalize(input);
-      if (key === "") return null;
-      const exact = new Set(names.filter((n) => n.key === key).map((n) => n.id));
-      if (exact.size > 0) return exact.size === 1 ? ([...exact][0] ?? null) : null;
-      return bestFuzzyId(names, key);
+      const keys = inputKeys(input);
+      for (const key of keys) {
+        const exact = new Set(names.filter((n) => n.key === key).map((n) => n.id));
+        if (exact.size > 0) return exact.size === 1 ? ([...exact][0] ?? null) : null;
+      }
+      for (const key of keys) {
+        const id = bestFuzzyId(names, key);
+        if (id !== null) return id;
+      }
+      return null;
     },
     search(input, limit = 8) {
-      const key = normalize(input);
-      if (key === "") return [];
+      const keys = inputKeys(input);
+      if (keys.length === 0) return [];
       const best = new Map<string, { hit: SearchHit; score: number }>();
       for (const candidate of names) {
-        const score = rank(candidate, key);
+        const score = bestRank(candidate, keys);
         const current = best.get(candidate.id);
         if (score === null || (current && current.score <= score)) continue;
         best.set(candidate.id, { hit: { id: candidate.id, name: candidate.name }, score });

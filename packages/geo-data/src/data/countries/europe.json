@@ -16,10 +16,10 @@
       "de": ["Weißrussland"],
       "en": ["Byelorussia"],
       "fr": ["Biélorussie"],
-      "ar": ["روسيا البيضاء"]
+      "ar": ["روسيا البيضاء", "بيلاروسيا"]
     }
   },
-  { "id": "CH", "level": "easy", "aliases": { "ar": ["سويسرا"] } },
+  { "id": "CH", "level": "easy", "aliases": {} },
   { "id": "CY", "level": "medium", "aliases": {} },
   {
     "id": "CZ",
@@ -32,7 +32,7 @@
     }
   },
   { "id": "DE", "level": "easy", "aliases": {} },
-  { "id": "DK", "level": "easy", "aliases": { "ar": ["الدنمارك"] } },
+  { "id": "DK", "level": "easy", "aliases": {} },
   { "id": "EE", "level": "medium", "aliases": {} },
   { "id": "ES", "level": "easy", "aliases": {} },
   { "id": "FI", "level": "easy", "aliases": {} },
@@ -49,7 +49,7 @@
   },
   { "id": "GR", "level": "easy", "aliases": {} },
   { "id": "HR", "level": "medium", "aliases": {} },
-  { "id": "HU", "level": "medium", "aliases": { "ar": ["المجر"] } },
+  { "id": "HU", "level": "medium", "aliases": { "ar": ["هنغاريا"] } },
   { "id": "IE", "level": "easy", "aliases": {} },
   { "id": "IS", "level": "medium", "aliases": {} },
   { "id": "IT", "level": "easy", "aliases": {} },
@@ -59,7 +59,7 @@
   { "id": "LV", "level": "medium", "aliases": {} },
   { "id": "MC", "level": "hard", "aliases": {} },
   { "id": "MD", "level": "hard", "aliases": { "de": ["Moldawien"], "ar": ["مولدافيا"] } },
-  { "id": "ME", "level": "hard", "aliases": {} },
+  { "id": "ME", "level": "hard", "aliases": { "ar": ["مونتينيغرو"] } },
   {
     "id": "MK",
     "level": "hard",

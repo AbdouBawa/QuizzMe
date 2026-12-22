@@ -70,3 +70,20 @@ describe("capitalsQuiz", () => {
     expect(capitalsQuiz.check(choice, { kind: "choice", itemId: "SE" }, "en")).toBe(false);
   });
 });
+
+describe("typed answers in Arabic", () => {
+  test("usual spellings and other names of a capital", () => {
+    const cases = [
+      ["BD", "داكا", true],
+      ["SN", "داكا", false],
+      ["SN", "داكار", true],
+      ["PS", "رام الله", true],
+      ["PS", "القدس", true],
+      ["IN", "دلهي", true],
+    ] as const;
+    for (const [itemId, text, right] of cases) {
+      const answer = { kind: "text", text } as const;
+      expect(capitalsQuiz.check({ ...typed, itemId }, answer, "ar"), text).toBe(right);
+    }
+  });
+});

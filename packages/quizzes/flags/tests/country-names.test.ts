@@ -21,24 +21,6 @@ describe("country names with the real data", () => {
     expect(clashes).toEqual([]);
   });
 
-  test("typed Arabic names count with or without article, hamza and dots", () => {
-    const typed = [
-      ["ألمانيا", "DE"],
-      ["المانيا", "DE"],
-      ["الصين", "CN"],
-      ["صين", "CN"],
-      ["سوريه", "SY"],
-      ["النيجر", "NE"],
-      ["نيجيريا", "NG"],
-      ["عمان", "OM"],
-      ["أمريكا", "US"],
-    ] as const;
-    for (const [text, id] of typed) expect(index.match(text), text).toBe(id);
-    expect(index.search("الم").map((hit) => hit.id)).toEqual(
-      expect.arrayContaining(["DE", "MA", "MX"]),
-    );
-  });
-
   test("every display name and alias resolves to its own country", () => {
     for (const entry of entries) {
       for (const name of entry.names) expect(index.match(name), name).toBe(entry.id);
@@ -77,5 +59,42 @@ describe("country names with the real data", () => {
     expect(index.search("deutsch")[0]?.id).toBe("DE");
     expect(index.search("allem")[0]?.id).toBe("DE");
     expect(index.search("tsch").map((hit) => hit.id)).toContain("TD");
+  });
+});
+
+describe("Arabic country names", () => {
+  test("typed Arabic names count with or without article, hamza and dots", () => {
+    const typed = [
+      ["ألمانيا", "DE"],
+      ["المانيا", "DE"],
+      ["الصين", "CN"],
+      ["صين", "CN"],
+      ["سوريه", "SY"],
+      ["النيجر", "NE"],
+      ["نيجيريا", "NG"],
+      ["عمان", "OM"],
+      ["أمريكا", "US"],
+      // With an article the country does not have.
+      ["البيرو", "PE"],
+      ["الباكستان", "PK"],
+      // Other common names and spellings.
+      ["الكونغو", "CG"],
+      ["الكونغو الديمقراطية", "CD"],
+      ["الإمارات العربية المتحدة", "AE"],
+      ["المملكة العربية السعودية", "SA"],
+      ["بيلاروسيا", "BY"],
+      ["هنغاريا", "HU"],
+      ["سيشيل", "SC"],
+      ["بيليز", "BZ"],
+      ["بينين", "BJ"],
+      ["توجو", "TG"],
+      ["مونتينيغرو", "ME"],
+    ] as const;
+    for (const [text, id] of typed) expect(index.match(text), text).toBe(id);
+    expect(index.search("الم").map((hit) => hit.id)).toEqual(
+      expect.arrayContaining(["DE", "MA", "MX"]),
+    );
+    expect(index.search("المانيا")[0]?.id).toBe("DE");
+    expect(index.search("البير")[0]?.id).toBe("PE");
   });
 });
