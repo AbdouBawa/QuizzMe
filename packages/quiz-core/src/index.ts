@@ -33,13 +33,21 @@ export {
 export { checkAnswer } from "./answer/check";
 export {
   HINTS_PER_DUEL,
+  UNUSED_HINT_BONUS,
   createHint,
   evaluateHintRequest,
+  hintBonus,
   hintsLeft,
   type Hint,
   type HintRequestResult,
 } from "./hint/hint";
-export { CORRECT_POINTS, MAX_TIME_BONUS, scoreAnswer, type ScoreInput } from "./scoring/score";
+export {
+  CORRECT_POINTS,
+  HINT_COST,
+  MAX_TIME_BONUS,
+  scoreAnswer,
+  type ScoreInput,
+} from "./scoring/score";
 export { createSeededRng, randomInt, shuffle, type Rng } from "./ports/rng";
 export { createFixedClock, type Clock } from "./ports/clock";
 export {

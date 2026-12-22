@@ -105,12 +105,17 @@ export function initLocalDuel({
   };
 }
 
-export function botAnswer(plan: BotPlan, limitMs: number): PlayerAnswer {
+/** What the bot answers in a round, already scored. */
+export function botAnswer(state: LocalDuelState, round: number): PlayerAnswer | null {
+  const plan = state.botPlans[round];
+  if (!plan) return null;
+  const { itemId, correct, elapsedMs } = plan;
+  const hintUsed = state.botHints[round] ?? false;
   return {
-    answer: { kind: "choice", itemId: plan.itemId },
-    correct: plan.correct,
-    elapsedMs: plan.elapsedMs,
-    points: scoreAnswer({ correct: plan.correct, elapsedMs: plan.elapsedMs, limitMs }),
+    answer: { kind: "choice", itemId },
+    correct,
+    elapsedMs,
+    points: scoreAnswer({ correct, elapsedMs, limitMs: state.limitMs, hintUsed }),
   };
 }
 
@@ -120,7 +125,7 @@ function advance(state: LocalDuelState, now: number): LocalDuelState {
   const elapsed = now - state.roundStartedAt;
   const plan = state.botPlans[state.round];
   const opponent =
-    state.opponent ?? (plan && elapsed >= plan.elapsedMs ? botAnswer(plan, state.limitMs) : null);
+    state.opponent ?? (plan && elapsed >= plan.elapsedMs ? botAnswer(state, state.round) : null);
   const next = { ...state, now, opponent };
   if (next.me !== null && opponent !== null) {
     // Closed by the later of the two answers, not by the tick that noticed it.
@@ -154,22 +159,23 @@ function answer(state: LocalDuelState, given: Answer, now: number): LocalDuelSta
   const elapsedMs = Math.max(0, now - state.roundStartedAt);
   // Too late: the round closes on this tick without the answer.
   if (elapsedMs >= state.limitMs) return advance(state, now);
-  return advance({ ...state, me: judge(state, question, given, elapsedMs) }, now);
+  const taken = { answer: given, elapsedMs, hintUsed: state.hint !== null };
+  return advance({ ...state, me: judge(state, question, taken) }, now);
 }
 
 /** Checks and scores an answer of the player. */
 export function judge(
   { definition, locale, limitMs }: LocalDuelState,
   question: Question,
-  given: Answer,
-  elapsedMs: number,
+  given: { readonly answer: Answer; readonly elapsedMs: number; readonly hintUsed: boolean },
 ): PlayerAnswer {
-  const correct = definition.check(question, given, locale);
+  const { answer: picked, elapsedMs, hintUsed } = given;
+  const correct = definition.check(question, picked, locale);
   return {
-    answer: given,
+    answer: picked,
     correct,
     elapsedMs,
-    points: scoreAnswer({ correct, elapsedMs, limitMs }),
+    points: scoreAnswer({ correct, elapsedMs, limitMs, hintUsed }),
   };
 }
 

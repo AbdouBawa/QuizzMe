@@ -91,7 +91,8 @@ export async function submitAnswer(
   const correct = question.check(input.answer);
   const { elapsedMs } = verdict;
   const limitMs = duel.config.roundMs;
-  const points = scoreAnswer({ correct, elapsedMs, limitMs });
+  const hintUsed = (await findHint(ctx, roundId, playerId)) !== null;
+  const points = scoreAnswer({ correct, elapsedMs, limitMs, hintUsed });
   await ctx.db.insert("answers", {
     duelId,
     roundId,

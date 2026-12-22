@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
 // Requirements (T6c): the joker takes half of the answers away (or shows the first letter), works
-// once per question and twice per duel, and the player sees that it was played.
+// once per question and twice per duel, and the player sees that it was played and what
+// it costs (200 points on a correct answer; a saved one brings 100).
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { LocalDuelPage } from "@/features/duel/local/local-duel-page";
+import { AnswerPanel } from "@/features/duel/question/answer-panel";
 import { ScoreHeader } from "@/features/duel/question/score-header";
+import { getQuizEntry } from "@/quiz/registry";
 import { renderGerman } from "./dom-helpers";
 
 vi.mock("@/i18n/navigation", () => ({
@@ -19,6 +22,7 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
+const PICKED = { kind: "choice", itemId: "NO" } as const;
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const disabled = () => document.querySelectorAll('button[data-look="removed"]:disabled');
 
@@ -44,18 +48,36 @@ describe("hint button", () => {
     expect(screen.getAllByText(/^Beginnt mit \p{Lu}$/u)).toHaveLength(2);
   });
 
-  test.each([true, false])("the result shows how the points came about (joker: %s)", (joker) => {
+  test("says what it costs and what saving it brings, before and after using it", () => {
     renderGerman(<LocalDuelPage />);
     fireEvent.click(button("Gegen Bot spielen"));
-    expect(screen.getByText("Ein Joker kostet keine Punkte")).toBeTruthy();
-    if (joker) fireEvent.click(button(/^Joker 50:50/));
-    const open = document.querySelector('button[data-look="idle"]');
-    if (open) fireEvent.click(open);
-    const right = screen.queryByText("Richtig!") !== null;
-    const speed = right ? [String.raw`500 \+ \d+ Tempo`] : [];
-    const expected = [...speed, ...(joker ? ["Joker −0"] : [])].join(" · ");
-    const verdict = screen.getByText(right ? "Richtig!" : "Leider falsch.");
-    expect(verdict.nextElementSibling?.textContent).toMatch(new RegExp(`^${expected}$`));
+    expect(screen.getByText("Kostet 200 Punkte. Aufgehoben bringt er 100.")).toBeTruthy();
+    fireEvent.click(button(/^Joker 50:50/));
+    expect(screen.getByText("Joker −200")).toBeTruthy();
+  });
+
+  test.each([
+    { points: 680, hintUsed: true, parts: "500 + 380 Tempo · Joker −200" },
+    { points: 880, hintUsed: false, parts: "500 + 380 Tempo" },
+    { points: 0, hintUsed: true, parts: "" },
+  ])("the result shows how $points points came about", ({ points, hintUsed, parts }) => {
+    const correct = points > 0;
+    const result = { answer: PICKED, correct, elapsedMs: 3_600, points };
+    renderGerman(
+      <AnswerPanel
+        entry={getQuizEntry("flags")}
+        own={{ kind: "judged", result, solutionId: "NO" }}
+        reveal={null}
+        opponentName="Mia"
+        hintUsed={hintUsed}
+        isLast={false}
+        revealMs={3_000}
+        onNext={vi.fn()}
+      />,
+    );
+    const verdict = screen.getByText(correct ? "Richtig!" : "Leider falsch.");
+    expect(verdict.nextElementSibling?.textContent).toBe(parts);
+    expect(screen.getByText(`+${String(points)}`)).toBeTruthy();
   });
 
   test("the opponent's hint is shown on their card only", () => {

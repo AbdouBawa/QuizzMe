@@ -1,7 +1,7 @@
 // Requirements (T6c, changed on 2026-12-22): the hint is a joker, two per player and duel and no
 // cost in points. Easy and medium lose half of the answers (50:50), hard shows the first letter.
 import { describe, expect, test } from "vitest";
-import { createHint, evaluateHintRequest, hintsLeft } from "../src/hint/hint";
+import { createHint, evaluateHintRequest, hintBonus, hintsLeft } from "../src/hint/hint";
 import { buildQuestions } from "../src/questions/build-questions";
 import { createSeededRng } from "../src/ports/rng";
 import { CONFIG, makeItems, tokenPrompt } from "./fixtures";
@@ -37,6 +37,8 @@ describe("createHint", () => {
 
 test("two hints per duel, never fewer than none left", () => {
   expect([0, 1, 2, 3].map((used) => hintsLeft(used))).toEqual([2, 1, 0, 0]);
+  // Every hint that was saved is worth 100 points at the end.
+  expect([0, 1, 2, 3].map((used) => hintBonus(used))).toEqual([200, 100, 0, 0]);
 });
 
 describe("evaluateHintRequest", () => {

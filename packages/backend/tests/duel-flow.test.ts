@@ -115,8 +115,8 @@ describe("a full duel", () => {
     expect(end).toMatchObject({
       phase: "finished",
       outcome: "lost",
-      me: { score: 0 },
-      opponent: { score: 9_500 },
+      me: { score: 0, hintBonus: 200 },
+      opponent: { score: 9_500, hintBonus: 200 },
     });
     expect(await t.query(api.duels.view, { token: HOST, inviteCode })).toMatchObject({
       outcome: "won",

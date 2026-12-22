@@ -103,7 +103,7 @@ describe("lobby", () => {
     expect(screen.getByRole("button", { name: "Kopiert!" })).toBeDefined();
     expect(startButton().disabled).toBe(true);
 
-    show({ ...LOBBY, opponent: { name: "Ben", score: 0 } });
+    show({ ...LOBBY, opponent: { name: "Ben", score: 0, hintBonus: 0 } });
     expect(screen.getByText("Ben ist da!")).toBeDefined();
     fireEvent.click(startButton());
     expect(actions.start).toHaveBeenCalledWith({ token: TOKEN, inviteCode: CODE });
@@ -112,7 +112,7 @@ describe("lobby", () => {
 
 describe("waiting as a guest", () => {
   test("there is a way out of the lobby", async () => {
-    show({ ...LOBBY, isHost: false, opponent: { name: "Ben", score: 0 } });
+    show({ ...LOBBY, isHost: false, opponent: { name: "Ben", score: 0, hintBonus: 0 } });
     await openLink();
     expect(screen.getByRole("link", { name: "Zum Start" }).getAttribute("href")).toBe("/");
   });

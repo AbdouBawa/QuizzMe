@@ -1,5 +1,5 @@
-// Requirements (T6c, changed on 2026-12-22): one hint per question, two per duel, no cost in
-// points; it survives a reload and cannot be used twice. The bot has two as well.
+// Requirements (T6c, changed on 2026-12-22): one hint per question, two per duel. A hint costs
+// 200 points on a correct answer and every saved one brings 100 at the end; it survives a reload and cannot be used twice. The bot has two as well.
 import { DUEL_CONFIG, HINTS_PER_DUEL, scoreAnswer, type DuelDifficulty } from "@quizzme/quiz-core";
 import { describe, expect, test } from "vitest";
 import {
@@ -56,11 +56,23 @@ describe("the player's hint", () => {
     expect(state.hint).toBeNull();
   });
 
-  test("costs no points", () => {
+  test("costs 200 points on a correct answer, also after a reload", () => {
     const state = newLocalDuel(gameOf("medium"), "de");
     const solution = state.questions[0]?.itemId ?? "";
     const full = answerAt(state, solution, 3_000).me?.points;
-    expect(answerAt(hintAt(state), solution, 3_000).me?.points).toBe(full);
+    const answered = answerAt(hintAt(state), solution, 3_000);
+    expect(answered.me?.points).toBe((full ?? 0) - 200);
+    const closed = localDuelReducer(answered, { type: "tick", now: START + LIMIT });
+    for (const [saved, ms] of [
+      [answered, 3_000],
+      [closed, closed.revealStartedAt - START],
+    ] as const) {
+      const storage = memoryStorage();
+      saveGame(storage, gameOf("medium"), saved);
+      const resumed = resumeGame(storage, "de", START + ms)?.initial;
+      expect(resumed?.me).toEqual(answered.me);
+      expect(resumed?.results).toEqual(saved.results);
+    }
   });
 
   test("two per duel, also after a reload", () => {
@@ -160,7 +172,7 @@ describe("the bot's hint", () => {
     expect(Math.max(...easy)).toBe(HINTS_PER_DUEL);
   });
 
-  test("shows up halfway to its answer and costs it no points", () => {
+  test("shows up halfway to its answer and costs it points like everybody else", () => {
     let seed = 0;
     while (!isRightWithHint(newLocalDuel(gameOf("easy", seed), "de"))) seed++;
     const state = newLocalDuel(gameOf("easy", seed), "de");
@@ -171,7 +183,7 @@ describe("the bot's hint", () => {
     const closed = tick(LIMIT);
     expect(closed.results[0]?.hints.opponent).toBe(true);
     expect(closed.results[0]?.opponent?.points).toBe(
-      scoreAnswer({ correct: true, elapsedMs: elapsed, limitMs: LIMIT }),
+      scoreAnswer({ correct: true, elapsedMs: elapsed, limitMs: LIMIT, hintUsed: true }),
     );
   });
 });

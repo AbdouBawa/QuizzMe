@@ -1,6 +1,6 @@
 "use client";
 
-import { CORRECT_POINTS, type Answer } from "@quizzme/quiz-core";
+import { CORRECT_POINTS, HINT_COST, type Answer } from "@quizzme/quiz-core";
 import { Paper, Stack, Typography } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
 import type { QuizEntry } from "@/quiz/registry";
@@ -41,14 +41,14 @@ function ResultLine(props: { name: string; text: string; result: PlayerAnswer | 
   );
 }
 
-/** "Correct!" and, next to it, how the points came about (a joker takes none away). */
+/** "Correct!" and, next to it, how the points came about, e.g. "500 + 380 speed · Joker −200". */
 function Verdict({ result, hintUsed }: { result: PlayerAnswer; hintUsed: boolean }) {
   const t = useTranslations("Question");
+  const cost = hintUsed ? HINT_COST : 0;
+  const speed = result.points + cost - CORRECT_POINTS;
   const parts = [
-    ...(result.correct
-      ? [t("pointsParts", { base: CORRECT_POINTS, speed: result.points - CORRECT_POINTS })]
-      : []),
-    ...(hintUsed ? [t("hintCost")] : []),
+    t("pointsParts", { base: CORRECT_POINTS, speed }),
+    ...(hintUsed ? [t("hintCost", { cost })] : []),
   ];
   return (
     <Stack
@@ -59,7 +59,7 @@ function Verdict({ result, hintUsed }: { result: PlayerAnswer; hintUsed: boolean
         {result.correct ? t("correct") : t("wrong")}
       </Typography>
       <Typography variant="caption" color="text.secondary">
-        {parts.join(" · ")}
+        {result.correct ? parts.join(" · ") : null}
       </Typography>
     </Stack>
   );

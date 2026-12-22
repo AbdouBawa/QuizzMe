@@ -20,11 +20,11 @@ Feste Begriffe für Doku **und** Code. In Klammern der englische Name im Code.
 | Duell-Schwierigkeit | `DuelDifficulty` (Web: `DifficultyId`) | Die eine Einstellung im Setup: Leicht (4 Antworten), Mittel (6 Antworten), Schwer (nur Tippen). Legt Mix, Antwortart und Stärke des Bots fest (`DUEL_PRESETS`). Nicht verwechseln mit der Schwierigkeit eines Items. |
 | Bot | `planBot` | Lokaler Gegner ohne Netz. Wird mit der Duell-Schwierigkeit genauer und schneller. |
 | Eigene Antwort | `OwnAnswerState` | Was der Spieler vor Rundenende über seine Antwort sieht: gegen den Bot sofort richtig/falsch (`judged`), online nur die gesperrte Auswahl (`locked`). |
-| Joker | `Hint` | Freiwillige Hilfe in einer offenen Frage, höchstens zweimal pro Duell (`HINTS_PER_DUEL`), ohne Punktabzug. Bei Auswahlfragen 50:50 (die Hälfte der Antworten fällt weg), beim Tippen der Anfangsbuchstabe. Im Code heißt er weiter `hint`. |
+| Joker | `Hint` | Freiwillige Hilfe in einer offenen Frage, höchstens zweimal pro Duell (`HINTS_PER_DUEL`). Eine richtige Antwort bringt damit 200 Punkte weniger (`HINT_COST`), jeder gesparte Joker am Ende 100 (`UNUSED_HINT_BONUS`). Bei Auswahlfragen 50:50 (die Hälfte der Antworten fällt weg), beim Tippen der Anfangsbuchstabe. Im Code heißt er weiter `hint`. |
 | Aufgeben | `forfeitedBy` | Ein Spieler beendet das Online-Duell. Er verliert, auch wenn er mehr Punkte hat. |
 | Serverzeit | `clock.now` | Die Uhr des Servers. Sie entscheidet online über Fristen und Punkte, der Browser zeigt die Restzeit nur an. |
 | Runde | `Round` | Eine Frage im Duell: Start, Deadline, Antworten, Punkte. |
-| Punkte | `score` | 500 für richtig plus bis zu 500 Zeitbonus, vom Server berechnet. |
+| Punkte | `score` | 500 für richtig plus bis zu 500 Zeitbonus, mit Joker 200 weniger. Am Ende kommt der Bonus für gesparte Joker dazu (`hintBonus`). Online vom Server berechnet. |
 | Einladungscode | `inviteCode` | Kurzer Code im Link, z. B. `K7P2`. |
 | Gast | `guest` | Spieler ohne Anmeldung, erkannt am Gast-Token. Kann später Konto werden. |
 | Gast-Token | `guestToken` | Geheime Zufallszeichenkette im Browser, die einen Gast ausweist. Der Server speichert nur ihren Hash (ADR-0014). |

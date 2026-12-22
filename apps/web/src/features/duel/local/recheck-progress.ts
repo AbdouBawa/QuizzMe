@@ -16,20 +16,21 @@ export function recheck(fresh: LocalDuelState, saved: Claimed, now: number): Loc
   const { phase, round, roundStartedAt, revealStartedAt, hint } = saved;
   if (roundStartedAt > now || revealStartedAt > now) return null;
   if (roundStartedAt < fresh.roundStartedAt) return null;
-  const mine = (index: number, claimed: PlayerAnswer | null): PlayerAnswer | null => {
+  const mine = (
+    index: number,
+    claimed: PlayerAnswer | null,
+    hintUsed: boolean,
+  ): PlayerAnswer | null => {
     const question = fresh.questions[index];
     if (!question || !claimed || claimed.elapsedMs < 0) return null;
-    return judge(fresh, question, claimed.answer, claimed.elapsedMs);
-  };
-  const bots = (index: number): PlayerAnswer | null => {
-    const plan = fresh.botPlans[index];
-    return plan ? botAnswer(plan, fresh.limitMs) : null;
+    const { answer, elapsedMs } = claimed;
+    return judge(fresh, question, { answer, elapsedMs, hintUsed });
   };
   const results = saved.results.map((result, index) => ({
     ...result,
     level: fresh.questions[index]?.level ?? result.level,
-    me: mine(index, result.me),
-    opponent: bots(index),
+    me: mine(index, result.me, result.hints.me),
+    opponent: botAnswer(fresh, index),
     hints: { me: result.hints.me, opponent: fresh.botHints[index] ?? false },
   }));
   return {
@@ -40,8 +41,8 @@ export function recheck(fresh: LocalDuelState, saved: Claimed, now: number): Loc
     revealStartedAt,
     hint,
     results,
-    me: mine(round, saved.me),
+    me: mine(round, saved.me, hint !== null),
     // In an open round the clock lets the bot answer again at the right moment.
-    opponent: phase === "question" ? null : bots(round),
+    opponent: phase === "question" ? null : botAnswer(fresh, round),
   };
 }

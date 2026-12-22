@@ -13,6 +13,12 @@ export const HINTS_PER_DUEL = 2;
 
 export const hintsLeft = (used: number): number => Math.max(0, HINTS_PER_DUEL - used);
 
+/** Points at the end of a duel for every hint that was not taken. */
+export const UNUSED_HINT_BONUS = 100;
+
+/** The bonus of a player who took `used` hints. Only for duels that were played to the end. */
+export const hintBonus = (used: number): number => hintsLeft(used) * UNUSED_HINT_BONUS;
+
 /**
  * The hint for a question. Choice (50:50): half of the options disappear, all wrong. Typed: the first letter of
  * `name`, the solution's display name in the player's language. Which options disappear depends

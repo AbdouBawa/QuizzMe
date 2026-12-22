@@ -183,7 +183,7 @@ describe("the end", () => {
     ...PLAYING,
     phase: "finished",
     round: CLOSED,
-    opponent: { name: "Ben", score: 900 },
+    opponent: { name: "Ben", score: 900, hintBonus: 0 },
     outcome: "lost",
     results: [
       {

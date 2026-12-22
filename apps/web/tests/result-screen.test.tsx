@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test, vi } from "vitest";
 import { ResultScreen } from "@/features/duel/result/result-screen";
+import { NO_BONUS, type Scores } from "@/features/duel/types";
 import { getQuizEntry } from "@/quiz/registry";
 import de from "../messages/de.json";
 
@@ -13,13 +14,14 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 
-const render = (forfeited: boolean, scores: { me: number; opponent: number }) =>
+const render = (forfeited: boolean, scores: Scores, hintBonus = NO_BONUS) =>
   renderToStaticMarkup(
     <NextIntlClientProvider locale="de" messages={de}>
       <ResultScreen
         entry={getQuizEntry("flags")}
         results={[]}
         scores={scores}
+        hintBonus={hintBonus}
         opponentName="Bot"
         forfeited={forfeited}
         onRematch={() => undefined}
@@ -38,4 +40,12 @@ test("a normal win is not marked as given up", () => {
   const html = render(false, { me: 900, opponent: 0 });
   expect(html).toContain("Gewonnen");
   expect(html).not.toContain("aufgegeben");
+});
+
+test("saved jokers count for the result, and the screen says so", () => {
+  const html = render(false, { me: 900, opponent: 950 }, { me: 200, opponent: 100 });
+  expect(html).toContain("Gewonnen");
+  expect(html).toContain("1100 : 1050");
+  expect(html).toContain("Für gesparte Joker: du +200, Bot +100");
+  expect(render(true, { me: 900, opponent: 0 })).not.toContain("gesparte Joker");
 });

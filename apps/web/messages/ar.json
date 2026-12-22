@@ -71,8 +71,8 @@
     "hintLetter": "الحرف الأول (من دون «ال»): {letter}",
     "hintRemoved": "حُذفت: {answers}",
     "hintBadge": "جوكر",
-    "hintFree": "الجوكر لا يكلّف أي نقاط",
-    "hintCost": "الجوكر \u200e−0",
+    "hintPrice": "يكلّف {cost} نقطة، وتوفيره يمنحك {bonus}.",
+    "hintCost": "الجوكر \u200e−{cost}",
     "pointsParts": "{base} + {speed} للسرعة"
   },
   "Result": {
@@ -80,6 +80,7 @@
     "lost": "خسرت",
     "draw": "تعادل",
     "score": "{me} : {opponent}",
+    "hintBonus": "مقابل الجوكر الموفَّر: أنت \u200e+{me}، {name} \u200e+{opponent}",
     "byLevel": "الإجابات الصحيحة حسب الصعوبة",
     "levelLine": "{correct} من {total}",
     "missed": "تدرّب على هذه",

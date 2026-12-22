@@ -71,8 +71,8 @@
     "hintLetter": "Starts with {letter}",
     "hintRemoved": "Removed: {answers}",
     "hintBadge": "Joker",
-    "hintFree": "A joker costs no points",
-    "hintCost": "Joker −0",
+    "hintPrice": "Costs {cost} points. Saving it earns {bonus}.",
+    "hintCost": "Joker −{cost}",
     "pointsParts": "{base} + {speed} speed"
   },
   "Result": {
@@ -80,6 +80,7 @@
     "lost": "You lost",
     "draw": "Draw",
     "score": "{me} : {opponent}",
+    "hintBonus": "For saved jokers: you +{me}, {name} +{opponent}",
     "byLevel": "Correct by difficulty",
     "levelLine": "{correct} of {total}",
     "missed": "Worth practicing",

@@ -10,7 +10,10 @@ import { Link } from "@/i18n/navigation";
 export interface ResultScreenProps {
   readonly entry: QuizEntry;
   readonly results: readonly RoundResult[];
+  /** Points from the questions. */
   readonly scores: Scores;
+  /** Extra points for jokers that were not used; they count for the result. */
+  readonly hintBonus: Scores;
   readonly opponentName: string;
   /** The player gave up: always a loss, marked as given up. */
   readonly forfeited?: boolean;
@@ -83,6 +86,7 @@ export function ResultScreen({
   entry,
   results,
   scores,
+  hintBonus,
   opponentName,
   forfeited = false,
   opponentForfeited = false,
@@ -91,7 +95,11 @@ export function ResultScreen({
 }: ResultScreenProps) {
   const t = useTranslations("Result");
   const q = useTranslations("Question");
-  const byForfeit = opponentForfeited ? "won" : outcome(scores);
+  const total: Scores = {
+    me: scores.me + hintBonus.me,
+    opponent: scores.opponent + hintBonus.opponent,
+  };
+  const byForfeit = opponentForfeited ? "won" : outcome(total);
   const result = forfeited ? "lost" : byForfeit;
   return (
     <Container component="main" maxWidth="sm" sx={{ py: 3 }}>
@@ -115,11 +123,20 @@ export function ResultScreen({
           <Typography
             sx={{ fontSize: "2rem", fontWeight: 850, fontVariationSettings: '"wdth" 120' }}
           >
-            {t("score", { me: scores.me, opponent: scores.opponent })}
+            {t("score", { me: total.me, opponent: total.opponent })}
           </Typography>
           <Typography>
             {q("you")} · {opponentName}
           </Typography>
+          {hintBonus.me + hintBonus.opponent > 0 ? (
+            <Typography variant="body2" sx={{ mt: 1 }}>
+              {t("hintBonus", {
+                me: hintBonus.me,
+                name: opponentName,
+                opponent: hintBonus.opponent,
+              })}
+            </Typography>
+          ) : null}
         </Box>
         <LevelStats results={results} />
         <Missed entry={entry} results={results} />

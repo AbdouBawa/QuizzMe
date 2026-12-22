@@ -101,6 +101,32 @@ describe("online.state", () => {
   });
 });
 
+describe("saved hints", () => {
+  test("bring points at the end and can decide the duel", async () => {
+    const t = newConvex();
+    const inviteCode = await openDuel(t);
+    await t.mutation(api.duels.requestHint, {
+      token: GUEST,
+      inviteCode,
+      roundIndex: 0,
+      locale: "de",
+    });
+    // Nobody answers, so only the hints make a difference.
+    for (let i = 0; i < 10; i++) {
+      expect((await member(t, HOST, inviteCode)).me.hintBonus).toBe(0);
+      await advance(t, 15_000);
+      await advance(t, 3_000);
+    }
+    expect(await member(t, HOST, inviteCode)).toMatchObject({
+      phase: "finished",
+      outcome: "won",
+      me: { score: 0, hintBonus: 200 },
+      opponent: { score: 0, hintBonus: 100 },
+    });
+    expect((await member(t, GUEST, inviteCode)).outcome).toBe("lost");
+  });
+});
+
 describe("clock.now", () => {
   test("returns the server time, for known guests only", async () => {
     const t = newConvex();
@@ -141,6 +167,7 @@ describe("forfeit.giveUp", () => {
         phase: "finished",
         outcome: "won",
         forfeited: "opponent",
+        me: { hintBonus: 0 },
       });
     },
   );

@@ -7,7 +7,7 @@ import { ResultScreen } from "@/features/duel/result/result-screen";
 import { QuestionScreen } from "@/features/duel/question/question-screen";
 import { SetupScreen } from "@/features/duel/setup/setup-screen";
 import { useRecordRounds } from "@/progress/use-record-rounds";
-import { DEFAULT_SETTINGS, type DuelSettings } from "@/features/duel/types";
+import { DEFAULT_SETTINGS, NO_BONUS, type DuelSettings } from "@/features/duel/types";
 import {
   browserStorage,
   clearGame,
@@ -16,6 +16,7 @@ import {
   type RunningGame,
 } from "./local-duel-storage";
 import { resumeAfterReload } from "./resume-after-reload";
+import { savedHints } from "./saved-hints";
 import { useLocalDuel } from "./use-local-duel";
 
 /**
@@ -93,6 +94,7 @@ function LocalDuel({ running, onRematch }: { running: RunningGame; onRematch: ()
         entry={entry}
         results={duel.results}
         scores={duel.scores}
+        hintBonus={forfeited ? NO_BONUS : savedHints(results)}
         opponentName={t("bot")}
         forfeited={forfeited}
         onRematch={onRematch}

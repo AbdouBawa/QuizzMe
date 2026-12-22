@@ -43,3 +43,6 @@ export interface Scores {
   readonly me: number;
   readonly opponent: number;
 }
+
+/** No points for saved hints: the duel was not played to the end. */
+export const NO_BONUS: Scores = { me: 0, opponent: 0 };

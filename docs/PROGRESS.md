@@ -5,7 +5,7 @@ Stand: 2026-12-22. Kurz halten (etwa eine Bildschirmseite). Ältere Details: Git
 ## Stand
 
 - Fertig: T1–T5, T7 Teil A (Duell-Backend), T8 (Karte), T8b (Hauptstädte), T6b (verwechselbare Antworten). Sperren gehärtet (Commit 68bf493).
-- Gegen den Bot spielbar: `/de/play`. Flaggen, Karte und Hauptstädte, Leicht/Mittel/Schwer, mit zwei Jokern pro Duell (T6c).
+- Gegen den Bot spielbar: `/de/play`. Flaggen, Karte und Hauptstädte, Leicht/Mittel/Schwer, mit zwei Jokern pro Duell, die Punkte kosten (T6c).
 - T7 Online-Duell mit Einladungslink (nur Flaggen): `/de/invite`, der Freund öffnet `/d/<Code>`. Mit zwei getrennten Browsern komplett durchgespielt.
 - Spielbildschirm nach Rückmeldung umgebaut: alles passt ohne Scrollen auf den Bildschirm, Karte mit klar markiertem Land.
 - Sprachen: Deutsch, Englisch und Arabisch (T9, `/ar`, von rechts nach links). Umschalten über den Sprach-Knopf oben auf der Startseite.
@@ -23,6 +23,7 @@ Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben
 - Test-Werkzeuge jsdom und @testing-library/react für Klick-Tests in `apps/web` (vom Nutzer erlaubt).
 - Verlassen der Spielseite beendet das Spiel gegen den Bot, nur Neuladen dieser Seite stellt es wieder her.
 - Joker: Gestrichene Antworten bleiben blass stehen, damit nichts springt. Der Bot kann trotz Joker eine gestrichene Antwort wählen.
+- Joker-Preis (ADR-0018): 200 Punkte weniger bei richtiger Antwort, 100 Punkte für jeden gesparten Joker am Ende. Der Nutzer wollte Kosten und Belohnung, die Zahlen hat die KI gewählt. Ändern: `HINT_COST` und `UNUSED_HINT_BONUS` in `packages/quiz-core`.
 - Aufgeben im Online-Duell heißt verloren, auch mit mehr Punkten.
 - Karte: Bei einsamen Inseln zoomt sie heraus, bis zwei größere Länder zu sehen sind.
 - Online behält der Anfangsbuchstabe die Sprache vom ersten Klick, sonst gäbe es zwei Joker.

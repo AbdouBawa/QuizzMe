@@ -1,8 +1,9 @@
 "use client";
 
-import { HINTS_PER_DUEL, type Hint } from "@quizzme/quiz-core";
+import { HINTS_PER_DUEL, HINT_COST, UNUSED_HINT_BONUS, type Hint } from "@quizzme/quiz-core";
 import { Box, Button, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
+import { useId } from "react";
 import { VISUALLY_HIDDEN } from "@/quiz/visually-hidden";
 
 export interface HintButtonProps {
@@ -50,12 +51,15 @@ function HintNews({ hint, removedLabels }: Pick<HintButtonProps, "hint" | "remov
 }
 
 /**
- * The joker: limited per duel, once per question, no cost in points. It sits right below the
- * answers it acts on, far away from "give up".
+ * The joker: limited per duel, once per question. It costs points and saving it brings some, and
+ * the player reads both before using it. It sits right below the answers it acts on, far away
+ * from "give up".
  */
 export function HintButton(props: HintButtonProps) {
   const t = useTranslations("Question");
   const { hint, left } = props;
+  const priceId = useId();
+  const price = left > 0 ? t("hintPrice", { cost: HINT_COST, bonus: UNUSED_HINT_BONUS }) : null;
   const blocked = props.timeLeftMs <= 0 || hint !== null || left === 0;
   const label = props.kind === "choice" ? t("hintButton") : t("hintLetterButton");
   return (
@@ -65,6 +69,7 @@ export function HintButton(props: HintButtonProps) {
         variant="contained"
         color="warning"
         aria-disabled={blocked}
+        aria-describedby={priceId}
         onClick={() => {
           if (!blocked) props.onHint();
         }}
@@ -82,8 +87,13 @@ export function HintButton(props: HintButtonProps) {
           {t("hintsLeft", { left })}
         </Box>
       </Button>
-      <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
-        {t("hintFree")}
+      <Typography
+        id={priceId}
+        variant="caption"
+        color="text.secondary"
+        sx={{ display: "block", mt: 0.5 }}
+      >
+        {hint ? t("hintCost", { cost: HINT_COST }) : price}
       </Typography>
       <HintNews hint={hint} removedLabels={props.removedLabels} />
     </Box>

@@ -99,6 +99,7 @@ function OnlineResult({ duel }: { duel: MemberState }) {
       entry={getQuizEntry(duel.quizId)}
       results={duel.results ?? []}
       scores={scoresOf(duel)}
+      hintBonus={{ me: duel.me.hintBonus, opponent: duel.opponent?.hintBonus ?? 0 }}
       opponentName={opponentName(duel)}
       forfeited={duel.forfeited === "me"}
       opponentForfeited={duel.forfeited === "opponent"}

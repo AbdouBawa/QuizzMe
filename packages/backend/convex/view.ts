@@ -3,6 +3,7 @@
 import {
   HINTS_PER_DUEL,
   PLAYERS_PER_DUEL,
+  hintBonus,
   hintsLeft,
   totals,
   winner,
@@ -34,9 +35,9 @@ export interface RoundView {
   readonly myAnswered: boolean;
   readonly opponentAnswered: boolean;
   readonly myHint: Hint | null;
-  /** Only whether, never what: the opponent's hint content stays on the server. */
   /** Hints this player may still take in the duel. */
   readonly myHintsLeft: number;
+  /** Only whether, never what: the opponent's hint content stays on the server. */
   readonly opponentHintUsed: boolean;
   /** Only for closed rounds. */
   readonly result: {
@@ -48,7 +49,10 @@ export interface RoundView {
 
 export interface PlayerView {
   readonly name: string;
+  /** Points of the closed rounds, without `hintBonus`. */
   readonly score: number;
+  /** Extra points for hints that were not taken; 0 until the duel was played to the end. */
+  readonly hintBonus: number;
 }
 
 export interface MemberView {
@@ -126,17 +130,16 @@ async function closedRoundIds(ctx: QueryCtx, duelId: Id<"duels">): Promise<Set<I
 
 function outcome(
   phase: DuelPhase,
-  me: Id<"players">,
-  scores: Readonly<Record<string, number>>,
-  opponent: Id<"players"> | null,
+  me: PlayerView,
+  opponent: PlayerView | null,
 ): MemberView["outcome"] {
   if (phase !== "finished" || opponent === null) return null;
   const result = winner(
-    { playerId: me, score: scores[me] ?? 0 },
-    { playerId: opponent, score: scores[opponent] ?? 0 },
+    { playerId: "me", score: me.score + me.hintBonus },
+    { playerId: "opponent", score: opponent.score + opponent.hintBonus },
   );
   if (result === "draw") return "draw";
-  return result === me ? "won" : "lost";
+  return result === "me" ? "won" : "lost";
 }
 
 const sameRound =
@@ -165,6 +168,15 @@ export async function memberView(
       roundClosed: closed.has(answer.roundId),
     })),
   );
+  const hints = await duelHints(ctx, duelId);
+  const playedToEnd = duel.phase === "finished" && duel.forfeitedBy === undefined;
+  const playerView = ({ _id: id, name }: Doc<"players">): PlayerView => ({
+    name,
+    score: scores[id] ?? 0,
+    hintBonus: playedToEnd ? hintBonus(hints.filter((row) => row.playerId === id).length) : 0,
+  });
+  const mine = playerView(me);
+  const theirs = opponent === null ? null : playerView(opponent);
   const round = await findRound(ctx, duelId, duel.roundIndex);
   const roundAnswers = round === null ? [] : answers.filter(sameRound(round));
   const forPlayer = (playerId: Id<"players"> | null) =>
@@ -176,21 +188,18 @@ export async function memberView(
     roundCount: duel.config.roundCount,
     difficulty: duel.difficulty,
     isHost: hostId === myId,
-    me: { name: me.name, score: scores[myId] ?? 0 },
-    opponent:
-      opponent === null || opponentId === null
-        ? null
-        : { name: opponent.name, score: scores[opponentId] ?? 0 },
+    me: mine,
+    opponent: theirs,
     round:
       round === null
         ? null
         : roundView(duel, round, {
             mine: forPlayer(myId),
             theirs: forPlayer(opponentId),
-            hints: await duelHints(ctx, duelId),
+            hints,
             myId,
           }),
-    outcome: outcome(duel.phase, myId, scores, opponentId),
+    outcome: outcome(duel.phase, mine, theirs),
   };
 }
 

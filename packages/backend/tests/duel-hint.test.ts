@@ -71,7 +71,7 @@ describe("hints in a duel", () => {
     expect(mine).toMatchObject({ myHint: hint, opponentHintUsed: false });
   });
 
-  test("a correct answer with a hint keeps all its points", async () => {
+  test("a hint costs 200 points on a correct answer, only for the player who took it", async () => {
     const t = newConvex();
     const code = await openDuel(t);
     await ask(t, HOST, code);
@@ -85,8 +85,10 @@ describe("hints in a duel", () => {
       });
     }
     const { result } = await roundOf(t, HOST, code);
-    expect(result?.mine?.points).toBeGreaterThan(500);
-    expect(result?.theirs?.points).toBeGreaterThan(500);
+    const [mine, theirs] = [result?.mine?.points ?? 0, result?.theirs?.points ?? 0];
+    expect(theirs).toBeGreaterThan(900);
+    // Both answered at about the same moment; the server clock may tick in between.
+    expect(Math.abs(theirs - mine - 200)).toBeLessThan(10);
   });
 
   test("two per duel: the third is refused, for this player only", async () => {

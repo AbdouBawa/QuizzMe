@@ -71,8 +71,8 @@
     "hintLetter": "Beginnt mit {letter}",
     "hintRemoved": "Fällt weg: {answers}",
     "hintBadge": "Joker",
-    "hintFree": "Ein Joker kostet keine Punkte",
-    "hintCost": "Joker −0",
+    "hintPrice": "Kostet {cost} Punkte. Aufgehoben bringt er {bonus}.",
+    "hintCost": "Joker −{cost}",
     "pointsParts": "{base} + {speed} Tempo"
   },
   "Result": {
@@ -80,6 +80,7 @@
     "lost": "Verloren",
     "draw": "Unentschieden",
     "score": "{me} : {opponent}",
+    "hintBonus": "Für gesparte Joker: du +{me}, {name} +{opponent}",
     "byLevel": "Richtig nach Schwierigkeit",
     "levelLine": "{correct} von {total}",
     "missed": "Das übst du noch",
