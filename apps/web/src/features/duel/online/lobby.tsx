@@ -7,6 +7,7 @@ import type { MemberState } from "@/convex/duel-client";
 import { Link } from "@/i18n/navigation";
 import { DuelInfo } from "./duel-info";
 import { errorKey, type ErrorKey } from "./online-message";
+import { opponentName } from "./to-screen-props";
 
 /** The link to share. Without a language, so the friend gets the page in their own. */
 export function inviteLink(inviteCode: string): string {
@@ -61,8 +62,11 @@ export interface LobbyProps {
 export function Lobby({ duel, inviteCode, onStart }: LobbyProps) {
   const t = useTranslations("Online");
   const [error, setError] = useState<ErrorKey | null>(null);
-  const { opponent, isHost } = duel;
-  const status = opponent === null ? t("waiting") : t("opponentHere", { name: opponent.name });
+  const { opponent, isHost, isRematch } = duel;
+  // In a rematch the opponent is a member from the start, which does not mean they are here.
+  const here = isRematch ? "rematchAgainst" : "opponentHere";
+  const status = opponent === null ? t("waiting") : t(here, { name: opponent.name });
+  const startsWhen = isRematch ? t("rematchStarts", { name: opponentName(duel) }) : t("hostStarts");
   return (
     <Container component="main" maxWidth="sm" sx={{ py: 3 }}>
       <Stack spacing={2.5}>
@@ -93,7 +97,7 @@ export function Lobby({ duel, inviteCode, onStart }: LobbyProps) {
             {t("start")}
           </Button>
         ) : (
-          <Typography>{t("hostStarts")}</Typography>
+          <Typography>{startsWhen}</Typography>
         )}
         <Button component={Link} href="/" variant="text" sx={{ minHeight: 48 }}>
           {t("home")}

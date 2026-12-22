@@ -2,7 +2,14 @@
 import type { Answer } from "@quizzme/quiz-core";
 import type { MemberState } from "@/convex/duel-client";
 import { NO_ANSWER, type OwnAnswerState } from "@/features/duel/question/own-answer";
-import type { PlayerAnswer, RoundResult } from "@/features/duel/types";
+import type { PlayerAnswer, RoundResult, Scores } from "@/features/duel/types";
+
+export const opponentName = ({ opponent }: MemberState): string => opponent?.name ?? "";
+
+export const scoresOf = ({ me, opponent }: MemberState): Scores => ({
+  me: me.score,
+  opponent: opponent?.score ?? 0,
+});
 
 type Round = NonNullable<MemberState["round"]>;
 type ServerAnswer = NonNullable<Round["result"]>["mine"];

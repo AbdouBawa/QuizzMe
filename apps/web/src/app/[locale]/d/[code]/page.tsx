@@ -28,5 +28,6 @@ export async function generateMetadata({ params }: DuelRouteProps): Promise<Meta
 export default async function DuelRoute({ params }: DuelRouteProps) {
   const { locale, code } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  return <OnlineDuelLoader inviteCode={code} />;
+  // A rematch leads from one duel to the next: nothing of the old one may stay on screen.
+  return <OnlineDuelLoader key={code} inviteCode={code} />;
 }

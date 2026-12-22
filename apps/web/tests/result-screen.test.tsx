@@ -24,7 +24,7 @@ const render = (forfeited: boolean, scores: Scores, hintBonus = NO_BONUS) =>
         hintBonus={hintBonus}
         opponentName="Bot"
         forfeited={forfeited}
-        onRematch={() => undefined}
+        rematch={null}
       />
     </NextIntlClientProvider>,
   );

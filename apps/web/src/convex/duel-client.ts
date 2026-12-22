@@ -37,9 +37,33 @@ export function useDuelActions() {
   const submitAnswer = useMutation(api.duels.submitAnswer);
   const requestHint = useMutation(api.duels.requestHint);
   const giveUp = useMutation(api.forfeit.giveUp);
+  const askRematch = useMutation(api.rematch.ask);
+  const beginRematch = useMutation(api.rematch.begin);
   return useMemo(
-    () => ({ ensurePlayer, serverNow, create, join, start, submitAnswer, requestHint, giveUp }),
-    [ensurePlayer, serverNow, create, join, start, submitAnswer, requestHint, giveUp],
+    () => ({
+      ensurePlayer,
+      serverNow,
+      create,
+      join,
+      start,
+      submitAnswer,
+      requestHint,
+      giveUp,
+      askRematch,
+      beginRematch,
+    }),
+    [
+      ensurePlayer,
+      serverNow,
+      create,
+      join,
+      start,
+      submitAnswer,
+      requestHint,
+      giveUp,
+      askRematch,
+      beginRematch,
+    ],
   );
 }
 

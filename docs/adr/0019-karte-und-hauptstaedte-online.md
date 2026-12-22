@@ -22,7 +22,7 @@ Online gab es nur Flaggen. Der Nutzer will auch Karte und Hauptstädte gegen Fre
 
 ## Folgen
 
-- **Restrisiko, bewusst akzeptiert:** Mit Werkzeugen kann man bei Karte und Hauptstädten schummeln, bei Hauptstädten am leichtesten. Auf dem Bildschirm wird sie vorher nicht verraten. Für Spiele unter Freunden reicht das, für eine Rangliste müsste man neu entscheiden.
+- **Restrisiko, bewusst akzeptiert:** Mit Werkzeugen kann man bei Karte und Hauptstädten schummeln, bei Hauptstädten am leichtesten. Auf dem Bildschirm wird die Lösung vorher nicht verraten. Für Spiele unter Freunden reicht das, für eine Rangliste müsste man neu entscheiden.
 - **Ergänzung zu ADR-0014:** `online.state` antwortet auch einem Gast ohne Namen, aber nur mit der Vorschau (Name des Einladenden, Quiz, Stufe, ob noch Platz ist). So sieht ein Freund vor dem Beitritt, was gespielt wird. Dafür braucht er den Einladungscode.
 - `packages/backend/tests/duel-security.test.ts` prüft für jedes Quiz, was vor dem Rundenende beim Client ankommt.
 - Ein neues Quiz braucht online: Eintrag in `quizIdValidator`, Draht-Prompt in `registry.ts`, Ansicht, die ihn versteht.

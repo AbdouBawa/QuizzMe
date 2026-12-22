@@ -4,7 +4,7 @@ import { DEFAULT_DUEL_DIFFICULTY, type Hint } from "@quizzme/quiz-core";
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { requirePlayer } from "./guest";
-import { createDuel, findDuel, isMember, joinDuel, requireDuel, startDuel } from "./lobby";
+import { findDuel, insertDuel, isMember, joinDuel, requireDuel, startDuel } from "./lobby";
 import { requestHint as hint, submitAnswer as submit } from "./play";
 import { duelView, type MemberView, type VisitorView } from "./view";
 import {
@@ -24,10 +24,14 @@ export const create = mutation({
   },
   handler: async (ctx, { token, quizId, difficulty }): Promise<{ inviteCode: string }> => {
     const { _id: playerId } = await requirePlayer(ctx, token);
-    return await createDuel(ctx, playerId, {
+    const { inviteCode } = await insertDuel(ctx, {
+      hostId: playerId,
+      guestId: null,
       quizId,
       difficulty: difficulty ?? DEFAULT_DUEL_DIFFICULTY,
+      isRematch: false,
     });
+    return { inviteCode };
   },
 });
 

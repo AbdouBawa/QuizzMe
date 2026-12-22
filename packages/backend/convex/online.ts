@@ -6,6 +6,7 @@ import { query, type QueryCtx } from "./_generated/server";
 import { findPlayer } from "./guest";
 import { findDuel, isMember } from "./lobby";
 import { duelQuestions } from "./registry";
+import { rematchState, type RematchState } from "./rematch";
 import { findRound } from "./rounds";
 import { codeValidator, tokenValidator } from "./validators";
 import { memberView, visitorView, type MemberView, type VisitorView } from "./view";
@@ -38,6 +39,8 @@ export interface MemberState extends MemberView {
   /** All closed rounds, only when the duel is finished. */
   readonly results: readonly FinalRound[] | null;
   readonly forfeited: "me" | "opponent" | null;
+  readonly isRematch: boolean;
+  readonly rematch: RematchState;
 }
 
 function finalAnswer(row: Doc<"answers"> | undefined): FinalAnswer | null {
@@ -128,6 +131,8 @@ async function memberState(
     nextStartsAt: next?.startsAt ?? null,
     results: phase === "finished" ? await finalRounds(ctx, duel, myId) : null,
     forfeited,
+    isRematch: duel.isRematch ?? false,
+    rematch: await rematchState(ctx, duel, myId),
   };
 }
 

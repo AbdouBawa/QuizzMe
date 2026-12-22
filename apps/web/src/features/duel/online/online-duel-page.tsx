@@ -110,7 +110,7 @@ function LiveDuel({ token, name, inviteCode, onJoin }: LiveDuelProps) {
   if (duel.role === "member") {
     return (
       <>
-        {duel.phase === "finished" ? null : <ConnectionNotice />}
+        <ConnectionNotice />
         <OnlineDuel token={token} inviteCode={inviteCode} duel={duel} />
       </>
     );

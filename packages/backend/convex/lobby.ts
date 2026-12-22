@@ -34,12 +34,20 @@ export function isMember(duel: Doc<"duels">, playerId: Id<"players">): boolean {
   return duel.hostId === playerId || duel.guestId === playerId;
 }
 
-export async function createDuel(
+export interface NewDuel {
+  readonly hostId: Id<"players">;
+  /** Null until somebody joins with the invite code. */
+  readonly guestId: Id<"players"> | null;
+  readonly quizId: QuizId;
+  readonly difficulty: DuelDifficulty;
+  readonly isRematch: boolean;
+}
+
+/** A new duel in its lobby, with fresh questions. */
+export async function insertDuel(
   ctx: MutationCtx,
-  hostId: Id<"players">,
-  options: { quizId: QuizId; difficulty: DuelDifficulty },
-): Promise<{ inviteCode: string }> {
-  const { quizId, difficulty } = options;
+  duel: NewDuel,
+): Promise<{ inviteCode: string; duelId: Id<"duels"> }> {
   for (let attempt = 0; attempt < MAX_CODE_ATTEMPTS; attempt++) {
     const inviteCode = randomCode();
     const taken = await ctx.db
@@ -47,20 +55,17 @@ export async function createDuel(
       .withIndex("by_invite_code", (q) => q.eq("inviteCode", inviteCode))
       .first();
     if (taken !== null) continue;
-    await ctx.db.insert("duels", {
+    const duelId = await ctx.db.insert("duels", {
+      ...duel,
       inviteCode,
-      quizId,
-      hostId,
-      guestId: null,
       phase: "lobby",
       // Independent of the invite code: knowing the link does not reveal the questions.
       seed: Math.floor(Math.random() * 2 ** 32),
       config: DUEL_CONFIG,
-      difficulty,
-      settings: DUEL_PRESETS[difficulty],
+      settings: DUEL_PRESETS[duel.difficulty],
       roundIndex: 0,
     });
-    return { inviteCode };
+    return { inviteCode, duelId };
   }
   throw new ConvexError("no-free-code");
 }

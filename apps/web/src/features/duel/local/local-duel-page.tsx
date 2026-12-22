@@ -3,6 +3,7 @@
 import { useTranslations, useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 import { getQuizEntry, isQuizId } from "@/quiz/registry";
+import { RematchButton } from "@/features/duel/result/rematch-button";
 import { ResultScreen } from "@/features/duel/result/result-screen";
 import { QuestionScreen } from "@/features/duel/question/question-screen";
 import { SetupScreen } from "@/features/duel/setup/setup-screen";
@@ -97,7 +98,7 @@ function LocalDuel({ running, onRematch }: { running: RunningGame; onRematch: ()
         hintBonus={forfeited ? NO_BONUS : savedHints(results)}
         opponentName={t("bot")}
         forfeited={forfeited}
-        onRematch={onRematch}
+        rematch={<RematchButton onClick={onRematch} />}
       />
     );
   }

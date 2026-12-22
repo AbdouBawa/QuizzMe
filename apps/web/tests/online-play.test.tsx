@@ -212,8 +212,7 @@ describe("the end", () => {
     show(FINISHED);
     await openLink();
     expect(screen.getByText("Verloren")).toBeDefined();
-    click("Neues Duell");
-    expect(mocks.router.push).toHaveBeenCalledWith("/play");
+    expect(screen.getByRole("link", { name: "Neues Duell" }).getAttribute("href")).toBe("/play");
   });
 
   test("giving up is sent to the server after the confirmation", async () => {

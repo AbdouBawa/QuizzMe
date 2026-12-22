@@ -32,6 +32,11 @@ export default defineSchema({
     roundIndex: v.number(),
     /** Set when a player gave up; decides the outcome regardless of points. */
     forfeitedBy: v.optional(v.id("players")),
+    /** Who asked for a rematch first, and the new duel once both agreed (ADR-0020). */
+    rematchBy: v.optional(v.id("players")),
+    rematchId: v.optional(v.id("duels")),
+    /** This duel is a rematch: both players are in from the start. */
+    isRematch: v.optional(v.boolean()),
   }).index("by_invite_code", ["inviteCode"]),
   rounds: defineTable({
     duelId: v.id("duels"),

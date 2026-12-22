@@ -18,6 +18,7 @@ import type * as online from "../online.js";
 import type * as play from "../play.js";
 import type * as players from "../players.js";
 import type * as registry from "../registry.js";
+import type * as rematch from "../rematch.js";
 import type * as rounds from "../rounds.js";
 import type * as validators from "../validators.js";
 import type * as view from "../view.js";
@@ -39,6 +40,7 @@ declare const fullApi: ApiFromModules<{
   play: typeof play;
   players: typeof players;
   registry: typeof registry;
+  rematch: typeof rematch;
   rounds: typeof rounds;
   validators: typeof validators;
   view: typeof view;

@@ -3,6 +3,7 @@
 import { LEVELS, type Level } from "@quizzme/quiz-core";
 import { Box, Button, Container, Paper, Stack, Typography } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import type { QuizEntry } from "@/quiz/registry";
 import type { RoundResult, Scores } from "@/features/duel/types";
 import { Link } from "@/i18n/navigation";
@@ -19,9 +20,10 @@ export interface ResultScreenProps {
   readonly forfeited?: boolean;
   /** The opponent gave up: always a win, whatever the score. */
   readonly opponentForfeited?: boolean;
-  /** Text of the main button (default: rematch). */
-  readonly rematchLabel?: string;
-  readonly onRematch: () => void;
+  /** The main action, right below the result so it is in view without scrolling. */
+  readonly rematch: ReactNode;
+  /** One more way on, above "home". */
+  readonly otherDuel?: ReactNode;
 }
 
 type Outcome = "won" | "lost" | "draw";
@@ -90,8 +92,8 @@ export function ResultScreen({
   opponentName,
   forfeited = false,
   opponentForfeited = false,
-  rematchLabel,
-  onRematch,
+  rematch,
+  otherDuel,
 }: ResultScreenProps) {
   const t = useTranslations("Result");
   const q = useTranslations("Question");
@@ -138,11 +140,10 @@ export function ResultScreen({
             </Typography>
           ) : null}
         </Box>
+        {rematch}
         <LevelStats results={results} />
         <Missed entry={entry} results={results} />
-        <Button variant="contained" onClick={onRematch} sx={{ minHeight: 56, fontWeight: 800 }}>
-          {rematchLabel ?? t("rematch")}
-        </Button>
+        {otherDuel}
         <Button component={Link} href="/" variant="outlined" sx={{ minHeight: 56 }}>
           {t("home")}
         </Button>

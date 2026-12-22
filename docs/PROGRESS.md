@@ -7,6 +7,7 @@ Stand: 2026-12-22. Kurz halten (etwa eine Bildschirmseite). Ältere Details: Git
 - Fertig: T1–T5, T7 Teil A (Duell-Backend), T8 (Karte), T8b (Hauptstädte), T6b (verwechselbare Antworten). Sperren gehärtet (Commit 68bf493).
 - Gegen den Bot spielbar: `/de/play`. Flaggen, Karte und Hauptstädte, Leicht/Mittel/Schwer, mit zwei Jokern pro Duell, die Punkte kosten (T6c).
 - T7 Online-Duell mit Einladungslink, mit allen drei Quizzen (ADR-0019): `/de/invite`, der Freund öffnet `/d/<Code>`. Mit zwei getrennten Browsern komplett durchgespielt.
+- Revanche ohne neuen Link (ADR-0020): Beide drücken auf der Ergebnisseite, dann läuft ein neues Duell mit denselben Einstellungen.
 - Spielbildschirm nach Rückmeldung umgebaut: alles passt ohne Scrollen auf den Bildschirm, Karte mit klar markiertem Land.
 - Sprachen: Deutsch, Englisch und Arabisch (T9, `/ar`, von rechts nach links). Umschalten über den Sprach-Knopf oben auf der Startseite.
 - Lernmodus (T10, `/de/learn`): merkt sich Fehler aus Duellen, zeigt Verwechslungen und den schwächsten Kontinent, übt sie in kurzen Runden.
@@ -24,6 +25,7 @@ Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben
 - Verlassen der Spielseite beendet das Spiel gegen den Bot, nur Neuladen dieser Seite stellt es wieder her.
 - Joker: Gestrichene Antworten bleiben blass stehen, damit nichts springt. Der Bot kann trotz Joker eine gestrichene Antwort wählen.
 - Joker-Preis (ADR-0018): 200 Punkte weniger bei richtiger Antwort, 100 Punkte für jeden gesparten Joker am Ende. Der Nutzer wollte Kosten und Belohnung, die Zahlen hat die KI gewählt. Ändern: `HINT_COST` und `UNUSED_HINT_BONUS` in `packages/quiz-core`.
+- Bot-Tempo (Nutzer am 2026-12-22: „brauchen viel zu lange“): Leicht etwa 4–7 s, Mittel 3–6 s, Schwer 2–5 s. Die Zahlen hat die KI gewählt (`BOT_PROFILES` in `local/bot.ts`). Schneller heißt auch mehr Zeitbonus für den Bot.
 - Aufgeben im Online-Duell heißt verloren, auch mit mehr Punkten.
 - Karte: Bei einsamen Inseln zoomt sie heraus, bis zwei größere Länder zu sehen sind.
 - Online behält der Anfangsbuchstabe die Sprache vom ersten Klick, sonst gäbe es zwei Joker.
@@ -32,13 +34,13 @@ Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben
 - Startseite nach dem Prototyp (Nutzerwunsch vom 2026-12-22): „Freund einladen“, „Gegen Bot spielen“, drei Quiz-Kacheln. Eine Kachel öffnet die Einrichtung mit gewähltem Quiz (`/play?quiz=map`). Anmelden, Rangliste und Profil aus dem Prototyp fehlen auf der Seite, weil es sie noch nicht gibt. „Freund einladen“ öffnet die Auswahl von Quiz und Schwierigkeit.
 - Arabisch: Texte, Länder- und Städtenamen hat die KI geschrieben, ein Muttersprachler sollte sie durchsehen. Zusätzliche Schrift Cairo, neue Pakete `@mui/stylis-plugin-rtl` und `stylis`. Der Joker-Buchstabe lässt „ال“ weg, sonst wäre er oft wertlos.
 - Lernmodus (ADR-0017): Abstände 1/3/7 Tage und die Steigerung 4 Antworten → 6 Antworten → Tippen hat die KI gewählt. Eine richtige Antwort mit Joker zählt nicht als gelernt. Wer mehr als zwei Fragen in Folge nicht antwortet, gilt als weg, diese Fragen zählen nicht als Fehler. Dasselbe gilt für eine Frage, die beim Aufgeben noch offen war.
-- Karte und Hauptstädte online (ADR-0019): Wer die Daten im Browser mitliest, kann dort schummeln, bei Hauptstädten am leichtesten. Auf dem Bildschirm wird sie vorher nicht verraten.
+- Karte und Hauptstädte online (ADR-0019): Wer die Daten im Browser mitliest, kann dort schummeln, bei Hauptstädten am leichtesten. Auf dem Bildschirm wird die Lösung vorher nicht verraten.
 - Expressive-Formen (cookie, clover, sunny) kommen aus `ExpressiveShape` in `packages/ui`.
 - Deploy-Anleitung `docs/DEPLOY.md` und Build-Skript `scripts/vercel-build.mjs`. Ohne `CONVEX_DEPLOY_KEY` baut Vercel nur die Web-App. Mit den echten Konten ausprobiert: Online-Duell mit zwei Browsern bis zum Ende gespielt.
 
 ## Als Nächstes
 
-Tickets in der Reihenfolge von `docs/TICKETS.md`. Beim Online-Duell fehlen noch: Teilen-Menü am Handy, Name des Gastgebers und Bild in der Link-Vorschau, Revanche.
+Tickets in der Reihenfolge von `docs/TICKETS.md`. Beim Online-Duell fehlen noch: Teilen-Menü am Handy, Name des Gastgebers und Bild in der Link-Vorschau.
 
 ## Offene Fragen an den Nutzer
 

@@ -23,6 +23,8 @@ export const actions = {
   submitAnswer: vi.fn(),
   requestHint: vi.fn(),
   giveUp: vi.fn(),
+  askRematch: vi.fn(),
+  beginRematch: vi.fn(),
 };
 
 function subscribe(listener: () => void) {
@@ -122,5 +124,7 @@ export const PLAYING: MemberState = {
   nextStartsAt: null,
   results: null,
   forfeited: null,
+  isRematch: false,
+  rematch: { askedBy: null, next: null },
 };
 export const LOBBY: MemberState = { ...PLAYING, phase: "lobby", opponent: null, round: null };

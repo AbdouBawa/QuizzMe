@@ -7,14 +7,12 @@ import { useCallback, useEffect, useState } from "react";
 import { useDuelActions, type MemberState } from "@/convex/duel-client";
 import { QuestionScreen } from "@/features/duel/question/question-screen";
 import { getQuizEntry } from "@/quiz/registry";
-import { ResultScreen } from "@/features/duel/result/result-screen";
-import type { Scores } from "@/features/duel/types";
 import { useRecordRounds } from "@/progress/use-record-rounds";
-import { useRouter } from "@/i18n/navigation";
 import { Lobby } from "./lobby";
 import { errorKey, Loading, type ErrorKey } from "./online-message";
+import { OnlineResult } from "./online-result";
 import { timeLeft } from "./server-clock";
-import { ownState, revealOf, type PendingAnswer } from "./to-screen-props";
+import { opponentName, ownState, revealOf, scoresOf, type PendingAnswer } from "./to-screen-props";
 import { useClockOffset, useServerNow } from "./use-server-now";
 
 const NO_ROUNDS: NonNullable<MemberState["results"]> = [];
@@ -22,12 +20,6 @@ const NO_ROUNDS: NonNullable<MemberState["results"]> = [];
 const ignoreClick = () => {
   // The server starts the next round for both players at the same time.
 };
-
-const opponentName = ({ opponent }: MemberState): string => opponent?.name ?? "";
-const scoresOf = ({ me, opponent }: MemberState): Scores => ({
-  me: me.score,
-  opponent: opponent?.score ?? 0,
-});
 
 export interface OnlineDuelProps {
   readonly token: string;
@@ -60,7 +52,9 @@ export function OnlineDuel({ token, inviteCode, duel }: OnlineDuelProps) {
   }
   if (duel.phase === "countdown") return <Countdown duel={duel} offset={offset} />;
   const lastReveal = played && !resultWanted && duel.forfeited === null;
-  if (duel.phase === "finished" && !lastReveal) return <OnlineResult duel={duel} />;
+  if (duel.phase === "finished" && !lastReveal) {
+    return <OnlineResult token={token} inviteCode={inviteCode} duel={duel} />;
+  }
   return (
     <OnlineRound
       token={token}
@@ -86,26 +80,6 @@ function Countdown({ duel, offset }: { duel: MemberState; offset: number }) {
         {Math.max(1, Math.ceil(left / 1000))}
       </Typography>
     </Container>
-  );
-}
-
-function OnlineResult({ duel }: { duel: MemberState }) {
-  const t = useTranslations("Online");
-  const router = useRouter();
-  return (
-    <ResultScreen
-      entry={getQuizEntry(duel.quizId)}
-      results={duel.results ?? []}
-      scores={scoresOf(duel)}
-      hintBonus={{ me: duel.me.hintBonus, opponent: duel.opponent?.hintBonus ?? 0 }}
-      opponentName={opponentName(duel)}
-      forfeited={duel.forfeited === "me"}
-      opponentForfeited={duel.forfeited === "opponent"}
-      rematchLabel={t("newDuel")}
-      onRematch={() => {
-        router.push("/play");
-      }}
-    />
   );
 }
 
