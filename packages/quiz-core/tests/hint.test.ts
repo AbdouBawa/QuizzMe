@@ -29,6 +29,9 @@ describe("createHint", () => {
     const question = questionsOf(1).find((q) => q.mode.kind === "type");
     if (!question) throw new Error("no typed question");
     expect(createHint(question, "Österreich", 1)).toEqual({ kind: "letter", letter: "Ö" });
+    // Arabic: without the article, but "ألمانيا" only looks like it has one.
+    expect(createHint(question, "الصين", 1)).toEqual({ kind: "letter", letter: "ص" });
+    expect(createHint(question, "ألمانيا", 1)).toEqual({ kind: "letter", letter: "أ" });
   });
 });
 

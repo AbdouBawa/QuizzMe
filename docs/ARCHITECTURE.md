@@ -31,7 +31,7 @@ QuizzMe/
         convex/                 Convex-Client und Provider (die einzige Stelle, die die Convex-URL kennt)
         i18n/                   next-intl: routing.ts, request.ts, navigation.ts
         proxy.ts                Sprachwahl beim ersten Besuch (Next 16: „Proxy“, früher Middleware)
-      messages/                 de.json, en.json (alle Texte der Oberfläche)
+      messages/                 de.json, en.json, ar.json (alle Texte der Oberfläche)
       tests/                    Vitest für die App
   packages/
     backend/                    @quizzme/backend: Convex
@@ -51,7 +51,7 @@ QuizzMe/
         duel/                   Duell-Zustandsautomat (Phasen, Deadlines) als reine Funktionen
         learn/                  verteilte Wiederholung (Leitner-Boxen)
         ports/                  Interfaces: Rng, Clock, ProgressStore
-    geo-data/                   @quizzme/geo-data: Länder (ISO, Kontinent, Schwierigkeit), Aliase, Namenstabellen de/en/fr (ADR-0013)
+    geo-data/                   @quizzme/geo-data: Länder (ISO, Kontinent, Schwierigkeit), Aliase, Namenstabellen de/en/fr/ar (ADR-0013)
     quizzes/
       flags/                    @quizzme/quiz-flags: src/logic (QuizDefinition) und src/view (React, Flaggenbild)
       map/                      @quizzme/quiz-map: gleiche Aufteilung (Ticket „Karte“)
@@ -196,10 +196,12 @@ Gäste bekommen ein eigenes Gast-Token (ADR-0014), weil Convex Auth 2.1 keinen a
 
 ## Sprachen
 
-- Alle Texte der Oberfläche stehen in `apps/web/messages/de.json` und `en.json`. Ein Test prüft, dass beide dieselben Schlüssel haben.
-- Routen: `/de/…` und `/en/…` (`next-intl`; die Datei `apps/web/src/proxy.ts` wählt die Sprache beim ersten Besuch. Next.js 16 nennt die frühere „Middleware“ jetzt „Proxy“). Der Sprachschalter oben auf der Startseite und in den Einstellungen wechselt die Route.
+- Alle Texte der Oberfläche stehen in `apps/web/messages/` (`de.json`, `en.json`, `ar.json`). Ein Test prüft, dass alle dieselben Schlüssel und Platzhalter haben.
+- Routen: `/de/…`, `/en/…` und `/ar/…` (`next-intl`; die Datei `apps/web/src/proxy.ts` wählt die Sprache beim ersten Besuch. Next.js 16 nennt die frühere „Middleware“ jetzt „Proxy“). Der Sprachschalter oben auf der Startseite wechselt die Route.
+- **Arabisch** läuft von rechts nach links: `directionOf` (`i18n/routing.ts`) setzt `<html dir>`, `QuizzMeThemeProvider` in `packages/ui` spiegelt alle Styles (`@mui/stylis-plugin-rtl`). Im Code deshalb normal `left`/`ml` schreiben, aber nie mit `translateX(-50%)` zentrieren, das wird nicht gespiegelt. Arabische Buchstaben kommen aus der Schrift Cairo, alles andere aus Roboto Flex.
+- Arabische Antworten: „ال“, Vokalzeichen, ة/ه und ى/ي sind egal (`quiz-core/src/answer`). Der Joker-Buchstabe lässt „ال“ weg.
 - Der Linter verbietet Text direkt im JSX, damit nichts unübersetzt bleibt.
-- Ländernamen stehen als feste Tabellen in `geo-data` (`src/data/names/{de,en,fr}.json`), einmalig aus `Intl.DisplayNames` erzeugt (`scripts/generate-country-names.mjs`) und von Hand nachgebessert. So zeigen und akzeptieren Server und alle Browser dieselben Namen (ADR-0013). Die Alias-Liste in `geo-data` ergänzt „USA“, „Holland“, „Elfenbeinküste“ usw.
+- Ländernamen stehen als feste Tabellen in `geo-data` (`src/data/names/{de,en,fr,ar}.json`), einmalig aus `Intl.DisplayNames` erzeugt (`scripts/generate-country-names.mjs`) und von Hand nachgebessert. So zeigen und akzeptieren Server und alle Browser dieselben Namen (ADR-0013). Die Alias-Liste in `geo-data` ergänzt „USA“, „Holland“, „Elfenbeinküste“ usw.
 
 ## Technik und Versionen
 
@@ -215,7 +217,7 @@ Mit `npm view` geprüft am 2026-12-21.
 | Linter | **ESLint 9** (flat config, bewusst nicht 10) + typescript-eslint `strictTypeChecked` + `eslint-config-next`; **oxlint** als schneller Vorab-Check mit `eslint-plugin-oxlint` | ESLint ist der Schiedsrichter, weil nur er `linterOptions.noInlineConfig` kennt. ESLint 10 geht noch nicht, weil `eslint-plugin-react`, `jsx-a11y` und `unicorn` ≥66 noch nicht freigegeben sind. oxlint macht den Hook nach jeder Änderung schnell. Wird die Kombination zu kompliziert, bleibt nur ESLint 9 (dann in PROGRESS begründen). Umsetzung (T2): Die Regeln liegen in `packages/config/eslint/` (`@quizzme/config/eslint`), das Root-`eslint.config.mjs` ruft nur `createEslintConfig` auf. `npm run lint` = `next typegen` (Routen- und `next/root-params`-Typen) + oxlint + ESLint; `npm run lint:fast` = nur oxlint. Siehe ADR-0009 (Grenzen) und ADR-0010 (oxlint). |
 | Tests | **Vitest** | Entscheidung des Nutzers. ESM und TypeScript ohne Zusatz, eine Konfiguration pro Paket. |
 | UI | MUI 9 + `@mui/material-nextjs` | HANDOVER. Abdeckung von M3 Expressive: `docs/research/m3-expressive-mui.md`. |
-| Sprachen | `next-intl` 4 | Routing `/de`, `/en`, Server- und Client-Komponenten. |
+| Sprachen | `next-intl` 4 | Routing `/de`, `/en`, `/ar`, Server- und Client-Komponenten. |
 | Flaggen | `flag-icons` (MIT) | SVGs aller Länder, offline. |
 | Karte | `world-atlas` (Natural Earth) + `d3-geo` | Grenzen ohne Kartendienst und ohne Key. |
 | Node | 22 oder neuer (`.nvmrc`) | Convex verlangt Node ≥ 22. |

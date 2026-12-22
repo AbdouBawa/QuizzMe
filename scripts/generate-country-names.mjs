@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = join(repoRoot, "packages", "geo-data", "src", "data");
-const LOCALES = ["de", "en", "fr"];
+const LOCALES = ["de", "en", "fr", "ar"];
 
 /** Hand-fixed display labels (CLDR short forms like "Congo - Kinshasa" read badly in a quiz). */
 /** @type {Record<string, Record<string, string>>} */
@@ -37,6 +37,17 @@ const OVERRIDES = {
     CG: "République du Congo",
     MM: "Myanmar",
     PS: "Palestine",
+  },
+  ar: {
+    CD: "جمهورية الكونغو الديمقراطية",
+    CG: "جمهورية الكونغو",
+    DK: "الدنمارك",
+    HU: "المجر",
+    MM: "ميانمار",
+    PS: "فلسطين",
+    SA: "السعودية",
+    AE: "الإمارات",
+    TL: "تيمور الشرقية",
   },
 };
 

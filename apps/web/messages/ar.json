@@ -1,0 +1,150 @@
+{
+  "Metadata": {
+    "title": "QuizzMe",
+    "description": "مبارزات أسئلة عن الأعلام والخرائط وغيرها."
+  },
+  "Home": {
+    "title": "QuizzMe",
+    "duel": "واحد ضد واحد",
+    "headline": "من يعرف العالم أكثر؟",
+    "text": "أرسل رابطًا والعبا الأعلام وجهًا لوجه. الأسئلة نفسها والوقت نفسه.",
+    "inviteFriend": "ادعُ صديقًا",
+    "playBot": "العب ضد الروبوت",
+    "versus": "VS",
+    "quizzes": "الاختبارات"
+  },
+  "LanguageSwitcher": {
+    "label": "تغيير اللغة"
+  },
+  "Quizzes": {
+    "flags": "الأعلام",
+    "map": "الخريطة",
+    "capitals": "العواصم"
+  },
+  "Levels": {
+    "easy": "سهل",
+    "medium": "متوسط",
+    "hard": "صعب"
+  },
+  "Setup": {
+    "title": "مبارزة جديدة",
+    "back": "رجوع",
+    "chooseQuiz": "اختر الاختبار",
+    "difficulty": "مستوى الصعوبة",
+    "easyHint": "4 إجابات",
+    "mediumHint": "6 إجابات",
+    "hardHint": "اكتب الإجابة بنفسك",
+    "rules": "{count} أسئلة · {seconds, plural, few {{seconds} ثوانٍ} other {{seconds} ثانية}} لكل سؤال",
+    "playBot": "العب ضد الروبوت",
+    "inviteFriend": "ادعُ صديقًا",
+    "bot": "الروبوت",
+    "onlineFlagsOnly": "اللعب عبر الإنترنت متاح للأعلام فقط حتى الآن."
+  },
+  "Question": {
+    "progress": "السؤال {round} من {total}",
+    "you": "أنت",
+    "timeLeft": "الوقت المتبقي",
+    "typeHint": "لا تهم الهمزات والحركات ولا الأخطاء الصغيرة.",
+    "submit": "أجب",
+    "correct": "صحيح!",
+    "wrong": "للأسف، خطأ.",
+    "solution": "الإجابة: {name}",
+    "noAnswer": "لا إجابة",
+    "points": "\u200e+{points}",
+    "next": "التالي",
+    "toResult": "عرض النتيجة",
+    "opponentAnswering": "{name} يجيب الآن …",
+    "yourAnswer": "إجابتك: {answer}",
+    "countdown": "({seconds})",
+    "giveUp": "انسحاب",
+    "giveUpTitle": "هل تريد الانسحاب حقًا؟",
+    "giveUpText": "ستُحسب المبارزة خسارة.",
+    "giveUpCancel": "إلغاء",
+    "giveUpConfirm": "انسحاب",
+    "hintButton": "جوكر 50:50",
+    "hintLetterButton": "جوكر الحرف",
+    "hintsLeft": "المتبقي: {left}",
+    "hintTaken": "استُخدم الجوكر",
+    "hintLetter": "الحرف الأول (من دون «ال»): {letter}",
+    "hintRemoved": "حُذفت: {answers}",
+    "hintBadge": "جوكر",
+    "hintFree": "الجوكر لا يكلّف أي نقاط",
+    "hintCost": "الجوكر \u200e−0",
+    "pointsParts": "{base} + {speed} للسرعة"
+  },
+  "Result": {
+    "won": "فزت!",
+    "lost": "خسرت",
+    "draw": "تعادل",
+    "score": "{me} : {opponent}",
+    "byLevel": "الإجابات الصحيحة حسب الصعوبة",
+    "levelLine": "{correct} من {total}",
+    "missed": "تدرّب على هذه",
+    "noMissed": "كل الإجابات صحيحة، رائع!",
+    "rematch": "مبارزة ثأر",
+    "home": "إلى البداية",
+    "forfeited": "لقد انسحبت.",
+    "opponentForfeited": "انسحب {name}."
+  },
+  "QuizMap": {
+    "question": "ما الدولة المحددة؟",
+    "typeLabel": "اكتب اسم الدولة",
+    "promptLabel": "الدولة المحددة على خريطة العالم"
+  },
+  "QuizCapitals": {
+    "question": "ما هي العاصمة؟",
+    "typeLabel": "اكتب اسم العاصمة",
+    "promptLabel": "الدولة التي نسأل عن عاصمتها"
+  },
+  "QuizFlags": {
+    "question": "ما هذه الدولة؟",
+    "typeLabel": "اكتب اسم الدولة",
+    "promptLabel": "علم"
+  },
+  "Online": {
+    "inviteTitle": "ادعُ صديقًا",
+    "inviteText": "مبارزة أعلام، المستوى: {level}. ما اسمك؟",
+    "name": "اسمك",
+    "create": "أنشئ المبارزة",
+    "joinTitle": "لديك تحدٍّ!",
+    "joinText": "اكتب اسمك والعب. لا تحتاج إلى حساب.",
+    "joinHost": "{name} يتحداك في مبارزة أعلام.",
+    "join": "انضم",
+    "lobbyTitle": "اقتربنا من البداية",
+    "lobbyLevel": "الأعلام · {level}",
+    "shareText": "أرسل هذا الرابط إلى صديقك:",
+    "link": "رابط الدعوة",
+    "copy": "انسخ الرابط",
+    "copied": "تم النسخ!",
+    "copyFailed": "لم ينجح النسخ. حدّد الرابط وانسخه بنفسك.",
+    "waiting": "بانتظار خصمك …",
+    "opponentHere": "وصل {name}!",
+    "start": "ابدأ المبارزة",
+    "hostStarts": "خصمك هو من يبدأ المبارزة.",
+    "countdown": "المبارزة ضد {name} تبدأ خلال",
+    "newDuel": "مبارزة جديدة",
+    "home": "العودة إلى البداية",
+    "loading": "جارٍ الاتصال …",
+    "reconnecting": "انقطع الاتصال، جارٍ إعادة الاتصال …",
+    "offlineTitle": "لا يوجد اتصال",
+    "offlineText": "خادم اللعبة لا يستجيب. تحقق من اتصالك بالإنترنت. ما زال بإمكانك اللعب ضد الروبوت.",
+    "unavailableTitle": "المبارزات عبر الإنترنت غير متاحة هنا بعد",
+    "unavailableText": "لم يتم إعداد المبارزات عبر الإنترنت بعد. يمكنك اللعب ضد الروبوت الآن.",
+    "errorTitle": "لم ينجح ذلك",
+    "previewTitle": "لديك تحدٍّ في مبارزة أسئلة!",
+    "previewText": "تعرّف على الأعلام، كن أسرع، واربح. اضغط على الرابط والعب فورًا.",
+    "errors": {
+      "already-started": "المبارزة جارية بالفعل.",
+      "answered": "لقد أجبت بالفعل، لذلك لم يعد الجوكر ممكنًا.",
+      "duel-full": "في هذه المبارزة لاعبان بالفعل.",
+      "duel-not-found": "هذه المبارزة غير موجودة. تحقق من الرابط.",
+      "invalid-code": "رابط الدعوة غير صحيح. تحقق من الرابط.",
+      "invalid-name": "يجب أن يتكوّن الاسم من 1 إلى 24 حرفًا.",
+      "late": "فات الأوان، انتهى الوقت.",
+      "no-hints-left": "لم يبقَ لديك أي جوكر.",
+      "no-opponent": "خصمك لم يصل بعد.",
+      "not-joinable": "لم يعد بالإمكان الانضمام إلى هذه المبارزة.",
+      "unknown": "حدث خطأ ما. حاول مرة أخرى."
+    }
+  }
+}

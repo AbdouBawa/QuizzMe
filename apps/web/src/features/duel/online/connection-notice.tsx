@@ -32,8 +32,8 @@ function LostConnection() {
       sx={{
         position: "fixed",
         top: 8,
-        left: "50%",
-        transform: "translateX(-50%)",
+        insetInline: 0,
+        mx: "auto",
         zIndex: "snackbar",
         width: "max-content",
         maxWidth: "calc(100vw - 16px)",

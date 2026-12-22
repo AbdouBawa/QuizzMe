@@ -40,6 +40,9 @@ Nutzeridee vom 2026-12-21: `packages/quizzes/capitals`, Land gezeigt, Hauptstadt
 ## T6b Verwechselbare Antworten ✅
 Nutzerwunsch vom 2026-12-21: falsche Antworten aus ähnlichen Flaggen, Nachbarländern, gleichem Kontinent (ADR-0016).
 
+## T9 Arabisch ✅
+Nutzerwunsch vom 2026-12-22: Die ganze App ist auf Arabisch spielbar (`/ar`), von rechts nach links, mit arabischer Schrift. Ländernamen und Hauptstädte auf Arabisch, Tippen verzeiht übliche Schreibweisen (mit und ohne „ال“, ة/ه, ى/ي, Vokalzeichen). Offen: Ein Muttersprachler sollte Texte und Namen einmal durchsehen.
+
 ## Später (nur Vorschläge, erst nach Rückfrage)
 - Lernmodus (Leitner), Konten (Gast wird Konto), Rangliste, Blitz-Modus, weitere Quizze, Capacitor.
 - „Schnelles Spiel“: zufälliger Gegner mit gleichem Quiz und gleicher Schwierigkeit (offene Frage).

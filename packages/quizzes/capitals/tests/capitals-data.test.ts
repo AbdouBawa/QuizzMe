@@ -8,7 +8,7 @@ describe("capitals data", () => {
     expect([...CAPITALS.keys()].toSorted()).toEqual(countries.map((country) => country.id));
   });
 
-  test("every capital has a non-empty name in de, en and fr", () => {
+  test("every capital has a non-empty name in every language", () => {
     for (const capital of CAPITALS.values()) {
       for (const locale of NAME_LOCALES) {
         expect(capital.names[locale].length, `${capital.countryId}/${locale}`).toBeGreaterThan(0);
@@ -55,6 +55,8 @@ describe("capitals data", () => {
     expect(capitalName("EG", "de")).toBe("Kairo");
     expect(capitalName("US", "de")).toBe("Washington, D.C.");
     expect(capitalName("DK", "fr")).toBe("Copenhague");
+    expect(capitalName("DE", "ar")).toBe("برلين");
+    expect(capitalName("DZ", "ar")).toBe("الجزائر العاصمة");
     expect(capitalName("DK", "de-AT")).toBe("Kopenhagen");
     expect(capitalName("DK", "xx")).toBe("Copenhagen");
     expect(capitalName("ZZ", "de")).toBe("ZZ");

@@ -14,7 +14,7 @@
     "quizzes": "Quizze"
   },
   "LanguageSwitcher": {
-    "switchTo": "English"
+    "label": "Sprache wechseln"
   },
   "Quizzes": {
     "flags": "Flaggen",

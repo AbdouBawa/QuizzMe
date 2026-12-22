@@ -10,6 +10,8 @@ export { default as DialogContent } from "@mui/material/DialogContent";
 export { default as DialogContentText } from "@mui/material/DialogContentText";
 export { default as DialogTitle } from "@mui/material/DialogTitle";
 export { default as LinearProgress } from "@mui/material/LinearProgress";
+export { default as Menu } from "@mui/material/Menu";
+export { default as MenuItem } from "@mui/material/MenuItem";
 export { default as Paper } from "@mui/material/Paper";
 export { default as Stack } from "@mui/material/Stack";
 export { default as TextField } from "@mui/material/TextField";

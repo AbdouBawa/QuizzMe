@@ -8,8 +8,8 @@ import oceania from "./data/countries/oceania.json";
 export type Continent = "africa" | "americas" | "asia" | "europe" | "oceania";
 
 /** Languages with names and aliases. */
-export type NameLocale = "de" | "en" | "fr";
-export const NAME_LOCALES: readonly NameLocale[] = ["de", "en", "fr"];
+export type NameLocale = "de" | "en" | "fr" | "ar";
+export const NAME_LOCALES: readonly NameLocale[] = ["de", "en", "fr", "ar"];
 
 /** A country: ISO 3166-1 alpha-2 id (upper case), continent, default difficulty, aliases. */
 export interface Country {

@@ -30,7 +30,7 @@ Anlass: unabhängige Prüfung. Der Code ist gut, aber zu viel Aufwand ging in Di
 - **Duell-Wertung**: Beide bekommen dieselbe Frage gleichzeitig. Richtig gibt 500 Punkte plus bis zu 500 Zeitbonus. Die Zeit misst der Server. „Wer zuerst richtig antwortet, gewinnt“ kommt später als eigener Blitz-Modus.
 - **Lernmodus**: Training allein pro Kategorie mit verteilter Wiederholung. Fehler aus Duellen fließen ein.
 - **Login optional**: Gäste spielen sofort (Name + Einladungslink, Fortschritt lokal). Ein Konto bringt Profil, Fortschritt auf allen Geräten und gewertete Spiele mit Rangliste. Die Rangliste gibt es nur mit Konto. Ein Gast kann ein Konto erstellen und behält dabei seinen Fortschritt.
-- **Sprachen**: Die App ist mindestens auf **Deutsch und Englisch** nutzbar, Pflicht ab Tag 1. Umschaltbar über den Sprach-Button oben auf der Startseite und in den Einstellungen. Alle Texte kommen aus Übersetzungsdateien. Ländernamen gibt es in vielen Sprachen über `Intl.DisplayNames` (CLDR) plus eine Alias-Liste.
+- **Sprachen**: Die App ist mindestens auf **Deutsch und Englisch** nutzbar, Pflicht ab Tag 1. Dazu **Arabisch** (Nutzer am 2026-12-22: „also ich will das man die auch auf arabisch spielen kann“), von rechts nach links. Umschaltbar über den Sprach-Button oben auf der Startseite und in den Einstellungen. Alle Texte kommen aus Übersetzungsdateien. Ländernamen gibt es in vielen Sprachen über `Intl.DisplayNames` (CLDR) plus eine Alias-Liste.
 - **Plattform**: Web-App für Handys zuerst, als PWA installierbar. Später wird derselbe Code mit Capacitor als iOS- und Android-App verpackt. Kein React Native, kein Kotlin oder Swift.
 
 ## Design

@@ -2,7 +2,12 @@
   {
     "id": "AE",
     "level": "medium",
-    "aliases": { "de": ["VAE", "Emirate"], "en": ["UAE", "Emirates"], "fr": ["EAU", "Émirats"] }
+    "aliases": {
+      "de": ["VAE", "Emirate"],
+      "en": ["UAE", "Emirates"],
+      "fr": ["EAU", "Émirats"],
+      "ar": ["الإمارات"]
+    }
   },
   { "id": "AF", "level": "medium", "aliases": {} },
   { "id": "AM", "level": "hard", "aliases": {} },
@@ -22,7 +27,12 @@
   {
     "id": "KG",
     "level": "hard",
-    "aliases": { "de": ["Kirgistan"], "en": ["Kirghizia"], "fr": ["Kirghizie"] }
+    "aliases": {
+      "de": ["Kirgistan"],
+      "en": ["Kirghizia"],
+      "fr": ["Kirghizie"],
+      "ar": ["قرغيزستان"]
+    }
   },
   { "id": "KH", "level": "hard", "aliases": {} },
   { "id": "KP", "level": "medium", "aliases": {} },
@@ -31,14 +41,14 @@
   { "id": "KZ", "level": "medium", "aliases": {} },
   { "id": "LA", "level": "hard", "aliases": {} },
   { "id": "LB", "level": "medium", "aliases": {} },
-  { "id": "LK", "level": "medium", "aliases": {} },
+  { "id": "LK", "level": "medium", "aliases": { "ar": ["سري لانكا"] } },
   {
     "id": "MM",
     "level": "hard",
-    "aliases": { "de": ["Burma", "Birma"], "en": ["Burma"], "fr": ["Birmanie"] }
+    "aliases": { "de": ["Burma", "Birma"], "en": ["Burma"], "fr": ["Birmanie"], "ar": ["بورما"] }
   },
   { "id": "MN", "level": "medium", "aliases": {} },
-  { "id": "MV", "level": "hard", "aliases": {} },
+  { "id": "MV", "level": "hard", "aliases": { "ar": ["المالديف"] } },
   { "id": "MY", "level": "medium", "aliases": {} },
   { "id": "NP", "level": "medium", "aliases": {} },
   { "id": "OM", "level": "hard", "aliases": {} },
@@ -50,25 +60,31 @@
     "aliases": {
       "de": ["Palästinensische Autonomiegebiete"],
       "en": ["Palestinian Territories"],
-      "fr": ["Territoires palestiniens"]
+      "fr": ["Territoires palestiniens"],
+      "ar": ["دولة فلسطين", "الأراضي الفلسطينية"]
     }
   },
   { "id": "QA", "level": "medium", "aliases": {} },
-  { "id": "SA", "level": "easy", "aliases": {} },
+  { "id": "SA", "level": "easy", "aliases": { "ar": ["السعودية"] } },
   { "id": "SG", "level": "medium", "aliases": {} },
   { "id": "SY", "level": "medium", "aliases": {} },
-  { "id": "TH", "level": "easy", "aliases": {} },
+  { "id": "TH", "level": "easy", "aliases": { "ar": ["تايلند"] } },
   { "id": "TJ", "level": "hard", "aliases": {} },
   {
     "id": "TL",
     "level": "hard",
-    "aliases": { "de": ["Osttimor"], "en": ["East Timor"], "fr": ["Timor-Leste"] }
+    "aliases": {
+      "de": ["Osttimor"],
+      "en": ["East Timor"],
+      "fr": ["Timor-Leste"],
+      "ar": ["تيمور الشرقية"]
+    }
   },
   { "id": "TM", "level": "hard", "aliases": {} },
   {
     "id": "TR",
     "level": "easy",
-    "aliases": { "de": ["Türkiye"], "en": ["Turkey"], "fr": ["Türkiye"] }
+    "aliases": { "de": ["Türkiye"], "en": ["Turkey"], "fr": ["Türkiye"], "ar": ["تركيا"] }
   },
   {
     "id": "TW",

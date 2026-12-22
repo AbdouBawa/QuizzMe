@@ -14,6 +14,15 @@ describe("normalize", () => {
   });
 });
 
+describe("normalize, Arabic", () => {
+  test("hamzas, vowel signs, stretching strokes and look-alike endings", () => {
+    expect(normalize("أَلْمانيا")).toBe(normalize("المانيا"));
+    expect(normalize("سورية")).toBe(normalize("سوريه"));
+    expect(normalize("مـصـر")).toBe(normalize("مصر"));
+    expect(normalize("موسكى")).toBe(normalize("موسكي"));
+  });
+});
+
 describe("damerauLevenshtein", () => {
   test("basic edits", () => {
     expect(damerauLevenshtein("iran", "iran")).toBe(0);

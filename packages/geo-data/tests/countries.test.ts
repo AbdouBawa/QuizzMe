@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { countries, getCountry, parseCountries } from "../src/countries";
 import { countryName, countryNameEntries } from "../src/names";
+import ar from "../src/data/names/ar.json";
 import de from "../src/data/names/de.json";
 import en from "../src/data/names/en.json";
 import fr from "../src/data/names/fr.json";
@@ -42,8 +43,8 @@ describe("countries", () => {
 });
 
 describe("names", () => {
-  test("static tables cover every country in de, en and fr", () => {
-    for (const table of [de, en, fr] as Record<string, string>[]) {
+  test("static tables cover every country in every language", () => {
+    for (const table of [de, en, fr, ar] as Record<string, string>[]) {
       expect(Object.keys(table).toSorted()).toEqual(countries.map((c) => c.id));
     }
   });
@@ -54,6 +55,8 @@ describe("names", () => {
       "Chad",
       "Tchad",
     ]);
+    expect(countryName("TD", "ar")).toBe("تشاد");
+    expect(countryName("PS", "ar")).toBe("فلسطين");
     expect(countryName("CD", "en")).toBe("DR Congo");
     expect(countryName("CG", "de")).toBe("Republik Kongo");
     expect(countryName("BA", "en")).toBe("Bosnia and Herzegovina");

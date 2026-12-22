@@ -8,6 +8,7 @@ Stand: 2026-12-22. Kurz halten (etwa eine Bildschirmseite). Ältere Details: Git
 - Gegen den Bot spielbar: `/de/play`. Flaggen, Karte und Hauptstädte, Leicht/Mittel/Schwer, mit zwei Jokern pro Duell (T6c).
 - T7 Online-Duell mit Einladungslink (nur Flaggen): `/de/invite`, der Freund öffnet `/d/<Code>`. Mit zwei getrennten Browsern komplett durchgespielt.
 - Spielbildschirm nach Rückmeldung umgebaut: alles passt ohne Scrollen auf den Bildschirm, Karte mit klar markiertem Land.
+- Sprachen: Deutsch, Englisch und Arabisch (T9, `/ar`, von rechts nach links). Umschalten über den Sprach-Knopf oben auf der Startseite.
 - GitHub-Prüfung: `.github/workflows/ci.yml` (npm ci, lint, typecheck, test, build, format:check, Node aus `.nvmrc`).
 
 ## In Arbeit
@@ -27,6 +28,7 @@ Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben
 - GitHub-Prüfung bekommt 4 GB Speicher (`NODE_OPTIONS` in `ci.yml`), weil ESLint mit 2 GB abstürzte. Regeln unverändert.
 - In `docs/HANDOVER.md` steht neu die Joker-Vorgabe des Nutzers (zwei pro Duell).
 - Startseite nach dem Prototyp (Nutzerwunsch vom 2026-12-22): „Freund einladen“, „Gegen Bot spielen“, drei Quiz-Kacheln. Eine Kachel öffnet die Einrichtung mit gewähltem Quiz (`/play?quiz=map`). Lernmodus, Anmelden, Rangliste und Profil aus dem Prototyp fehlen auf der Seite, weil es sie noch nicht gibt. „Freund einladen“ startet von dort immer Flaggen auf „Mittel“.
+- Arabisch: Texte, Länder- und Städtenamen hat die KI geschrieben, ein Muttersprachler sollte sie durchsehen. Zusätzliche Schrift Cairo, neue Pakete `@mui/stylis-plugin-rtl` und `stylis`. Der Joker-Buchstabe lässt „ال“ weg, sonst wäre er oft wertlos.
 - Expressive-Formen (cookie, clover, sunny) kommen aus `ExpressiveShape` in `packages/ui`.
 - Deploy-Anleitung `docs/DEPLOY.md` und Build-Skript `scripts/vercel-build.mjs`. Ohne `CONVEX_DEPLOY_KEY` baut Vercel nur die Web-App. Mit echten Konten noch nicht ausprobiert.
 

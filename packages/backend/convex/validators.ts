@@ -25,7 +25,7 @@ export const hintValidator = v.union(
 );
 
 /** App languages; decides the language of a hint's first letter. */
-export const localeValidator = v.union(v.literal("de"), v.literal("en"));
+export const localeValidator = v.union(v.literal("de"), v.literal("en"), v.literal("ar"));
 
 export const phaseValidator = v.union(
   v.literal("lobby"),

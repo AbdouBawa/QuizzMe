@@ -21,6 +21,24 @@ describe("country names with the real data", () => {
     expect(clashes).toEqual([]);
   });
 
+  test("typed Arabic names count with or without article, hamza and dots", () => {
+    const typed = [
+      ["ألمانيا", "DE"],
+      ["المانيا", "DE"],
+      ["الصين", "CN"],
+      ["صين", "CN"],
+      ["سوريه", "SY"],
+      ["النيجر", "NE"],
+      ["نيجيريا", "NG"],
+      ["عمان", "OM"],
+      ["أمريكا", "US"],
+    ] as const;
+    for (const [text, id] of typed) expect(index.match(text), text).toBe(id);
+    expect(index.search("الم").map((hit) => hit.id)).toEqual(
+      expect.arrayContaining(["DE", "MA", "MX"]),
+    );
+  });
+
   test("every display name and alias resolves to its own country", () => {
     for (const entry of entries) {
       for (const name of entry.names) expect(index.match(name), name).toBe(entry.id);

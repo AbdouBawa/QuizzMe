@@ -1,3 +1,4 @@
+import { withoutArabicArticle } from "./arabic";
 import { damerauLevenshtein } from "./distance";
 import { normalize } from "./normalize";
 
@@ -38,8 +39,12 @@ function buildNames(entries: readonly NameEntry[]): IndexedName[] {
   const seen = new Set<string>();
   const result: IndexedName[] = [];
   for (const entry of entries) {
-    for (const name of entry.names) {
-      const key = normalize(name);
+    // Arabic names also count without the article: "صين" for "الصين".
+    const spellings = entry.names.flatMap((name) => [
+      { name, key: normalize(name) },
+      { name, key: normalize(withoutArabicArticle(name)) },
+    ]);
+    for (const { name, key } of spellings) {
       const unique = `${entry.id}\u0000${key}`;
       if (key === "" || seen.has(unique)) continue;
       seen.add(unique);

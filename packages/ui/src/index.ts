@@ -10,6 +10,8 @@ export {
   DialogContentText,
   DialogTitle,
   LinearProgress,
+  Menu,
+  MenuItem,
   Paper,
   Stack,
   TextField,

@@ -1,4 +1,5 @@
 // The hint ("Joker" in the app): at most one per question, only a few per player and duel.
+import { withoutArabicArticle } from "../answer/arabic";
 import { evaluateSubmission, type SubmissionInput } from "../duel/duel-machine";
 import type { Question } from "../model/question";
 import { createSeededRng, shuffle } from "../ports/rng";
@@ -29,7 +30,8 @@ export function createHint(question: Question, name: string, seed: number): Hint
       return { kind: "remove", removed: shuffle(rng, wrong).slice(0, count) };
     }
     case "type": {
-      const first = name.codePointAt(0);
+      // Nearly every second Arabic name starts with the article, so it would give nothing away.
+      const first = withoutArabicArticle(name).codePointAt(0);
       return { kind: "letter", letter: first === undefined ? "" : String.fromCodePoint(first) };
     }
   }

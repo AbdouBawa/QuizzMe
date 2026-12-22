@@ -1,11 +1,13 @@
-import { createTheme } from "@mui/material/styles";
+import { createTheme, type Theme, type ThemeOptions } from "@mui/material/styles";
 import { colors } from "./colors";
 
 // The app sets this CSS variable on <html> via next/font (Roboto Flex).
-const fontFamily = "var(--font-roboto-flex), system-ui, sans-serif";
+const fontFamily = "var(--font-roboto-flex), var(--font-arabic, system-ui), system-ui, sans-serif";
 const springEasing = "cubic-bezier(.34,1.56,.64,1)";
 
-export const theme = createTheme({
+export type Direction = "ltr" | "rtl";
+
+const baseTheme: ThemeOptions = {
   cssVariables: true,
   palette: {
     primary: { main: colors.petrol, contrastText: colors.lime },
@@ -27,6 +29,14 @@ export const theme = createTheme({
   },
   transitions: { easing: { easeOut: springEasing } },
   components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        // Extra space between letters would tear the joined Arabic letters apart.
+        "[lang=ar] *": { letterSpacing: "0 !important" },
+        // Arabic has dots and marks far above and below the line; tight headings would overlap.
+        "[lang=ar] h1": { lineHeight: "1.35 !important" },
+      },
+    },
     MuiButton: {
       styleOverrides: {
         root: { borderRadius: 9999, minHeight: 48 },
@@ -43,4 +53,10 @@ export const theme = createTheme({
       },
     },
   },
-});
+};
+
+/** One theme per reading direction; everything else is the same. */
+export const themes: Readonly<Record<Direction, Theme>> = {
+  ltr: createTheme(baseTheme),
+  rtl: createTheme({ ...baseTheme, direction: "rtl" }),
+};

@@ -1,10 +1,10 @@
 [
-  { "id": "AG", "level": "hard", "aliases": {} },
+  { "id": "AG", "level": "hard", "aliases": { "ar": ["أنتيغوا"] } },
   { "id": "AR", "level": "easy", "aliases": {} },
   { "id": "BB", "level": "hard", "aliases": {} },
   { "id": "BO", "level": "medium", "aliases": {} },
   { "id": "BR", "level": "easy", "aliases": {} },
-  { "id": "BS", "level": "medium", "aliases": {} },
+  { "id": "BS", "level": "medium", "aliases": { "ar": ["البهاما", "الباهاماس"] } },
   { "id": "BZ", "level": "hard", "aliases": {} },
   { "id": "CA", "level": "easy", "aliases": {} },
   { "id": "CL", "level": "easy", "aliases": {} },
@@ -12,11 +12,15 @@
   { "id": "CR", "level": "medium", "aliases": {} },
   { "id": "CU", "level": "easy", "aliases": {} },
   { "id": "DM", "level": "hard", "aliases": {} },
-  { "id": "DO", "level": "medium", "aliases": { "de": ["Dom Rep"], "en": ["Dom Rep"] } },
+  {
+    "id": "DO",
+    "level": "medium",
+    "aliases": { "de": ["Dom Rep"], "en": ["Dom Rep"], "ar": ["الدومينيكان"] }
+  },
   { "id": "EC", "level": "medium", "aliases": {} },
   { "id": "GD", "level": "hard", "aliases": {} },
   { "id": "GT", "level": "hard", "aliases": {} },
-  { "id": "GY", "level": "hard", "aliases": {} },
+  { "id": "GY", "level": "hard", "aliases": { "ar": ["غويانا"] } },
   { "id": "HN", "level": "hard", "aliases": {} },
   { "id": "HT", "level": "medium", "aliases": {} },
   { "id": "JM", "level": "easy", "aliases": {} },
@@ -26,7 +30,8 @@
     "aliases": {
       "de": ["Saint Kitts und Nevis"],
       "en": ["St. Kitts and Nevis"],
-      "fr": ["Saint-Kitts-et-Nevis"]
+      "fr": ["Saint-Kitts-et-Nevis"],
+      "ar": ["سانت كيتس"]
     }
   },
   { "id": "LC", "level": "hard", "aliases": { "de": ["Saint Lucia"], "en": ["St. Lucia"] } },
@@ -34,26 +39,28 @@
   { "id": "NI", "level": "hard", "aliases": {} },
   { "id": "PA", "level": "medium", "aliases": {} },
   { "id": "PE", "level": "medium", "aliases": {} },
-  { "id": "PY", "level": "medium", "aliases": {} },
+  { "id": "PY", "level": "medium", "aliases": { "ar": ["الباراغواي"] } },
   { "id": "SR", "level": "hard", "aliases": {} },
   { "id": "SV", "level": "hard", "aliases": {} },
-  { "id": "TT", "level": "medium", "aliases": {} },
+  { "id": "TT", "level": "medium", "aliases": { "ar": ["ترينيداد"] } },
   {
     "id": "US",
     "level": "easy",
     "aliases": {
       "de": ["USA", "Vereinigte Staaten von Amerika", "Amerika"],
       "en": ["USA", "US", "United States of America", "America"],
-      "fr": ["États-Unis d'Amérique", "USA"]
+      "fr": ["États-Unis d'Amérique", "USA"],
+      "ar": ["أمريكا", "أميركا", "الولايات المتحدة الأمريكية"]
     }
   },
-  { "id": "UY", "level": "medium", "aliases": {} },
+  { "id": "UY", "level": "medium", "aliases": { "ar": ["الأوروغواي"] } },
   {
     "id": "VC",
     "level": "hard",
     "aliases": {
       "de": ["Saint Vincent und die Grenadinen"],
-      "en": ["St. Vincent and the Grenadines"]
+      "en": ["St. Vincent and the Grenadines"],
+      "ar": ["سانت فنسنت"]
     }
   },
   { "id": "VE", "level": "medium", "aliases": {} }

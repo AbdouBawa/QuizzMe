@@ -1,18 +1,27 @@
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { QuizzMeThemeProvider } from "@quizzme/ui";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Roboto_Flex } from "next/font/google";
+import { Cairo, Roboto_Flex } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { routing } from "@/i18n/routing";
+import { directionOf, routing } from "@/i18n/routing";
 
 const robotoFlex = Roboto_Flex({
   subsets: ["latin"],
   axes: ["wdth"],
   variable: "--font-roboto-flex",
   display: "swap",
+  // The generated fallback is Arial. It has Arabic letters and would win over the Arabic font.
+  adjustFontFallback: false,
+});
+
+// Roboto Flex has no Arabic letters. The browser loads this font only when a text needs it.
+const arabicFont = Cairo({
+  subsets: ["arabic"],
+  variable: "--font-arabic",
+  display: "swap",
+  preload: false,
 });
 
 interface LocaleLayoutProps {
@@ -37,14 +46,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 
+  const direction = directionOf(locale);
   return (
-    <html lang={locale} className={robotoFlex.variable}>
+    <html lang={locale} dir={direction} className={`${robotoFlex.variable} ${arabicFont.variable}`}>
       <body>
-        <AppRouterCacheProvider>
-          <QuizzMeThemeProvider>
-            <NextIntlClientProvider>{children}</NextIntlClientProvider>
-          </QuizzMeThemeProvider>
-        </AppRouterCacheProvider>
+        <QuizzMeThemeProvider direction={direction}>
+          <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        </QuizzMeThemeProvider>
       </body>
     </html>
   );
