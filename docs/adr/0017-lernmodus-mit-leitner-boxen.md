@@ -14,9 +14,9 @@ Vorbilder: Duolingo sammelt Fehler in einem eigenen Übungsbereich und lässt je
 
 - **Lernstand pro Item** (`ReviewItem`): Box 1 bis 5. Falsch → Box 1, sofort fällig. Richtig, wenn fällig → eine Box weiter, wieder fällig nach 1, 3 und 7 Tagen, danach gelernt. Vier Stunden Toleranz, damit „morgen etwas früher“ zählt. Richtig vor dem Termin oder mit Joker ändert nichts. Nie falsch und richtig beantwortet = gelernt.
 - **Muster:** Zu jedem Fehler wird die falsche Antwort gemerkt. Daraus entstehen Verwechslungspaare und der Kontinent mit den meisten offenen Fehlern (ab 3).
-- **Übungsrunde:** bis zu 10 Fragen ohne Uhr, dringendste zuerst ausgewählt, dann gemischt. Freie Plätze gehen an das verwechselte Gegenstück, sonst wäre die Lösung bei „Norwegen oder Island?“ immer dieselbe. Die Verwechslung steht immer mit zur Auswahl. Nach einem Fehler sieht man beide Bilder nebeneinander, die Frage kommt nach drei anderen noch einmal.
+- **Übungsrunde:** bis zu 10 Fragen ohne Uhr, dringendste zuerst ausgewählt, dann gemischt. Freie Plätze gehen an das verwechselte Gegenstück, sonst wäre die Lösung bei „Norwegen oder Island?“ immer dieselbe. Die Verwechslung steht immer mit zur Auswahl. Nach einem Fehler sieht man beide Bilder nebeneinander, die Frage kommt nach drei anderen noch einmal. Wurde schon alles einmal gefragt, bietet „Auffrischen“ 10 beliebige Fragen an.
 - **Antwortart nach Box:** Box 1 = 4 Antworten, Box 2 = 6 Antworten, ab Box 3 tippen.
-- **Speicher:** `localStorage`, Schlüssel `quizzme.learning.v1`. Die letzten 500 Runden-Schlüssel werden gemerkt, damit Neuladen keine Runde doppelt zählt. Ist der Speicher gesperrt, gilt der Stand bis zum Schließen der Seite.
+- **Speicher:** `localStorage`, Schlüssel `quizzme.learning.v1`. Die letzten 5000 Runden-Schlüssel werden gemerkt, damit Neuladen oder ein alter Link keine Runde doppelt zählt. Gibt jemand auf, zählt die gerade offene Frage nicht als Fehler. Ist der Speicher gesperrt, gilt der Stand bis zum Schließen der Seite.
 - Das ungenutzte Interface `ProgressStore` ist entfernt. Es gibt nur eine Umsetzung.
 
 ## Alternativen

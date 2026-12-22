@@ -12,8 +12,8 @@ export interface RecordedAnswer extends ReviewAnswer {
   readonly key?: string;
 }
 
-/** Enough for 50 duels; older rounds are not on screen any more. */
-const KEPT_KEYS = 500;
+/** Enough for 500 duels: an old link shows its result again and must not count twice. */
+const KEPT_KEYS = 5000;
 
 const idOf = (item: Pick<ReviewItem, "quizId" | "itemId">) => `${item.quizId}/${item.itemId}`;
 

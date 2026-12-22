@@ -1,12 +1,6 @@
 // The learning progress in this browser (localStorage). There are no accounts yet.
 import { FIRST_BOX, LEARNED_BOX, type ReviewItem } from "@quizzme/quiz-core";
 
-/** The small part of the Storage API used here, so tests can pass a fake. */
-export interface ProgressStoragePort {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-}
-
 export interface LearningProgress {
   readonly items: readonly ReviewItem[];
   /** Duel rounds that were counted already, so a reload never counts a mistake twice. */
@@ -55,7 +49,7 @@ export function parseProgress(raw: string | null): LearningProgress {
 }
 
 /** The browser's localStorage, or null where it is missing or blocked. */
-export function progressStorage(): ProgressStoragePort | null {
+export function progressStorage(): Storage | null {
   try {
     return globalThis.localStorage;
   } catch {

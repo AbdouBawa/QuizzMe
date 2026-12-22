@@ -20,6 +20,13 @@ export function confusions(items: readonly ReviewItem[]): Confusion[] {
   return [...pairs.values()].toSorted((x, y) => y.count - x.count);
 }
 
+/** What an item is mixed up with most often, whichever of the two was asked; null if nothing. */
+export function rivalOf(items: readonly ReviewItem[], itemId: string): string | null {
+  const pair = confusions(items).find(({ a, b }) => a === itemId || b === itemId);
+  if (!pair) return null;
+  return pair.a === itemId ? pair.b : pair.a;
+}
+
 export interface WeakGroup<TGroup extends string> {
   readonly group: TGroup;
   readonly count: number;

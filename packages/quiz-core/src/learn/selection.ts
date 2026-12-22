@@ -4,7 +4,7 @@ import { shuffle, type Rng } from "../ports/rng";
 import { isDue, isLearned, mainConfusion, type ReviewItem } from "./review";
 
 /** Questions in one practice session (short enough to do one every day). */
-export const PRACTICE_COUNT = 10;
+const PRACTICE_COUNT = 10;
 
 /** Most urgent first: lowest box, then missed most often, then waiting longest. */
 const byUrgency = (a: ReviewItem, b: ReviewItem): number =>
@@ -43,21 +43,24 @@ export function pickMistakes(
   return shuffle(rng, [...picked].slice(0, PRACTICE_COUNT));
 }
 
-/** Items that were never answered so far: easy ones first, random within a level. */
+/**
+ * Items that were never answered so far: easy ones first, random within a level. Once all were
+ * asked, any items to refresh them.
+ */
 export function pickNewItems(
   pool: readonly QuizItem[],
   items: readonly ReviewItem[],
   rng: Rng,
-  count = PRACTICE_COUNT,
 ): string[] {
   const seen = new Set(items.map((item) => item.itemId));
-  const fresh = pool.filter((item) => !seen.has(item.id));
+  const unseen = pool.filter((item) => !seen.has(item.id));
+  const fresh = unseen.length > 0 ? unseen : pool;
   return LEVELS.flatMap((level) =>
     shuffle(
       rng,
       fresh.filter((item) => item.level === level),
     ),
   )
-    .slice(0, count)
+    .slice(0, PRACTICE_COUNT)
     .map((item) => item.id);
 }

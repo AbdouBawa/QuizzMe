@@ -7,6 +7,7 @@ import { LearnCard } from "@/features/home/learn-card";
 import { LearnPage } from "@/features/learn/learn-page";
 import { PROGRESS_KEY } from "@/progress/progress-storage";
 import { readProgress, recordAnswers } from "@/progress/progress-store";
+import { getQuizEntry } from "@/quiz/registry";
 import { renderGerman } from "./dom-helpers";
 
 // The locale-aware Link needs the Next runtime; a plain anchor is enough for this test.
@@ -107,4 +108,34 @@ test("a well-known mistake must be typed", () => {
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "Norwegen" } });
   click("Antworten");
   expect(boxOf("NO")).toBe(4);
+});
+
+test("the keyboard goes on: from the answer to the next button to the next question", () => {
+  miss("NO");
+  renderGerman(<LearnPage />);
+  click("Fehler üben");
+  expect(document.activeElement?.textContent).toBe("Welches Land ist das?");
+  click("Weiß ich nicht");
+  expect(document.activeElement?.textContent).toBe("Weiter");
+  click("Weiter");
+  expect(document.activeElement?.textContent).toBe("Welches Land ist das?");
+  click("Norwegen");
+  click("Weiter");
+  expect(document.activeElement?.textContent).toBe("Geschafft!");
+});
+
+test("with everything known it can still be refreshed", () => {
+  const items = getQuizEntry("flags").definition.items.map(({ id }) => ({
+    quizId: "flags",
+    itemId: id,
+    box: 5,
+    dueAt: 0,
+    misses: 0,
+    confusedWith: {},
+  }));
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify({ items, counted: [] }));
+  renderGerman(<LearnPage quiz="flags" />);
+  expect(screen.queryByRole("button", { name: "Neues lernen" })).toBeNull();
+  click("Auffrischen");
+  expect(screen.getByText("0 von 10")).toBeTruthy();
 });

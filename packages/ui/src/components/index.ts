@@ -17,4 +17,4 @@ export { default as Stack } from "@mui/material/Stack";
 export { default as TextField } from "@mui/material/TextField";
 export { default as ToggleButton } from "@mui/material/ToggleButton";
 export { default as ToggleButtonGroup } from "@mui/material/ToggleButtonGroup";
-export { default as Typography } from "@mui/material/Typography";
+export { default as Typography, type TypographyProps } from "@mui/material/Typography";

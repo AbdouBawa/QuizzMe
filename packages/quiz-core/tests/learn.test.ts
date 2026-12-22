@@ -13,6 +13,7 @@ import {
   pickMistakes,
   pickNewItems,
   review,
+  rivalOf,
   startPractice,
   weakestGroup,
   type PracticeSession,
@@ -114,6 +115,11 @@ describe("choosing what to practise", () => {
     expect(picked).not.toContain("easy-0");
     expect(picked).not.toContain("easy-1");
   });
+
+  test("once everything was asked there is still something to refresh", () => {
+    const all = pool.map((item) => missed(item.id, { box: LEARNED_BOX }));
+    expect(pickNewItems(pool, all, createSeededRng(1))).toHaveLength(10);
+  });
 });
 
 describe("patterns", () => {
@@ -127,6 +133,13 @@ describe("patterns", () => {
     expect(first).toEqual({ a: "NO", b: "IS", count: 3 });
     expect(second?.count).toBe(1);
     expect(rest).toEqual([]);
+  });
+
+  test("the partner of a mix-up knows its rival, even if only one of the two was missed", () => {
+    const items = [missed("NO", { confusedWith: { IS: 1, FI: 2 } }), missed("DK")];
+    expect(rivalOf(items, "IS")).toBe("NO");
+    expect(rivalOf(items, "NO")).toBe("FI");
+    expect(rivalOf(items, "DK")).toBeNull();
   });
 
   test("a weak group needs several open mistakes", () => {

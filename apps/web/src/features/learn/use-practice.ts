@@ -5,8 +5,8 @@ import {
   createSeededRng,
   FIRST_BOX,
   isFirstTry,
-  mainConfusion,
   practiceMode,
+  rivalOf,
   startPractice,
   type Answer,
   type PracticeSession,
@@ -28,11 +28,11 @@ export interface Feedback {
 }
 
 /** The question for the first item in the queue; missed items get easier and with their rival. */
-export function practiceQuestion(plan: PracticePlan, session: PracticeSession): Question | null {
+function practiceQuestion(plan: PracticePlan, session: PracticeSession): Question | null {
   const [itemId] = session.queue;
   if (itemId === undefined) return null;
   const known = plan.items.find((item) => item.itemId === itemId);
-  const rival = session.missed[itemId] ?? mainConfusion(known);
+  const rival = session.missed[itemId] ?? rivalOf(plan.items, itemId);
   const mode = practiceMode(isFirstTry(session, itemId) ? (known?.box ?? FIRST_BOX) : FIRST_BOX);
   const request = rival === null ? { itemId, mode } : { itemId, mode, include: rival };
   const rng = createSeededRng(`${String(plan.seed)}:${String(session.answered)}`);

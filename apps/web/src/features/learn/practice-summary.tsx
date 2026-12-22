@@ -4,6 +4,7 @@ import type { PracticeSession } from "@quizzme/quiz-core";
 import { Box, Button, Container, Paper, Stack, Typography } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
 import type { QuizEntry } from "@/quiz/registry";
+import { FocusedHeading } from "./focused-heading";
 
 export interface PracticeSummaryProps {
   readonly entry: QuizEntry;
@@ -29,9 +30,9 @@ export function PracticeSummary({ entry, session, onDone }: PracticeSummaryProps
             textAlign: "center",
           }}
         >
-          <Typography variant="h1" sx={{ fontSize: "2.5rem" }}>
+          <FocusedHeading variant="h1" sx={{ fontSize: "2.5rem", outline: "none" }}>
             {t("done")}
-          </Typography>
+          </FocusedHeading>
           <Typography sx={{ fontSize: "1.25rem", fontWeight: 700 }}>
             {t("firstTry", { correct: total - missed.length, total })}
           </Typography>

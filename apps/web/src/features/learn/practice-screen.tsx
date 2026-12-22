@@ -9,6 +9,7 @@ import type { QuizEntry } from "@/quiz/registry";
 import { TypeAnswer } from "@/quiz/type-answer";
 import { Comparison } from "./comparison";
 import { FeedbackPanel } from "./feedback-panel";
+import { FocusedHeading } from "./focused-heading";
 import type { PracticePlan } from "./practice-plan";
 import { PracticeSummary } from "./practice-summary";
 import { usePractice, type Feedback } from "./use-practice";
@@ -113,13 +114,13 @@ export function PracticeScreen({ plan, onExit }: PracticeScreenProps) {
           </Paper>
         )}
       </Box>
-      <Typography
+      <FocusedHeading
+        key={session.answered}
         variant="h2"
-        component="h1"
-        sx={{ fontSize: { xs: "1.25rem", sm: "1.5rem" }, textAlign: "center" }}
+        sx={{ fontSize: { xs: "1.25rem", sm: "1.5rem" }, textAlign: "center", outline: "none" }}
       >
         {texts("question")}
-      </Typography>
+      </FocusedHeading>
       <AnswerArea
         entry={entry}
         question={question}

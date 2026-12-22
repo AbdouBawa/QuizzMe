@@ -14,11 +14,11 @@ export interface StartCardProps {
   readonly onStart: (kind: PracticeKind) => void;
 }
 
-function useStatus({ due, open }: StartCardProps) {
+function useStatus({ due, open, unseen }: StartCardProps) {
   const t = useTranslations("Learn");
   if (due > 0) return { title: t("waiting", { count: due }), text: t("howItWorks") };
   if (open > 0) return { title: t("nothingDue"), text: t("nothingDueText", { count: open }) };
-  return { title: t("noMistakes"), text: t("noMistakesText") };
+  return { title: t("noMistakes"), text: t(unseen > 0 ? "noMistakesText" : "allSeenText") };
 }
 
 /** The big card: how many mistakes wait, and the two ways to practise. */
@@ -58,7 +58,7 @@ export function StartCard(props: StartCardProps) {
               {due > 0 ? t("practiseMistakes") : t("practiseAhead")}
             </Button>
           ) : null}
-          {unseen > 0 ? (
+          {unseen > 0 || open === 0 ? (
             <Button
               variant={open > 0 ? "outlined" : "contained"}
               color="info"
@@ -68,7 +68,7 @@ export function StartCard(props: StartCardProps) {
                 onStart("new");
               }}
             >
-              {t("learnNew")}
+              {t(unseen > 0 ? "learnNew" : "refresh")}
             </Button>
           ) : null}
         </Stack>

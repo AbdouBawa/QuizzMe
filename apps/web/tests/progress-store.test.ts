@@ -32,8 +32,8 @@ const right = (index: number, itemId: string, me: boolean): PlayedRound => ({
   me: { answer: { kind: "choice", itemId }, correct: true },
   hints: { me },
 });
-const answersOf = (rounds: PlayedRound[], duelKey = "duel") =>
-  toRecordedAnswers({ entry, duelKey, rounds, locale: "de", at: 1000 });
+const answersOf = (rounds: PlayedRound[], duelKey = "duel", forfeited = false) =>
+  toRecordedAnswers({ entry, duelKey, rounds, forfeited, locale: "de", at: 1000 });
 
 beforeEach(() => {
   localStorage.clear();
@@ -69,6 +69,16 @@ describe("learning from duels", () => {
     expect(answersOf([unanswered(0)])).toHaveLength(1);
     const away = Array.from({ length: 8 }, (_, index) => unanswered(index));
     expect(answersOf([...away, wrong(8, "NO", "IS")])).toHaveLength(3);
+  });
+
+  test("a question that was open when somebody gave up is no mistake", () => {
+    const rounds = [wrong(0, "NO", "IS"), unanswered(1), wrong(2, "FI", "IS"), unanswered(3)];
+    expect(answersOf(rounds, "duel", true).map(({ key }) => key)).toEqual([
+      "duel:0",
+      "duel:1",
+      "duel:2",
+    ]);
+    expect(answersOf(rounds.slice(0, 3), "duel", true)).toHaveLength(3);
   });
 
   test("a right answer counts as known, with a joker it does not", () => {

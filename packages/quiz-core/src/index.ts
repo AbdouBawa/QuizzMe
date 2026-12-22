@@ -71,7 +71,6 @@ export {
 export {
   FIRST_BOX,
   LEARNED_BOX,
-  isDue,
   isLearned,
   mainConfusion,
   practiceMode,
@@ -79,12 +78,6 @@ export {
   type ReviewAnswer,
   type ReviewItem,
 } from "./learn/review";
-export {
-  PRACTICE_COUNT,
-  dueMistakes,
-  openMistakes,
-  pickMistakes,
-  pickNewItems,
-} from "./learn/selection";
-export { confusions, weakestGroup, type Confusion, type WeakGroup } from "./learn/patterns";
+export { dueMistakes, openMistakes, pickMistakes, pickNewItems } from "./learn/selection";
+export { confusions, rivalOf, weakestGroup, type Confusion } from "./learn/patterns";
 export { answerPractice, isFirstTry, startPractice, type PracticeSession } from "./learn/session";

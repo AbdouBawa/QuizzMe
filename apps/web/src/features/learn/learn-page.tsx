@@ -29,7 +29,7 @@ function planPractice(quizId: QuizId, kind: PracticeKind, now: number): Practice
   const rng = createSeededRng(now);
   const itemIds =
     kind === "mistakes" ? pickMistakes(pool, items, now, rng) : pickNewItems(pool, items, rng);
-  return { quizId, kind, itemIds, items, seed: now };
+  return { quizId, itemIds, items, seed: now };
 }
 
 /** Practise alone: overview of the own mistakes, then sessions without opponent and timer. */

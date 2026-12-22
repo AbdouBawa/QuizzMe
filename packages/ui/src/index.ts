@@ -18,6 +18,7 @@ export {
   ToggleButton,
   ToggleButtonGroup,
   Typography,
+  type TypographyProps,
 } from "./components";
 export { ExpressiveShape, type ExpressiveShapeProps } from "./components/expressive-shape";
 export type { Theme } from "@mui/material/styles";
