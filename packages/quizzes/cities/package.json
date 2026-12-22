@@ -1,0 +1,22 @@
+{
+  "name": "@quizzme/quiz-cities",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/logic/index.ts",
+    "./view": "./src/view/index.ts"
+  },
+  "devDependencies": {
+    "@quizzme/config": "*",
+    "@types/react": "^19.3.4"
+  },
+  "dependencies": {
+    "@quizzme/geo-data": "*",
+    "@quizzme/quiz-core": "*",
+    "@quizzme/ui": "*"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  }
+}

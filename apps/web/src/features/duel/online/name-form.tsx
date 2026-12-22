@@ -4,7 +4,7 @@ import { Button, Container, Stack, TextField, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { MAX_NAME_LENGTH } from "./guest-storage";
-import { errorKey, type ErrorKey } from "./online-message";
+import { errorKey } from "./online-message";
 
 export interface NameFormProps {
   readonly title: string;
@@ -13,6 +13,8 @@ export interface NameFormProps {
   readonly initialName: string;
   /** Runs with the trimmed name; a rejection is shown as a message. */
   readonly onSubmit: (name: string) => Promise<void>;
+  /** Text for a rejection, if it is not about a duel. */
+  readonly errorText?: (failure: unknown) => string;
   /** What the duel is about, above the name field. */
   readonly children?: ReactNode;
 }
@@ -23,14 +25,15 @@ export function NameForm(props: NameFormProps) {
   const t = useTranslations("Online");
   const [name, setName] = useState(initialName);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<ErrorKey | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const errorText = props.errorText ?? ((failure) => t(`errors.${errorKey(failure)}`));
   const trimmed = name.trim();
   const submit = () => {
     if (trimmed === "" || busy) return;
     setBusy(true);
     setError(null);
     onSubmit(trimmed).catch((failure: unknown) => {
-      setError(errorKey(failure));
+      setError(errorText(failure));
       setBusy(false);
     });
   };
@@ -60,7 +63,7 @@ export function NameForm(props: NameFormProps) {
         />
         {error === null ? null : (
           <Typography role="alert" color="error">
-            {t(`errors.${error}`)}
+            {error}
           </Typography>
         )}
         <Button

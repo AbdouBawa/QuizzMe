@@ -1,12 +1,12 @@
 "use client";
 
-import { LEVELS, type Level } from "@quizzme/quiz-core";
-import { Box, Button, Container, Paper, Stack, Typography } from "@quizzme/ui";
-import { useLocale, useTranslations } from "next-intl";
+import { Box, Button, Container, Stack, Typography } from "@quizzme/ui";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { QuizEntry } from "@/quiz/registry";
 import type { RoundResult, Scores } from "@/features/duel/types";
 import { Link } from "@/i18n/navigation";
+import { LevelStats, Missed } from "./round-review";
 
 export interface ResultScreenProps {
   readonly entry: QuizEntry;
@@ -31,56 +31,6 @@ type Outcome = "won" | "lost" | "draw";
 function outcome(scores: Scores): Outcome {
   if (scores.me === scores.opponent) return "draw";
   return scores.me > scores.opponent ? "won" : "lost";
-}
-
-function LevelStats({ results }: { results: readonly RoundResult[] }) {
-  const t = useTranslations("Result");
-  const levels = useTranslations("Levels");
-  const count = (level: Level, onlyCorrect: boolean) =>
-    results.filter((r) => r.level === level && (!onlyCorrect || r.me?.correct === true)).length;
-  return (
-    <Paper elevation={0} sx={{ p: 2, display: "grid", gap: 0.75 }}>
-      <Typography variant="subtitle2" component="h2" color="text.secondary">
-        {t("byLevel")}
-      </Typography>
-      {LEVELS.filter((level) => count(level, false) > 0).map((level) => (
-        <Stack key={level} direction="row" sx={{ justifyContent: "space-between" }}>
-          <Typography>{levels(level)}</Typography>
-          <Typography sx={{ fontWeight: 700 }}>
-            {t("levelLine", { correct: count(level, true), total: count(level, false) })}
-          </Typography>
-        </Stack>
-      ))}
-    </Paper>
-  );
-}
-
-function Missed({ entry, results }: { entry: QuizEntry; results: readonly RoundResult[] }) {
-  const t = useTranslations("Result");
-  const locale = useLocale();
-  const missed = results.filter((r) => r.me?.correct !== true);
-  return (
-    <Paper elevation={0} sx={{ p: 2, display: "grid", gap: 0.75 }}>
-      <Typography variant="subtitle2" component="h2" color="text.secondary">
-        {t("missed")}
-      </Typography>
-      {missed.length === 0 ? <Typography>{t("noMissed")}</Typography> : null}
-      {missed.map((r) => (
-        <Typography key={r.index}>{entry.itemLabel(r.itemId, locale)}</Typography>
-      ))}
-      {missed.length > 0 ? (
-        <Button
-          component={Link}
-          href={`/learn?quiz=${entry.definition.id}`}
-          variant="contained"
-          color="secondary"
-          sx={{ minHeight: 48, mt: 1, justifySelf: "start" }}
-        >
-          {t("practice")}
-        </Button>
-      ) : null}
-    </Paper>
-  );
 }
 
 /** End of a duel: who won, totals, correct answers per level and what to practice. */

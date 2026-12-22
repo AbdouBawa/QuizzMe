@@ -1,5 +1,12 @@
-import { WORLD_SIZE, type MapShape } from "./world-geometry";
-import { needsDot, needsRing, ringRadius, viewBoxWithContext, type ViewBox } from "./zoom";
+import {
+  needsDot,
+  needsRing,
+  ringRadius,
+  viewBoxWithContext,
+  WORLD_SIZE,
+  type MapShape,
+  type ViewBox,
+} from "./world";
 
 interface Circle {
   readonly cx: number;

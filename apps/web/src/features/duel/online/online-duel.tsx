@@ -1,18 +1,20 @@
 "use client";
 
 import { DUEL_CONFIG, type Answer } from "@quizzme/quiz-core";
-import { Container, Typography } from "@quizzme/ui";
+import { Typography } from "@quizzme/ui";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { useDuelActions, type MemberState } from "@/convex/duel-client";
 import { QuestionScreen } from "@/features/duel/question/question-screen";
 import { getQuizEntry } from "@/quiz/registry";
 import { useRecordRounds } from "@/progress/use-record-rounds";
+import { Countdown } from "./countdown";
 import { Lobby } from "./lobby";
 import { errorKey, Loading, type ErrorKey } from "./online-message";
 import { OnlineResult } from "./online-result";
 import { timeLeft } from "./server-clock";
 import { opponentName, ownState, revealOf, scoresOf, type PendingAnswer } from "./to-screen-props";
+import { useRevealTime } from "./use-reveal-time";
 import { useClockOffset, useServerNow } from "./use-server-now";
 
 const NO_ROUNDS: NonNullable<MemberState["results"]> = [];
@@ -29,6 +31,7 @@ export interface OnlineDuelProps {
 
 /** A duel the player belongs to: lobby, countdown, questions, result. The server sets the phase. */
 export function OnlineDuel({ token, inviteCode, duel }: OnlineDuelProps) {
+  const t = useTranslations("Online");
   const { start } = useDuelActions();
   const offset = useClockOffset(token);
   const { preload } = getQuizEntry(duel.quizId);
@@ -50,7 +53,10 @@ export function OnlineDuel({ token, inviteCode, duel }: OnlineDuelProps) {
       <Lobby duel={duel} inviteCode={inviteCode} onStart={() => start({ token, inviteCode })} />
     );
   }
-  if (duel.phase === "countdown") return <Countdown duel={duel} offset={offset} />;
+  if (duel.phase === "countdown") {
+    const title = t("countdown", { name: opponentName(duel) });
+    return <Countdown title={title} startsAt={duel.round?.startsAt} offset={offset} />;
+  }
   const lastReveal = played && !resultWanted && duel.forfeited === null;
   if (duel.phase === "finished" && !lastReveal) {
     return <OnlineResult token={token} inviteCode={inviteCode} duel={duel} />;
@@ -66,41 +72,9 @@ export function OnlineDuel({ token, inviteCode, duel }: OnlineDuelProps) {
   );
 }
 
-function Countdown({ duel, offset }: { duel: MemberState; offset: number }) {
-  const t = useTranslations("Online");
-  const now = useServerNow(offset);
-  const { countdownMs } = DUEL_CONFIG;
-  const left = timeLeft(duel.round?.startsAt ?? now, now, countdownMs);
-  return (
-    <Container component="main" maxWidth="sm" sx={{ py: 8, textAlign: "center" }}>
-      <Typography variant="h5" component="h1">
-        {t("countdown", { name: opponentName(duel) })}
-      </Typography>
-      <Typography sx={{ fontSize: "6rem", fontWeight: 850 }}>
-        {Math.max(1, Math.ceil(left / 1000))}
-      </Typography>
-    </Container>
-  );
-}
-
 interface OnlineRoundProps extends OnlineDuelProps {
   readonly offset: number;
   readonly onLastRevealDone: () => void;
-}
-
-/**
- * Time until the next round, fixed when the solution appears: the "next" button restarts its
- * animation whenever this value changes. After the last round the full pause is used.
- */
-function useRevealTime(duel: MemberState, now: number): number {
-  const { revealMs } = DUEL_CONFIG;
-  const [fixed, setFixed] = useState<{ index: number; left: number } | null>(null);
-  const { round, nextStartsAt } = duel;
-  if (round?.status === "closed" && fixed?.index !== round.index) {
-    const left = timeLeft(nextStartsAt ?? now + revealMs, now, revealMs);
-    setFixed({ index: round.index, left });
-  }
-  return fixed?.left ?? revealMs;
 }
 
 /**

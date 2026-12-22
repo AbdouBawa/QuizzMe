@@ -1,6 +1,6 @@
 # Bauplan für die Lobby mit mehreren Spielern (T12)
 
-Stand: 2026-12-22. Nur geplant, noch nichts gebaut. Reihenfolge laut Nutzer: nach dem Städte-Quiz (T11).
+Stand: 2026-12-22. Umgesetzt in T12, was gilt, steht in [ADR-0023](../adr/0023-lobby-fuer-mehrere-spieler.md).
 
 ## Wunsch des Nutzers
 

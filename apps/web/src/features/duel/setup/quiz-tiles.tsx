@@ -33,7 +33,7 @@ export function QuizTiles({ value, onChange }: QuizTilesProps) {
                 bgcolor: "background.paper",
                 borderRadius: "28px 28px 28px 10px",
                 p: 2,
-                minHeight: 128,
+                minHeight: { xs: 112, sm: 128 },
                 display: "grid",
                 justifyItems: "center",
                 alignContent: "center",

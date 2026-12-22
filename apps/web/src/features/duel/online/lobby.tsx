@@ -1,10 +1,11 @@
 "use client";
 
-import { Button, Container, Paper, Stack, TextField, Typography } from "@quizzme/ui";
+import { Button, Container, Paper, Stack, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { MemberState } from "@/convex/duel-client";
 import { Link } from "@/i18n/navigation";
+import { CopyLink } from "./copy-link";
 import { DuelInfo } from "./duel-info";
 import { errorKey, type ErrorKey } from "./online-message";
 import { opponentName } from "./to-screen-props";
@@ -16,38 +17,10 @@ export function inviteLink(inviteCode: string): string {
 
 function ShareLink({ inviteCode }: { inviteCode: string }) {
   const t = useTranslations("Online");
-  const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
-  const link = inviteLink(inviteCode);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopied("yes");
-    } catch {
-      // No clipboard (blocked, or no https): the link is selectable in the field.
-      setCopied("failed");
-    }
-  };
   return (
     <Paper elevation={0} sx={{ p: 2, display: "grid", gap: 1.5 }}>
       <Typography>{t("shareText")}</Typography>
-      <TextField
-        label={t("link")}
-        value={link}
-        slotProps={{ htmlInput: { readOnly: true } }}
-        onFocus={(event) => {
-          event.target.select();
-        }}
-      />
-      <Button
-        variant="contained"
-        onClick={() => {
-          void copy();
-        }}
-        sx={{ minHeight: 56, fontWeight: 800 }}
-      >
-        {t(copied === "yes" ? "copied" : "copy")}
-      </Button>
-      {copied === "failed" ? <Typography role="alert">{t("copyFailed")}</Typography> : null}
+      <CopyLink link={inviteLink(inviteCode)} />
     </Paper>
   );
 }

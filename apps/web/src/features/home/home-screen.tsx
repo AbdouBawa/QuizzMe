@@ -4,9 +4,10 @@ import { DuelHero } from "./duel-hero";
 import { Icon } from "./icons";
 import { LanguageSwitcher } from "./language-switcher";
 import { LearnCard } from "./learn-card";
+import { PartyCard } from "./party-card";
 import { QuizLinks } from "./quiz-links";
 
-/** Start page: invite a friend first, play against the bot second, then practising and all quizzes. */
+/** Start page: invite a friend first, play against the bot second, then a party with several friends, practising and all quizzes. */
 export function HomeScreen() {
   const t = useTranslations("Home");
 
@@ -36,6 +37,7 @@ export function HomeScreen() {
       </Box>
       <Stack component="main" spacing={{ xs: 2.5, md: 4 }}>
         <DuelHero />
+        <PartyCard />
         <LearnCard />
         <QuizLinks />
       </Stack>

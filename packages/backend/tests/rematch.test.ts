@@ -30,7 +30,10 @@ const ask = (
   t: TestConvex,
   token: string,
   inviteCode: string,
-  settings?: { quizId: "flags" | "map" | "capitals"; difficulty: "easy" | "medium" | "hard" },
+  settings?: {
+    quizId: "flags" | "map" | "capitals" | "cities";
+    difficulty: "easy" | "medium" | "hard";
+  },
 ) => t.mutation(api.rematch.ask, { token, inviteCode, ...(settings && { settings }) });
 
 async function member(t: TestConvex, token: string, inviteCode: string) {

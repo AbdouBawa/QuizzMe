@@ -24,6 +24,7 @@ QuizzMe/
           page.tsx              Startseite
           duel/new/page.tsx     Duell einrichten
           d/[code]/page.tsx     Einladungslink + Duell (mit Open-Graph-Vorschau)
+          party/ und p/[code]/  Lobby für mehrere: erstellen, beitreten, spielen (ADR-0023)
           learn/…               Lernmodus
         app/manifest.ts         PWA-Manifest
         features/               fachliche Bereiche der Oberfläche, je ein Ordner
@@ -41,6 +42,7 @@ QuizzMe/
         schema.ts               Tabellen: duels, rounds, answers, hints, players, progress, …
         duels.ts                öffentliche Queries und Mutations fürs Duell
         rounds.ts               interne Funktionen: Runde starten, Runde schließen (Scheduler)
+        party/                  Lobby für 2 bis 8 Spieler: eigene Tabellen und Funktionen (ADR-0023)
         auth.ts                 Convex Auth (anonymer Gast, später Konto)
         _generated/             von Convex erzeugt, wird committet
       tests/                    Vitest mit convex-test (läuft ohne Backend-Prozess)
@@ -51,12 +53,14 @@ QuizzMe/
         answer/                 Antwort prüfen und Autocomplete: Normalisieren, Tippfehler (Damerau-Levenshtein), Namensindex (ADR-0013)
         scoring/                500 Punkte + bis zu 500 Zeitbonus
         duel/                   Duell-Zustandsautomat (Phasen, Deadlines) als reine Funktionen
+        party/                  Regeln der Lobby: Spielerzahl, wer mitspielt, wer abwesend ist, Plätze
         learn/                  Lernmodus: Leitner-Boxen, Auswahl der Fragen, Verwechslungen, Übungsrunde
         ports/                  Interfaces: Rng, Clock
     geo-data/                   @quizzme/geo-data: Länder (ISO, Kontinent, Schwierigkeit), Aliase, Namenstabellen de/en/fr/ar (ADR-0013)
     quizzes/
       flags/                    @quizzme/quiz-flags: src/logic (QuizDefinition) und src/view (React, Flaggenbild)
       map/                      @quizzme/quiz-map: gleiche Aufteilung (Ticket „Karte“)
+      cities/                   @quizzme/quiz-cities: gleiche Aufteilung, 120 Städte als Punkte auf der Weltkarte
     ui/                         @quizzme/ui: DIE eine Wrapper-Schicht über MUI
       src/theme/                M3-Expressive-Theme: Farben, Formen, Schrift, Bewegung
       src/components/           Expressive-Formen, Pillen-Buttons, …
@@ -177,7 +181,7 @@ Gäste bekommen ein eigenes Gast-Token (ADR-0014), weil Convex Auth 2.1 keinen a
 - **Lokales Convex-Backend:** `CONVEX_AGENT_MODE=anonymous npx convex dev` startet ein lokales Backend ohne Account (geprüft mit Convex 1.52 am 2026-12-21: Port 3210, schreibt `.env.local` mit `CONVEX_URL`). Es lädt ein Programm von etwa 170 MB nach `~/.cache/convex`. Weil nichts außerhalb des Projekts geändert werden darf, setzt das Skript `npm run backend:dev` dafür `HOME` auf den ignorierten Ordner `.local/convex-home/`. Ob das Programm stattdessen normal im Benutzerordner liegen darf, entscheidet der Nutzer (Offene Frage in `docs/PROGRESS.md`).
 - **`npm run build` braucht keine Keys:** Der Ordner `convex/_generated` wird committet. Die Web-App liest die Convex-URL nur im Convex-Provider. Fehlt sie beim Build, bricht der Build nicht ab.
 - Achtung: `convex dev` legt im Paketordner `CLAUDE.md` und `AGENTS.md` mit Convex-Hinweisen an. Sie bleiben in `packages/backend` und verweisen auf die Convex-Doku in `node_modules`. `convex dev` schreibt dort außerdem `.gitignore` (mit `.env.local`), `.env.local` (lokale URL) und den Ordner `.convex/` (lokale Daten). Beide sind ignoriert; `convex dev` legt die Dateien bei jedem Lauf wieder an.
-- Stand T7: Nur `/invite` und `/d/[code]` sprechen Convex an, über `apps/web/src/convex/`. Das Spiel gegen den Bot läuft ganz im Browser.
+- Stand T12: Nur `/invite`, `/d/[code]`, `/party` und `/p/[code]` sprechen Convex an, über `apps/web/src/convex/`. Das Spiel gegen den Bot läuft ganz im Browser.
 - Die Schrift Roboto Flex kommt über `next/font/google`. `next build` lädt sie beim Bauen einmal herunter, braucht dafür also Internet (Vercel hat das).
 
 ## Deploy (später, nur mit dem Nutzer)

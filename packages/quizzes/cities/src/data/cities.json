@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "newyorkcity",
+    "country": "US",
+    "names": {
+      "de": "New York",
+      "en": "New York City",
+      "ar": "نيويورك"
+    },
+    "aliases": ["NYC"],
+    "lon": -73.98,
+    "lat": 40.75,
+    "fame": 91
+  },
+  {
+    "id": "tokyo",
+    "country": "JP",
+    "names": {
+      "de": "Tokio",
+      "en": "Tokyo",
+      "ar": "طوكيو"
+    },
+    "aliases": [],
+    "lon": 139.75,
+    "lat": 35.69,
+    "fame": 71
+  },
+  {
+    "id": "london",
+    "country": "GB",
+    "names": {
+      "de": "London",
+      "en": "London",
+      "ar": "لندن"
+    },
+    "aliases": [],
+    "lon": -0.12,
+    "lat": 51.5,
+    "fame": 84
+  },
+  {
+    "id": "paris",
+    "country": "FR",
+    "names": {
+      "de": "Paris",
+      "en": "Paris",
+      "ar": "باريس"
+    },
+    "aliases": [],
+    "lon": 2.33,
+    "lat": 48.87,
+    "fame": 78
+  },
+  {
+    "id": "shanghai",
+    "country": "CN",
+    "names": {
+      "de": "Shanghai",
+      "en": "Shanghai",
+      "ar": "شانغهاي"
+    },
+    "aliases": [],
+    "lon": 121.43,
+    "lat": 31.22,
+    "fame": 65
+  },
+  {
+    "id": "bangkok",
+    "country": "TH",
+    "names": {
+      "de": "Bangkok",
+      "en": "Bangkok",
+      "ar": "بانكوك"
+    },
+    "aliases": [],
+    "lon": 100.51,
+    "lat": 13.75,
+    "fame": 65
+  },
+  {
+    "id": "losangeles",
+    "country": "US",
+    "names": {
+      "de": "Los Angeles",
+      "en": "Los Angeles",
+      "ar": "لوس أنجلوس"
+    },
+    "aliases": ["LA", "L.A."],
+    "lon": -118.18,
+    "lat": 33.99,
+    "fame": 79
+  },
+  {
+    "id": "singapore",
+    "country": "SG",
+    "names": {
+      "de": "Singapur",
+      "en": "Singapore",
+      "ar": "سنغافورة"
+    },
+    "aliases": [],
+    "lon": 103.85,
+    "lat": 1.29,
+    "fame": 90
+  },
+  {
+    "id": "hongkong",
+    "country": "CN",
+    "names": {
+      "de": "Hongkong",
+      "en": "Hong Kong",
+      "ar": "هونغ كونغ"
+    },
+    "aliases": [],
+    "lon": 114.18,
+    "lat": 22.31,
+    "fame": 83
+  },
+  {
+    "id": "guangzhou",
+    "country": "CN",
+    "names": {
+      "de": "Guangzhou",
+      "en": "Guangzhou",
+      "ar": "قوانغتشو"
+    },
+    "aliases": ["Kanton", "Canton"],
+    "lon": 113.32,
+    "lat": 23.15,
+    "fame": 54
+  },
+  {
+    "id": "istanbul",
+    "country": "TR",
+    "names": {
+      "de": "Istanbul",
+      "en": "Istanbul",
+      "ar": "إسطنبول"
+    },
+    "aliases": ["Konstantinopel"],
+    "lon": 29.01,
+    "lat": 41.11,
+    "fame": 68
+  },
+  {
+    "id": "seoul",
+    "country": "KR",
+    "names": {
+      "de": "Seoul",
+      "en": "Seoul",
+      "ar": "سول"
+    },
+    "aliases": [],
+    "lon": 127,
+    "lat": 37.57,
+    "fame": 61
+  },
+  {
+    "id": "delhi",
+    "country": "IN",
+    "names": {
+      "de": "Delhi",
+      "en": "Delhi",
+      "ar": "دلهي"
+    },
+    "aliases": ["Neu-Delhi", "New Delhi"],
+    "lon": 77.23,
+    "lat": 28.67,
+    "fame": 52
+  },
+  {
+    "id": "jakarta",
+    "country": "ID",
+    "names": {
+      "de": "Jakarta",
+      "en": "Jakarta",
+      "ar": "جاكرتا"
+    },
+    "aliases": [],
+    "lon": 106.83,
+    "lat": -6.17,
+    "fame": 64
+  },
+  {
+    "id": "beijing",
+    "country": "CN",
+    "names": {
+      "de": "Peking",
+      "en": "Beijing",
+      "ar": "بكين"
+    },
+    "aliases": [],
+    "lon": 116.39,
+    "lat": 39.93,
+    "fame": 66
+  },
+  {
+    "id": "mumbai",
+    "country": "IN",
+    "names": {
+      "de": "Mumbai",
+      "en": "Mumbai",
+      "ar": "مومباي"
+    },
+    "aliases": ["Bombay"],
+    "lon": 72.86,
+    "lat": 19.02,
+    "fame": 63
+  },
+  {
+    "id": "dubai",
+    "country": "AE",
+    "names": {
+      "de": "Dubai",
+      "en": "Dubai",
+      "ar": "دبي"
+    },
+    "aliases": [],
+    "lon": 55.28,
+    "lat": 25.23,
+    "fame": 61
+  },
+  {
+    "id": "kualalumpur",
+    "country": "MY",
+    "names": {
+      "de": "Kuala Lumpur",
+      "en": "Kuala Lumpur",
+      "ar": "كوالالمبور"
+    },
+    "aliases": ["KL"],
+    "lon": 101.7,
+    "lat": 3.17,
+    "fame": 54
+  },
+  {
+    "id": "chicago",
+    "country": "US",
+    "names": {
+      "de": "Chicago",
+      "en": "Chicago",
+      "ar": "شيكاغو"
+    },
+    "aliases": [],
+    "lon": -87.75,
+    "lat": 41.83,
+    "fame": 74
+  },
+  {
+    "id": "berlin",
+    "country": "DE",
+    "names": {
+      "de": "Berlin",
+      "en": "Berlin",
+      "ar": "برلين"
+    },
+    "aliases": [],
+    "lon": 13.4,
+    "lat": 52.52,
+    "fame": 96
+  },
+  {
+    "id": "mexicocity",
+    "country": "MX",
+    "names": {
+      "de": "Mexiko-Stadt",
+      "en": "Mexico City",
+      "ar": "مدينة مكسيكو"
+    },
+    "aliases": ["Mexiko Stadt", "Ciudad de México"],
+    "lon": -99.13,
+    "lat": 19.44,
+    "fame": 68
+  },
+  {
+    "id": "cairo",
+    "country": "EG",
+    "names": {
+      "de": "Kairo",
+      "en": "Cairo",
+      "ar": "القاهرة"
+    },
+    "aliases": ["Al-Qahira"],
+    "lon": 31.25,
+    "lat": 30.05,
+    "fame": 58
+  },
+  {
+    "id": "miami",
+    "country": "US",
+    "names": {
+      "de": "Miami",
+      "en": "Miami",
+      "ar": "ميامي"
+    },
+    "aliases": [],
+    "lon": -80.23,
+    "lat": 25.79,
+    "fame": 64
+  },
+  {
+    "id": "hochiminhcity",
+    "country": "VN",
+    "names": {
+      "de": "Ho-Chi-Minh-Stadt",
+      "en": "Ho Chi Minh City",
+      "ar": "مدينة هو تشي منه"
+    },
+    "aliases": ["Ho Chi Minh", "Saigon"],
+    "lon": 106.69,
+    "lat": 10.78,
+    "fame": 65
+  },
+  {
+    "id": "washington",
+    "country": "US",
+    "names": {
+      "de": "Washington, D.C.",
+      "en": "Washington, D.C.",
+      "ar": "واشنطن العاصمة"
+    },
+    "aliases": ["Washington", "Washington DC"],
+    "lon": -77.01,
+    "lat": 38.9,
+    "fame": 80
+  },
+  {
+    "id": "saopaulo",
+    "country": "BR",
+    "names": {
+      "de": "São Paulo",
+      "en": "São Paulo",
+      "ar": "ساو باولو"
+    },
+    "aliases": [],
+    "lon": -46.63,
+    "lat": -23.56,
+    "fame": 59
+  },
+  {
+    "id": "taipei",
+    "country": "TW",
+    "names": {
+      "de": "Taipeh",
+      "en": "Taipei",
+      "ar": "تايبيه"
+    },
+    "aliases": [],
+    "lon": 121.57,
+    "lat": 25.04,
+    "fame": 56
+  },
+  {
+    "id": "madrid",
+    "country": "ES",
+    "names": {
+      "de": "Madrid",
+      "en": "Madrid",
+      "ar": "مدريد"
+    },
+    "aliases": [],
+    "lon": -3.69,
+    "lat": 40.4,
+    "fame": 65
+  },
+  {
+    "id": "toronto",
+    "country": "CA",
+    "names": {
+      "de": "Toronto",
+      "en": "Toronto",
+      "ar": "تورنتو"
+    },
+    "aliases": [],
+    "lon": -79.42,
+    "lat": 43.7,
+    "fame": 63
+  },
+  {
+    "id": "sydney",
+    "country": "AU",
+    "names": {
+      "de": "Sydney",
+      "en": "Sydney",
+      "ar": "سيدني"
+    },
+    "aliases": [],
+    "lon": 151.18,
+    "lat": -33.92,
+    "fame": 62
+  },
+  {
+    "id": "buenosaires",
+    "country": "AR",
+    "names": {
+      "de": "Buenos Aires",
+      "en": "Buenos Aires",
+      "ar": "بوينس آيرس"
+    },
+    "aliases": [],
+    "lon": -58.4,
+    "lat": -34.6,
+    "fame": 59
+  },
+  {
+    "id": "milan",
+    "country": "IT",
+    "names": {
+      "de": "Mailand",
+      "en": "Milan",
+      "ar": "ميلانو"
+    },
+    "aliases": ["Milano"],
+    "lon": 9.2,
+    "lat": 45.47,
+    "fame": 56
+  },
+  {
+    "id": "rome",
+    "country": "IT",
+    "names": {
+      "de": "Rom",
+      "en": "Rome",
+      "ar": "روما"
+    },
+    "aliases": ["Roma"],
+    "lon": 12.48,
+    "lat": 41.9,
+    "fame": 73
+  },
+  {
+    "id": "moscow",
+    "country": "RU",
+    "names": {
+      "de": "Moskau",
+      "en": "Moscow",
+      "ar": "موسكو"
+    },
+    "aliases": ["Moskva", "Moskwa"],
+    "lon": 37.61,
+    "lat": 55.75,
+    "fame": 69
+  },
+  {
+    "id": "barcelona",
+    "country": "ES",
+    "names": {
+      "de": "Barcelona",
+      "en": "Barcelona",
+      "ar": "برشلونة"
+    },
+    "aliases": [],
+    "lon": 2.18,
+    "lat": 41.39,
+    "fame": 61
+  },
+  {
+    "id": "amsterdam",
+    "country": "NL",
+    "names": {
+      "de": "Amsterdam",
+      "en": "Amsterdam",
+      "ar": "أمستردام"
+    },
+    "aliases": [],
+    "lon": 4.91,
+    "lat": 52.35,
+    "fame": 63
+  },
+  {
+    "id": "riyadh",
+    "country": "SA",
+    "names": {
+      "de": "Riad",
+      "en": "Riyadh",
+      "ar": "الرياض"
+    },
+    "aliases": [],
+    "lon": 46.77,
+    "lat": 24.64,
+    "fame": 47
+  },
+  {
+    "id": "johannesburg",
+    "country": "ZA",
+    "names": {
+      "de": "Johannesburg",
+      "en": "Johannesburg",
+      "ar": "جوهانسبرغ"
+    },
+    "aliases": [],
+    "lon": 28.03,
+    "lat": -26.17,
+    "fame": 48
+  },
+  {
+    "id": "melbourne",
+    "country": "AU",
+    "names": {
+      "de": "Melbourne",
+      "en": "Melbourne",
+      "ar": "ملبورن"
+    },
+    "aliases": [],
+    "lon": 144.97,
+    "lat": -37.82,
+    "fame": 56
+  },
+  {
+    "id": "osaka",
+    "country": "JP",
+    "names": {
+      "de": "Osaka",
+      "en": "Osaka",
+      "ar": "أوساكا"
+    },
+    "aliases": ["Ōsaka"],
+    "lon": 135.46,
+    "lat": 34.75,
+    "fame": 47
+  },
+  {
+    "id": "dusseldorf",
+    "country": "DE",
+    "names": {
+      "de": "Düsseldorf",
+      "en": "Düsseldorf",
+      "ar": "دوسلدورف"
+    },
+    "aliases": [],
+    "lon": 6.78,
+    "lat": 51.22,
+    "fame": 51
+  },
+  {
+    "id": "manila",
+    "country": "PH",
+    "names": {
+      "de": "Manila",
+      "en": "Manila",
+      "ar": "مانيلا"
+    },
+    "aliases": [],
+    "lon": 120.98,
+    "lat": 14.61,
+    "fame": 50
+  },
+  {
+    "id": "vienna",
+    "country": "AT",
+    "names": {
+      "de": "Wien",
+      "en": "Vienna",
+      "ar": "فيينا"
+    },
+    "aliases": [],
+    "lon": 16.36,
+    "lat": 48.2,
+    "fame": 73
+  },
+  {
+    "id": "bengaluru",
+    "country": "IN",
+    "names": {
+      "de": "Bengaluru",
+      "en": "Bengaluru",
+      "ar": "بنغالور"
+    },
+    "aliases": ["Bangalore"],
+    "lon": 77.56,
+    "lat": 12.97,
+    "fame": 49
+  },
+  {
+    "id": "riodejaneiro",
+    "country": "BR",
+    "names": {
+      "de": "Rio de Janeiro",
+      "en": "Rio de Janeiro",
+      "ar": "ريو دي جانيرو"
+    },
+    "aliases": ["Rio"],
+    "lon": -43.23,
+    "lat": -22.92,
+    "fame": 62
+  },
+  {
+    "id": "munich",
+    "country": "DE",
+    "names": {
+      "de": "München",
+      "en": "Munich",
+      "ar": "ميونخ"
+    },
+    "aliases": [],
+    "lon": 11.57,
+    "lat": 48.13,
+    "fame": 68
+  },
+  {
+    "id": "chennai",
+    "country": "IN",
+    "names": {
+      "de": "Chennai",
+      "en": "Chennai",
+      "ar": "تشيناي"
+    },
+    "aliases": ["Madras"],
+    "lon": 80.28,
+    "lat": 13.09,
+    "fame": 46
+  },
+  {
+    "id": "frankfurt",
+    "country": "DE",
+    "names": {
+      "de": "Frankfurt am Main",
+      "en": "Frankfurt",
+      "ar": "فرانكفورت"
+    },
+    "aliases": [],
+    "lon": 8.68,
+    "lat": 50.1,
+    "fame": 61
+  },
+  {
+    "id": "lima",
+    "country": "PE",
+    "names": {
+      "de": "Lima",
+      "en": "Lima",
+      "ar": "ليما"
+    },
+    "aliases": [],
+    "lon": -77.05,
+    "lat": -12.05,
+    "fame": 47
+  },
+  {
+    "id": "lisbon",
+    "country": "PT",
+    "names": {
+      "de": "Lissabon",
+      "en": "Lisbon",
+      "ar": "لشبونة"
+    },
+    "aliases": ["Lisboa"],
+    "lon": -9.15,
+    "lat": 38.72,
+    "fame": 59
+  },
+  {
+    "id": "athens",
+    "country": "GR",
+    "names": {
+      "de": "Athen",
+      "en": "Athens",
+      "ar": "أثينا"
+    },
+    "aliases": ["Athina"],
+    "lon": 23.73,
+    "lat": 37.99,
+    "fame": 60
+  },
+  {
+    "id": "dhaka",
+    "country": "BD",
+    "names": {
+      "de": "Dhaka",
+      "en": "Dhaka",
+      "ar": "دكا"
+    },
+    "aliases": ["Dakka"],
+    "lon": 90.41,
+    "lat": 23.73,
+    "fame": 53
+  },
+  {
+    "id": "montreal",
+    "country": "CA",
+    "names": {
+      "de": "Montreal",
+      "en": "Montreal",
+      "ar": "مونتريال"
+    },
+    "aliases": ["Montréal"],
+    "lon": -73.59,
+    "lat": 45.5,
+    "fame": 56
+  },
+  {
+    "id": "dublin",
+    "country": "IE",
+    "names": {
+      "de": "Dublin",
+      "en": "Dublin",
+      "ar": "دبلن"
+    },
+    "aliases": [],
+    "lon": -6.25,
+    "lat": 53.34,
+    "fame": 57
+  },
+  {
+    "id": "chengdu",
+    "country": "CN",
+    "names": {
+      "de": "Chengdu",
+      "en": "Chengdu",
+      "ar": "تشنغدو"
+    },
+    "aliases": [],
+    "lon": 104.07,
+    "lat": 30.67,
+    "fame": 37
+  },
+  {
+    "id": "warsaw",
+    "country": "PL",
+    "names": {
+      "de": "Warschau",
+      "en": "Warsaw",
+      "ar": "وارسو"
+    },
+    "aliases": ["Warszawa"],
+    "lon": 21,
+    "lat": 52.25,
+    "fame": 62
+  },
+  {
+    "id": "prague",
+    "country": "CZ",
+    "names": {
+      "de": "Prag",
+      "en": "Prague",
+      "ar": "براغ"
+    },
+    "aliases": ["Praha"],
+    "lon": 14.46,
+    "lat": 50.09,
+    "fame": 66
+  },
+  {
+    "id": "stockholm",
+    "country": "SE",
+    "names": {
+      "de": "Stockholm",
+      "en": "Stockholm",
+      "ar": "ستوكهولم"
+    },
+    "aliases": [],
+    "lon": 18.1,
+    "lat": 59.35,
+    "fame": 60
+  },
+  {
+    "id": "hanoi",
+    "country": "VN",
+    "names": {
+      "de": "Hanoi",
+      "en": "Hanoi",
+      "ar": "هانوي"
+    },
+    "aliases": [],
+    "lon": 105.85,
+    "lat": 21.04,
+    "fame": 51
+  },
+  {
+    "id": "budapest",
+    "country": "HU",
+    "names": {
+      "de": "Budapest",
+      "en": "Budapest",
+      "ar": "بودابست"
+    },
+    "aliases": [],
+    "lon": 19.08,
+    "lat": 47.5,
+    "fame": 62
+  },
+  {
+    "id": "bogota",
+    "country": "CO",
+    "names": {
+      "de": "Bogotá",
+      "en": "Bogotá",
+      "ar": "بوغوتا"
+    },
+    "aliases": ["Bogota"],
+    "lon": -74.09,
+    "lat": 4.6,
+    "fame": 52
+  },
+  {
+    "id": "kolkata",
+    "country": "IN",
+    "names": {
+      "de": "Kolkata",
+      "en": "Kolkata",
+      "ar": "كلكتا"
+    },
+    "aliases": ["Calcutta", "Kalkutta"],
+    "lon": 88.32,
+    "lat": 22.5,
+    "fame": 50
+  },
+  {
+    "id": "brussels",
+    "country": "BE",
+    "names": {
+      "de": "Brüssel",
+      "en": "Brussels",
+      "ar": "بروكسل"
+    },
+    "aliases": ["Bruxelles", "Brussel"],
+    "lon": 4.33,
+    "lat": 50.84,
+    "fame": 41
+  },
+  {
+    "id": "hamburg",
+    "country": "DE",
+    "names": {
+      "de": "Hamburg",
+      "en": "Hamburg",
+      "ar": "هامبورغ"
+    },
+    "aliases": [],
+    "lon": 10,
+    "lat": 53.55,
+    "fame": 68
+  },
+  {
+    "id": "lagos",
+    "country": "NG",
+    "names": {
+      "de": "Lagos",
+      "en": "Lagos",
+      "ar": "لاغوس"
+    },
+    "aliases": [],
+    "lon": 3.39,
+    "lat": 6.45,
+    "fame": 50
+  },
+  {
+    "id": "vancouver",
+    "country": "CA",
+    "names": {
+      "de": "Vancouver",
+      "en": "Vancouver",
+      "ar": "فانكوفر"
+    },
+    "aliases": [],
+    "lon": -123.12,
+    "lat": 49.28,
+    "fame": 55
+  },
+  {
+    "id": "saintpetersburg",
+    "country": "RU",
+    "names": {
+      "de": "Sankt Petersburg",
+      "en": "Saint Petersburg",
+      "ar": "سانت بطرسبرغ"
+    },
+    "aliases": ["Petersburg", "St Petersburg", "St. Petersburg"],
+    "lon": 30.31,
+    "lat": 59.94,
+    "fame": 66
+  },
+  {
+    "id": "santiago",
+    "country": "CL",
+    "names": {
+      "de": "Santiago de Chile",
+      "en": "Santiago",
+      "ar": "سانتياغو"
+    },
+    "aliases": [],
+    "lon": -70.67,
+    "lat": -33.45,
+    "fame": 51
+  },
+  {
+    "id": "copenhagen",
+    "country": "DK",
+    "names": {
+      "de": "Kopenhagen",
+      "en": "Copenhagen",
+      "ar": "كوبنهاغن"
+    },
+    "aliases": ["København"],
+    "lon": 12.56,
+    "lat": 55.68,
+    "fame": 58
+  },
+  {
+    "id": "karachi",
+    "country": "PK",
+    "names": {
+      "de": "Karatschi",
+      "en": "Karachi",
+      "ar": "كراتشي"
+    },
+    "aliases": [],
+    "lon": 66.99,
+    "lat": 24.87,
+    "fame": 49
+  },
+  {
+    "id": "mecca",
+    "country": "SA",
+    "names": {
+      "de": "Mekka",
+      "en": "Mecca",
+      "ar": "مكة المكرمة"
+    },
+    "aliases": ["Makkah"],
+    "lon": 39.82,
+    "lat": 21.43,
+    "fame": 56
+  },
+  {
+    "id": "abudhabi",
+    "country": "AE",
+    "names": {
+      "de": "Abu Dhabi",
+      "en": "Abu Dhabi",
+      "ar": "أبو ظبي"
+    },
+    "aliases": [],
+    "lon": 54.37,
+    "lat": 24.47,
+    "fame": 52
+  },
+  {
+    "id": "nairobi",
+    "country": "KE",
+    "names": {
+      "de": "Nairobi",
+      "en": "Nairobi",
+      "ar": "نيروبي"
+    },
+    "aliases": [],
+    "lon": 36.81,
+    "lat": -1.28,
+    "fame": 47
+  },
+  {
+    "id": "capetown",
+    "country": "ZA",
+    "names": {
+      "de": "Kapstadt",
+      "en": "Cape Town",
+      "ar": "كيب تاون"
+    },
+    "aliases": [],
+    "lon": 18.43,
+    "lat": -33.92,
+    "fame": 56
+  },
+  {
+    "id": "auckland",
+    "country": "NZ",
+    "names": {
+      "de": "Auckland",
+      "en": "Auckland",
+      "ar": "أوكلاند"
+    },
+    "aliases": [],
+    "lon": 174.76,
+    "lat": -36.85,
+    "fame": 43
+  },
+  {
+    "id": "brisbane",
+    "country": "AU",
+    "names": {
+      "de": "Brisbane",
+      "en": "Brisbane",
+      "ar": "بريزبان"
+    },
+    "aliases": [],
+    "lon": 153.03,
+    "lat": -27.45,
+    "fame": 44
+  },
+  {
+    "id": "lahore",
+    "country": "PK",
+    "names": {
+      "de": "Lahore",
+      "en": "Lahore",
+      "ar": "لاهور"
+    },
+    "aliases": [],
+    "lon": 74.35,
+    "lat": 31.56,
+    "fame": 37
+  },
+  {
+    "id": "zurich",
+    "country": "CH",
+    "names": {
+      "de": "Zürich",
+      "en": "Zurich",
+      "ar": "زيورخ"
+    },
+    "aliases": [],
+    "lon": 8.55,
+    "lat": 47.38,
+    "fame": 52
+  },
+  {
+    "id": "perth",
+    "country": "AU",
+    "names": {
+      "de": "Perth",
+      "en": "Perth",
+      "ar": "برث"
+    },
+    "aliases": [],
+    "lon": 115.84,
+    "lat": -31.95,
+    "fame": 47
+  },
+  {
+    "id": "tehran",
+    "country": "IR",
+    "names": {
+      "de": "Teheran",
+      "en": "Tehran",
+      "ar": "طهران"
+    },
+    "aliases": [],
+    "lon": 51.42,
+    "lat": 35.67,
+    "fame": 48
+  },
+  {
+    "id": "manchester",
+    "country": "GB",
+    "names": {
+      "de": "Manchester",
+      "en": "Manchester",
+      "ar": "مانشستر"
+    },
+    "aliases": [],
+    "lon": -2.25,
+    "lat": 53.5,
+    "fame": 50
+  },
+  {
+    "id": "bucharest",
+    "country": "RO",
+    "names": {
+      "de": "Bukarest",
+      "en": "Bucharest",
+      "ar": "بوخارست"
+    },
+    "aliases": ["București"],
+    "lon": 26.1,
+    "lat": 44.44,
+    "fame": 50
+  },
+  {
+    "id": "casablanca",
+    "country": "MA",
+    "names": {
+      "de": "Casablanca",
+      "en": "Casablanca",
+      "ar": "الدار البيضاء"
+    },
+    "aliases": [],
+    "lon": -7.62,
+    "lat": 33.6,
+    "fame": 42
+  },
+  {
+    "id": "birmingham",
+    "country": "GB",
+    "names": {
+      "de": "Birmingham",
+      "en": "Birmingham",
+      "ar": "برمنغهام"
+    },
+    "aliases": [],
+    "lon": -1.92,
+    "lat": 52.48,
+    "fame": 50
+  },
+  {
+    "id": "beirut",
+    "country": "LB",
+    "names": {
+      "de": "Beirut",
+      "en": "Beirut",
+      "ar": "بيروت"
+    },
+    "aliases": [],
+    "lon": 35.51,
+    "lat": 33.87,
+    "fame": 44
+  },
+  {
+    "id": "kyiv",
+    "country": "UA",
+    "names": {
+      "de": "Kyjiw",
+      "en": "Kyiv",
+      "ar": "كييف"
+    },
+    "aliases": ["Kiev", "Kiew"],
+    "lon": 30.51,
+    "lat": 50.44,
+    "fame": 56
+  },
+  {
+    "id": "nagoya",
+    "country": "JP",
+    "names": {
+      "de": "Nagoya",
+      "en": "Nagoya",
+      "ar": "ناغويا"
+    },
+    "aliases": [],
+    "lon": 136.91,
+    "lat": 35.16,
+    "fame": 31
+  },
+  {
+    "id": "amman",
+    "country": "JO",
+    "names": {
+      "de": "Amman",
+      "en": "Amman",
+      "ar": "عمّان"
+    },
+    "aliases": [],
+    "lon": 35.93,
+    "lat": 31.95,
+    "fame": 36
+  },
+  {
+    "id": "baku",
+    "country": "AZ",
+    "names": {
+      "de": "Baku",
+      "en": "Baku",
+      "ar": "باكو"
+    },
+    "aliases": [],
+    "lon": 49.86,
+    "lat": 40.4,
+    "fame": 53
+  },
+  {
+    "id": "doha",
+    "country": "QA",
+    "names": {
+      "de": "Doha",
+      "en": "Doha",
+      "ar": "الدوحة"
+    },
+    "aliases": [],
+    "lon": 51.53,
+    "lat": 25.29,
+    "fame": 40
+  },
+  {
+    "id": "kampala",
+    "country": "UG",
+    "names": {
+      "de": "Kampala",
+      "en": "Kampala",
+      "ar": "كامبالا"
+    },
+    "aliases": [],
+    "lon": 32.58,
+    "lat": 0.32,
+    "fame": 37
+  },
+  {
+    "id": "accra",
+    "country": "GH",
+    "names": {
+      "de": "Accra",
+      "en": "Accra",
+      "ar": "أكرا"
+    },
+    "aliases": [],
+    "lon": -0.22,
+    "lat": 5.55,
+    "fame": 36
+  },
+  {
+    "id": "fukuoka",
+    "country": "JP",
+    "names": {
+      "de": "Fukuoka",
+      "en": "Fukuoka",
+      "ar": "فوكوكا"
+    },
+    "aliases": [],
+    "lon": 130.41,
+    "lat": 33.6,
+    "fame": 26
+  },
+  {
+    "id": "helsinki",
+    "country": "FI",
+    "names": {
+      "de": "Helsinki",
+      "en": "Helsinki",
+      "ar": "هلسنكي"
+    },
+    "aliases": [],
+    "lon": 24.93,
+    "lat": 60.18,
+    "fame": 57
+  },
+  {
+    "id": "medina",
+    "country": "SA",
+    "names": {
+      "de": "Medina",
+      "en": "Medina",
+      "ar": "المدينة المنورة"
+    },
+    "aliases": [],
+    "lon": 39.58,
+    "lat": 24.5,
+    "fame": 35
+  },
+  {
+    "id": "oslo",
+    "country": "NO",
+    "names": {
+      "de": "Oslo",
+      "en": "Oslo",
+      "ar": "أوسلو"
+    },
+    "aliases": [],
+    "lon": 10.75,
+    "lat": 59.92,
+    "fame": 53
+  },
+  {
+    "id": "geneva",
+    "country": "CH",
+    "names": {
+      "de": "Genf",
+      "en": "Geneva",
+      "ar": "جنيف"
+    },
+    "aliases": ["Genève"],
+    "lon": 6.14,
+    "lat": 46.21,
+    "fame": 47
+  },
+  {
+    "id": "porto",
+    "country": "PT",
+    "names": {
+      "de": "Porto",
+      "en": "Porto",
+      "ar": "بورتو"
+    },
+    "aliases": [],
+    "lon": -8.62,
+    "lat": 41.15,
+    "fame": 35
+  },
+  {
+    "id": "lyon",
+    "country": "FR",
+    "names": {
+      "de": "Lyon",
+      "en": "Lyon",
+      "ar": "ليون"
+    },
+    "aliases": [],
+    "lon": 4.83,
+    "lat": 45.77,
+    "fame": 44
+  },
+  {
+    "id": "calgary",
+    "country": "CA",
+    "names": {
+      "de": "Calgary",
+      "en": "Calgary",
+      "ar": "كالغاري"
+    },
+    "aliases": [],
+    "lon": -114.08,
+    "lat": 51.08,
+    "fame": 41
+  },
+  {
+    "id": "krakow",
+    "country": "PL",
+    "names": {
+      "de": "Krakau",
+      "en": "Kraków",
+      "ar": "كراكوف"
+    },
+    "aliases": ["Cracow"],
+    "lon": 19.96,
+    "lat": 50.06,
+    "fame": 65
+  },
+  {
+    "id": "venice",
+    "country": "IT",
+    "names": {
+      "de": "Venedig",
+      "en": "Venice",
+      "ar": "البندقية"
+    },
+    "aliases": ["Venezia"],
+    "lon": 12.33,
+    "lat": 45.44,
+    "fame": 60
+  },
+  {
+    "id": "belgrade",
+    "country": "RS",
+    "names": {
+      "de": "Belgrad",
+      "en": "Belgrade",
+      "ar": "بلغراد"
+    },
+    "aliases": ["Beograd"],
+    "lon": 20.47,
+    "lat": 44.82,
+    "fame": 59
+  },
+  {
+    "id": "edinburgh",
+    "country": "GB",
+    "names": {
+      "de": "Edinburgh",
+      "en": "Edinburgh",
+      "ar": "إدنبرة"
+    },
+    "aliases": [],
+    "lon": -3.22,
+    "lat": 55.95,
+    "fame": 57
+  },
+  {
+    "id": "ottawa",
+    "country": "CA",
+    "names": {
+      "de": "Ottawa",
+      "en": "Ottawa",
+      "ar": "أوتاوا"
+    },
+    "aliases": [],
+    "lon": -75.7,
+    "lat": 45.42,
+    "fame": 54
+  },
+  {
+    "id": "canberra",
+    "country": "AU",
+    "names": {
+      "de": "Canberra",
+      "en": "Canberra",
+      "ar": "كانبرا"
+    },
+    "aliases": [],
+    "lon": 149.13,
+    "lat": -35.28,
+    "fame": 53
+  },
+  {
+    "id": "tbilisi",
+    "country": "GE",
+    "names": {
+      "de": "Tiflis",
+      "en": "Tbilisi",
+      "ar": "تبليسي"
+    },
+    "aliases": [],
+    "lon": 44.79,
+    "lat": 41.73,
+    "fame": 51
+  },
+  {
+    "id": "damascus",
+    "country": "SY",
+    "names": {
+      "de": "Damaskus",
+      "en": "Damascus",
+      "ar": "دمشق"
+    },
+    "aliases": [],
+    "lon": 36.3,
+    "lat": 33.5,
+    "fame": 51
+  },
+  {
+    "id": "kinshasa",
+    "country": "CD",
+    "names": {
+      "de": "Kinshasa",
+      "en": "Kinshasa",
+      "ar": "كينشاسا"
+    },
+    "aliases": [],
+    "lon": 15.31,
+    "lat": -4.33,
+    "fame": 49
+  },
+  {
+    "id": "baghdad",
+    "country": "IQ",
+    "names": {
+      "de": "Bagdad",
+      "en": "Baghdad",
+      "ar": "بغداد"
+    },
+    "aliases": [],
+    "lon": 44.39,
+    "lat": 33.34,
+    "fame": 49
+  },
+  {
+    "id": "brasilia",
+    "country": "BR",
+    "names": {
+      "de": "Brasília",
+      "en": "Brasília",
+      "ar": "برازيليا"
+    },
+    "aliases": [],
+    "lon": -47.92,
+    "lat": -15.78,
+    "fame": 49
+  },
+  {
+    "id": "alexandria",
+    "country": "EG",
+    "names": {
+      "de": "Alexandria",
+      "en": "Alexandria",
+      "ar": "الإسكندرية"
+    },
+    "aliases": [],
+    "lon": 29.95,
+    "lat": 31.2,
+    "fame": 49
+  },
+  {
+    "id": "ulanbator",
+    "country": "MN",
+    "names": {
+      "de": "Ulaanbaatar",
+      "en": "Ulaanbaatar",
+      "ar": "أولان باتور"
+    },
+    "aliases": ["Ulan Bator", "Ulan-Bator"],
+    "lon": 106.91,
+    "lat": 47.92,
+    "fame": 49
+  },
+  {
+    "id": "addisababa",
+    "country": "ET",
+    "names": {
+      "de": "Addis Abeba",
+      "en": "Addis Ababa",
+      "ar": "أديس أبابا"
+    },
+    "aliases": [],
+    "lon": 38.7,
+    "lat": 9.04,
+    "fame": 48
+  },
+  {
+    "id": "wellington",
+    "country": "NZ",
+    "names": {
+      "de": "Wellington",
+      "en": "Wellington",
+      "ar": "ويلينغتون"
+    },
+    "aliases": [],
+    "lon": 174.78,
+    "lat": -41.3,
+    "fame": 44
+  },
+  {
+    "id": "montevideo",
+    "country": "UY",
+    "names": {
+      "de": "Montevideo",
+      "en": "Montevideo",
+      "ar": "مونتفيدو"
+    },
+    "aliases": [],
+    "lon": -56.17,
+    "lat": -34.86,
+    "fame": 41
+  },
+  {
+    "id": "guadalajara",
+    "country": "MX",
+    "names": {
+      "de": "Guadalajara",
+      "en": "Guadalajara",
+      "ar": "غوادالاخارا"
+    },
+    "aliases": [],
+    "lon": -103.33,
+    "lat": 20.67,
+    "fame": 39
+  },
+  {
+    "id": "algiers",
+    "country": "DZ",
+    "names": {
+      "de": "Algier",
+      "en": "Algiers",
+      "ar": "الجزائر العاصمة"
+    },
+    "aliases": [],
+    "lon": 3.05,
+    "lat": 36.77,
+    "fame": 39
+  },
+  {
+    "id": "havana",
+    "country": "CU",
+    "names": {
+      "de": "Havanna",
+      "en": "Havana",
+      "ar": "هافانا"
+    },
+    "aliases": ["La Habana"],
+    "lon": -82.37,
+    "lat": 23.13,
+    "fame": 37
+  },
+  {
+    "id": "caracas",
+    "country": "VE",
+    "names": {
+      "de": "Caracas",
+      "en": "Caracas",
+      "ar": "كاراكاس"
+    },
+    "aliases": [],
+    "lon": -66.92,
+    "lat": 10.5,
+    "fame": 34
+  }
+]

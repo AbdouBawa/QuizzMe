@@ -2,7 +2,7 @@
 
 import type { Answer, PracticeSession, Question } from "@quizzme/quiz-core";
 import { Box, Button, Container, LinearProgress, Paper, Stack, Typography } from "@quizzme/ui";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ChoiceOptions } from "@/quiz/choice-options";
 import { ItemPicture } from "@/quiz/item-picture";
 import type { QuizEntry } from "@/quiz/registry";
@@ -100,6 +100,7 @@ export function PracticeScreen({ plan, onExit }: PracticeScreenProps) {
   const t = useTranslations("Learn");
   const { entry, session, question, feedback, answer, next } = usePractice(plan);
   const texts = useTranslations(entry.messages);
+  const locale = useLocale();
   if (!question) return <PracticeSummary entry={entry} session={session} onDone={onExit} />;
   const { itemId } = question;
   return (
@@ -110,7 +111,11 @@ export function PracticeScreen({ plan, onExit }: PracticeScreenProps) {
           <Comparison entry={entry} solutionId={itemId} pickedId={feedback.pickedId} />
         ) : (
           <Paper elevation={0} sx={{ ...PICTURE, p: 1.5, borderRadius: "28px 28px 28px 12px" }}>
-            <ItemPicture entry={entry} itemId={itemId} />
+            <ItemPicture
+              entry={entry}
+              itemId={itemId}
+              solutionLabel={feedback ? entry.itemLabel(itemId, locale) : null}
+            />
           </Paper>
         )}
       </Box>

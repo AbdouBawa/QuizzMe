@@ -9,15 +9,15 @@ import {
   type Answer,
   type Hint,
 } from "@quizzme/quiz-core";
-import { ConvexError } from "convex/values";
+import { ConvexError, type Infer } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { MutationCtx } from "./_generated/server";
-import { duelQuestion, type DuelQuestion } from "./registry";
+import { duelQuestion, type DuelQuestion, type DuelSpec } from "./registry";
 import { closeRound, findRound } from "./rounds";
-import { MAX_ANSWER_LENGTH } from "./validators";
+import { MAX_ANSWER_LENGTH, type hintValidator } from "./validators";
 
 /** Rejects answers that do not fit the question: wrong kind, unknown option, overlong text. */
-function assertAnswerShape(question: DuelQuestion, answer: Answer): void {
+export function assertAnswerShape(question: DuelQuestion, answer: Answer): void {
   const { mode, options } = question.publicQuestion;
   if (answer.kind === "choice") {
     if (mode.kind !== "choice" || !(options ?? []).includes(answer.itemId)) {
@@ -62,7 +62,10 @@ async function answerCount(ctx: MutationCtx, roundId: Id<"rounds">): Promise<num
 }
 
 /** The current question of the round, rebuilt from the seed and checked against the stored id. */
-function roundQuestion(duel: Doc<"duels">, round: Doc<"rounds">): DuelQuestion {
+export function roundQuestion(
+  duel: DuelSpec,
+  round: { readonly index: number; readonly itemId: string },
+): DuelQuestion {
   const question = duelQuestion(duel, round.index);
   if (question.itemId !== round.itemId) throw new Error("question-drift");
   return question;
@@ -105,6 +108,12 @@ export async function submitAnswer(
   if (shouldCloseEarly(await answerCount(ctx, roundId))) await closeRound(ctx, round);
 }
 
+/** The hint of a question, in the form the database stores. */
+export function newHint(question: DuelQuestion, locale: string): Infer<typeof hintValidator> {
+  const hint = question.hint(locale);
+  return hint.kind === "remove" ? { ...hint, removed: [...hint.removed] } : { ...hint };
+}
+
 /** The player's hint for the open round: created once, a repeated request returns the same. Limited per duel. */
 export async function requestHint(
   ctx: MutationCtx,
@@ -129,9 +138,7 @@ export async function requestHint(
     .withIndex("by_duel_player", (q) => q.eq("duelId", duelId).eq("playerId", playerId))
     .take(HINTS_PER_DUEL);
   if (taken.length >= HINTS_PER_DUEL) throw new ConvexError("no-hints-left");
-  const created = roundQuestion(duel, round).hint(input.locale);
-  const hint =
-    created.kind === "remove" ? { ...created, removed: [...created.removed] } : { ...created };
+  const hint = newHint(roundQuestion(duel, round), input.locale);
   await ctx.db.insert("hints", { duelId, roundId, playerId, hint });
   return hint;
 }

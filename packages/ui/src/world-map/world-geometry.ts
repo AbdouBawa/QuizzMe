@@ -48,11 +48,18 @@ function mainPart(country: CountryFeature, path: GeoPath): { bounds: Bounds; are
   return best;
 }
 
-function project(topology: WorldTopology): MapShape[] {
+/** The projected world: country shapes and the projection that places a point on it. */
+export interface WorldAtlas {
+  readonly shapes: readonly MapShape[];
+  /** SVG units of a longitude and latitude. */
+  readonly pointOf: (lon: number, lat: number) => readonly [number, number];
+}
+
+function project(topology: WorldTopology): WorldAtlas {
   const countries = feature(topology, topology.objects.countries);
   const projection = geoNaturalEarth1().fitSize([WORLD_SIZE.width, WORLD_SIZE.height], countries);
   const path = geoPath(projection);
-  return countries.features.map((country) => {
+  const shapes = countries.features.map((country) => {
     const main = mainPart(country, path);
     return {
       key: shapeKey(country),
@@ -61,21 +68,30 @@ function project(topology: WorldTopology): MapShape[] {
       mainArea: main.area,
     };
   });
+  return { shapes, pointOf: (lon, lat) => projection([lon, lat]) ?? [0, 0] };
 }
 
-let world: Promise<MapShape[]> | undefined;
+let atlas: Promise<WorldAtlas> | undefined;
+let world: Promise<readonly MapShape[]> | undefined;
 
 /** Loads the 1:50m world (own chunk) and projects it once per page load. */
-export function loadWorld(): Promise<MapShape[]> {
-  world ??= import("world-atlas/countries-50m.json")
+export function loadWorldAtlas(): Promise<WorldAtlas> {
+  atlas ??= import("world-atlas/countries-50m.json")
     .then((module) => {
       const data: unknown = module.default;
       if (!isWorldTopology(data)) throw new Error("world-atlas: unexpected TopoJSON");
       return project(data);
     })
     .catch((error: unknown) => {
-      world = undefined; // allow another try
+      atlas = undefined; // allow another try
+      world = undefined;
       throw error;
     });
+  return atlas;
+}
+
+/** Only the shapes of the atlas. */
+export function loadWorld(): Promise<readonly MapShape[]> {
+  world ??= loadWorldAtlas().then(({ shapes }) => shapes);
   return world;
 }

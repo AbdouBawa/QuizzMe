@@ -70,7 +70,7 @@ afterEach(() => {
 });
 
 describe("inviting", () => {
-  test.each(["flags", "map", "capitals"])(
+  test.each(["flags", "map", "capitals", "cities"])(
     "%s: the name creates the duel and leads to its link",
     async (quiz) => {
       actions.create.mockResolvedValue({ inviteCode: CODE });

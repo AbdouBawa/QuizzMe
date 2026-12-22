@@ -1,6 +1,7 @@
 // Shared setup for the duel tests: two guests, a started duel, fake timers.
 import { countryName } from "@quizzme/geo-data";
 import { capitalName } from "@quizzme/quiz-capitals";
+import { cityName } from "@quizzme/quiz-cities";
 import type { Answer, DuelDifficulty } from "@quizzme/quiz-core";
 import { convexTest } from "convex-test";
 import { vi } from "vitest";
@@ -36,11 +37,13 @@ export async function advance(t: TestConvex, ms: number): Promise<void> {
   await t.finishInProgressScheduledFunctions();
 }
 
-export const ONLINE_QUIZZES = ["flags", "map", "capitals"] as const satisfies QuizId[];
+export const ONLINE_QUIZZES = ["flags", "map", "capitals", "cities"] as const satisfies QuizId[];
 
 /** What the player has to name in a quiz, in the given language. */
-export const answerName = (quizId: QuizId, itemId: string, locale: string): string =>
-  quizId === "capitals" ? capitalName(itemId, locale) : countryName(itemId, locale);
+export const answerName = (quizId: QuizId, itemId: string, locale: string): string => {
+  if (quizId === "cities") return cityName(itemId, locale);
+  return quizId === "capitals" ? capitalName(itemId, locale) : countryName(itemId, locale);
+};
 
 /** Host and guest exist and are in a lobby; returns the invite code. */
 export async function lobby(

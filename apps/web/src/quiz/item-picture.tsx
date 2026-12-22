@@ -6,7 +6,15 @@ import { useMemo } from "react";
 import type { QuizEntry } from "@/quiz/registry";
 
 /** The picture of one item (flag, place on the map, ...). It fills the room it gets. */
-export function ItemPicture({ entry, itemId }: { entry: QuizEntry; itemId: string }) {
+export function ItemPicture({
+  entry,
+  itemId,
+  solutionLabel = null,
+}: {
+  entry: QuizEntry;
+  itemId: string;
+  solutionLabel?: string | null;
+}) {
   const texts = useTranslations(entry.messages);
   const locale = useLocale();
   const question = useMemo(
@@ -15,6 +23,10 @@ export function ItemPicture({ entry, itemId }: { entry: QuizEntry; itemId: strin
   );
   const { Prompt } = entry;
   return (
-    <Prompt question={question} label={entry.promptLabel(question, locale, texts("promptLabel"))} />
+    <Prompt
+      question={question}
+      label={entry.promptLabel(question, locale, texts("promptLabel"))}
+      solutionLabel={solutionLabel}
+    />
   );
 }

@@ -1,7 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { MAP_SHAPE_KEYS } from "../src/logic";
-import { loadWorld, WORLD_SIZE } from "../src/view/world-geometry";
-import { computeViewBox } from "../src/view/zoom";
+import { computeViewBox, loadWorld, WORLD_SIZE } from "../src/view/world";
 
 describe("loadWorld", () => {
   test("projects every shape inside the world and finds every mapped country", async () => {

@@ -1,6 +1,6 @@
 # Städteliste für das Städte-Quiz (T11)
 
-Stand: 2026-12-22. Grundlage für den Prototyp `docs/prototype/staedte-quiz.html`. Noch nicht in der App.
+Stand: 2026-12-22. Grundlage für den Prototyp `docs/prototype/staedte-quiz.html`. In der App seit T11: `packages/quizzes/cities/src/data/cities.json`.
 
 ## Regeln
 

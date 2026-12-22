@@ -6,15 +6,18 @@ import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { createRound } from "./rounds";
 import { INVITE_ALPHABET, INVITE_LENGTH, parseInviteCode, type QuizId } from "./validators";
 
-const MAX_CODE_ATTEMPTS = 10;
+export const MAX_CODE_ATTEMPTS = 10;
 
-function randomCode(): string {
+export function randomCode(): string {
   let code = "";
   for (let i = 0; i < INVITE_LENGTH; i++) {
     code += INVITE_ALPHABET.charAt(Math.floor(Math.random() * INVITE_ALPHABET.length));
   }
   return code;
 }
+
+/** Independent of the invite code: knowing the link does not reveal the questions. */
+export const randomSeed = (): number => Math.floor(Math.random() * 2 ** 32);
 
 export async function findDuel(ctx: QueryCtx, inviteCode: string): Promise<Doc<"duels"> | null> {
   const code = parseInviteCode(inviteCode);
@@ -59,8 +62,7 @@ export async function insertDuel(
       ...duel,
       inviteCode,
       phase: "lobby",
-      // Independent of the invite code: knowing the link does not reveal the questions.
-      seed: Math.floor(Math.random() * 2 ** 32),
+      seed: randomSeed(),
       config: DUEL_CONFIG,
       settings: DUEL_PRESETS[duel.difficulty],
       roundIndex: 0,

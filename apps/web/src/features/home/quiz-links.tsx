@@ -6,8 +6,8 @@ import { Link } from "@/i18n/navigation";
 import { Icon, type IconName } from "./icons";
 
 interface QuizLink extends Pick<ExpressiveShapeProps, "shape" | "bgcolor"> {
-  readonly id: "flags" | "map" | "capitals";
-  readonly questions: "QuizFlags" | "QuizMap" | "QuizCapitals";
+  readonly id: "flags" | "map" | "capitals" | "cities";
+  readonly questions: "QuizFlags" | "QuizMap" | "QuizCapitals" | "QuizCities";
   readonly icon: IconName;
 }
 
@@ -27,6 +27,13 @@ const QUIZ_LINKS: readonly QuizLink[] = [
     shape: "sunny",
     bgcolor: "error.light",
   },
+  {
+    id: "cities",
+    questions: "QuizCities",
+    icon: "pin",
+    shape: "cookie",
+    bgcolor: "info.main",
+  },
 ];
 
 function QuizTile({ quiz }: { quiz: QuizLink }) {
@@ -38,9 +45,10 @@ function QuizTile({ quiz }: { quiz: QuizLink }) {
       href={`/play?quiz=${quiz.id}`}
       sx={(theme) => ({
         display: "flex",
-        flexDirection: { xs: "column", md: "row" },
+        flexDirection: { xs: "row", md: "column" },
+        textAlign: { md: "center" },
         alignItems: "center",
-        gap: { xs: 0.75, md: 2 },
+        gap: { xs: 1, md: 1.5 },
         p: { xs: 1.25, md: 2 },
         bgcolor: "background.paper",
         color: "text.primary",
@@ -62,7 +70,7 @@ function QuizTile({ quiz }: { quiz: QuizLink }) {
         },
       })}
     >
-      <ExpressiveShape shape={quiz.shape} size={{ xs: 68, md: 92 }} bgcolor={quiz.bgcolor}>
+      <ExpressiveShape shape={quiz.shape} size={{ xs: 44, md: 84 }} bgcolor={quiz.bgcolor}>
         <Icon name={quiz.icon} size="42%" />
       </ExpressiveShape>
       <Box>
@@ -91,7 +99,7 @@ export function QuizLinks() {
       <Box
         sx={{
           display: "grid",
-          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+          gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" },
           gap: { xs: 1, md: 2 },
         }}
       >

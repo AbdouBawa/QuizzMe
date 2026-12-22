@@ -2,7 +2,7 @@
 import { MAP_QUIZ_ID } from "../logic";
 import { MapPreview } from "./map-preview";
 import { MapQuestionPrompt } from "./map-question-prompt";
-import { loadWorld } from "./world-geometry";
+import { loadWorld } from "./world";
 
 export { MapPreview } from "./map-preview";
 export { isMapViewPrompt, type MapViewPrompt } from "./map-view-prompt";

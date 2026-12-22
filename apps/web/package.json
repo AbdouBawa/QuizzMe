@@ -20,6 +20,7 @@
     "@quizzme/backend": "*",
     "@quizzme/geo-data": "*",
     "@quizzme/quiz-capitals": "*",
+    "@quizzme/quiz-cities": "*",
     "@quizzme/quiz-core": "*",
     "@quizzme/quiz-flags": "*",
     "@quizzme/quiz-map": "*",

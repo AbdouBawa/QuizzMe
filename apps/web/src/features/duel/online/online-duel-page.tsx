@@ -2,15 +2,14 @@
 
 import { Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
 import { useDuelActions, useDuelState } from "@/convex/duel-client";
 import { OnlineProvider } from "@/convex/online-provider";
 import { ConnectionNotice } from "./connection-notice";
 import { DuelInfo } from "./duel-info";
-import { guestStorage, loadGuest, saveName, type Guest } from "./guest-storage";
 import { NameForm } from "./name-form";
 import { OnlineDuel } from "./online-duel";
 import { errorKey, Loading, OnlineMessage, Unavailable, type ErrorKey } from "./online-message";
+import { useGuest } from "./use-guest";
 
 /** The page behind an invite link: join, play, or come back after a reload. */
 export function OnlineDuelPage({ inviteCode }: { inviteCode: string }) {
@@ -29,33 +28,12 @@ function ErrorMessage({ error }: { error: ErrorKey }) {
 /** The server must know the guest before the duel can be read. New guests give a name first. */
 function GuestGate({ inviteCode }: { inviteCode: string }) {
   const t = useTranslations("Online");
-  const actions = useDuelActions();
-  const [guest, setGuest] = useState<Guest>(() => loadGuest(guestStorage()));
-  const [known, setKnown] = useState(false);
-  const [error, setError] = useState<ErrorKey | null>(null);
-  const { token, name } = guest;
+  const { join } = useDuelActions();
+  const { token, name, known, failure, enter: enterAs } = useGuest();
+  const enter = (newName: string) =>
+    enterAs(newName, (guestToken) => join({ token: guestToken, inviteCode }));
 
-  useEffect(() => {
-    if (name === null || known) return;
-    actions.ensurePlayer({ token, name }).then(
-      () => {
-        setKnown(true);
-      },
-      (failure: unknown) => {
-        setError(errorKey(failure));
-      },
-    );
-  }, [actions, token, name, known]);
-
-  const enter = async (newName: string) => {
-    await actions.ensurePlayer({ token, name: newName });
-    await actions.join({ token, inviteCode });
-    saveName(guestStorage(), newName);
-    setKnown(true);
-    setGuest({ token, name: newName });
-  };
-
-  if (error !== null) return <ErrorMessage error={error} />;
+  if (failure !== null) return <ErrorMessage error={errorKey(failure.reason)} />;
   if (name === null) {
     return (
       <NameForm

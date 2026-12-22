@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { MAP_SHAPE_KEYS } from "../src/logic";
 import { focusOn } from "../src/view/focus";
-import { loadWorld } from "../src/view/world-geometry";
+import { loadWorld } from "../src/view/world";
 
 test("every country is marked and has other land around it", async () => {
   const world = await loadWorld();

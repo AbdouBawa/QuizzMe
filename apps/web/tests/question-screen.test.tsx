@@ -165,3 +165,46 @@ describe("QuestionScreen requirements (give up, per-quiz texts, whole flag)", ()
     expect(html).not.toContain("object-fit:cover");
   });
 });
+
+describe("city name on the map", () => {
+  const cities = getQuizEntry("cities");
+  const local = initLocalDuel({
+    definition: cities.definition,
+    settings: { ...DEFAULT_SETTINGS, quizId: "cities", difficulty: "medium" },
+    locale: "de",
+    seed: 5,
+    now: 0,
+  });
+  const [question] = local.questions;
+  if (!question?.options) throw new Error("no choice question");
+  const shown = toPublicQuestion(question);
+
+  /** What the screen hands to the map as the name to write next to the point. */
+  function labelFor(props: Partial<QuestionScreenProps>): string | null | undefined {
+    let label: string | null | undefined;
+    const spied = {
+      ...cities,
+      Prompt: ({ solutionLabel }: { solutionLabel?: string | null }) => {
+        label = solutionLabel;
+        return null;
+      },
+    };
+    render({ entry: spied, question: shown, ...props });
+    return label;
+  }
+
+  test("there is no name before the round is resolved, also not after an online pick", () => {
+    expect(labelFor({})).toBeNull();
+    const picked = question.options?.[0] ?? "";
+    expect(
+      labelFor({ own: { kind: "locked", answer: { kind: "choice", itemId: picked } } }),
+    ).toBeNull();
+  });
+
+  test("the name appears after the reveal", () => {
+    const closed = localDuelReducer(local, { type: "tick", now: 15_000 });
+    expect(labelFor({ reveal: closed.results[0] ?? null })).toBe(
+      cities.itemLabel(question.itemId, "de"),
+    );
+  });
+});

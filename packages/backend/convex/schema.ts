@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { partyTables } from "./party/schema";
 import {
   answerValidator,
   choiceValidator,
@@ -71,4 +72,5 @@ export default defineSchema({
   })
     .index("by_round_player", ["roundId", "playerId"])
     .index("by_duel", ["duelId"]),
+  ...partyTables,
 });

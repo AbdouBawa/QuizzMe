@@ -6,7 +6,7 @@ import {
   ringRadius,
   toViewBoxAttribute,
   type Bounds,
-} from "../src/view/zoom";
+} from "../src/world-map/zoom";
 
 const world = { width: 960, height: 720 };
 

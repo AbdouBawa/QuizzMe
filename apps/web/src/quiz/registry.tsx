@@ -12,6 +12,13 @@ import {
   isCapitalPrompt,
 } from "@quizzme/quiz-capitals";
 import { capitalsView } from "@quizzme/quiz-capitals/view";
+import { cityName, cityNameIndex, citiesQuiz, getCity } from "@quizzme/quiz-cities";
+import {
+  CitiesPreview,
+  CityQuestionPrompt,
+  isCityViewPrompt,
+  preloadCityMap,
+} from "@quizzme/quiz-cities/view";
 import {
   createNameIndex,
   type NameIndex,
@@ -22,12 +29,15 @@ import { flagsQuiz } from "@quizzme/quiz-flags";
 import { flagsView, isFlagViewPrompt } from "@quizzme/quiz-flags/view";
 import { mapQuiz } from "@quizzme/quiz-map";
 import { isMapViewPrompt, mapView } from "@quizzme/quiz-map/view";
+import { useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 
 /** Props of a quiz prompt component: the open question and a neutral accessible label. */
 export interface PromptProps<P = unknown> {
   readonly question: PublicQuestion<P>;
   readonly label: string;
+  /** Name of the solution once it may be shown; only views that write it on the picture use it. */
+  readonly solutionLabel?: string | null;
 }
 
 /** How a quiz is shown (from the quiz package's view entry). */
@@ -46,7 +56,7 @@ export interface Suggestion {
   readonly label: string;
 }
 
-export type QuizMessages = "QuizFlags" | "QuizMap" | "QuizCapitals";
+export type QuizMessages = "QuizFlags" | "QuizMap" | "QuizCapitals" | "QuizCities";
 
 /** Everything the duel screens need about one quiz; the prompt type is erased here. */
 export interface QuizEntry {
@@ -146,10 +156,42 @@ const capitalsEntry: QuizEntry = {
       .map((hit) => ({ id: hit.id, label: capitalName(hit.id, locale) })),
 };
 
+/** The city map with the labels of its zoom buttons in the player's language. */
+function CitiesPrompt({ question, label, solutionLabel = null }: PromptProps) {
+  const t = useTranslations("QuizCities");
+  const { prompt } = question;
+  if (!isCityViewPrompt(prompt)) return null;
+  return (
+    <CityQuestionPrompt
+      question={{ ...question, prompt }}
+      label={label}
+      solutionLabel={solutionLabel}
+      zoomLabels={{ zoomIn: t("zoomIn"), zoomOut: t("zoomOut") }}
+    />
+  );
+}
+
+/** Cities: own items and names; the part of the world comes from the city's country. */
+const citiesEntry: QuizEntry = {
+  messages: "QuizCities",
+  definition: citiesQuiz,
+  Prompt: CitiesPrompt,
+  Preview: CitiesPreview,
+  preload: preloadOf({ preload: preloadCityMap }),
+  promptLabel: (_question, _locale, neutral) => neutral,
+  itemLabel: cityName,
+  continentOf: (id) => continentOf(getCity(id)?.country ?? ""),
+  search: (input, locale, limit) =>
+    cityNameIndex()
+      .search(input, limit)
+      .map((hit) => ({ id: hit.id, label: cityName(hit.id, locale) })),
+};
+
 export const QUIZ_REGISTRY = {
   flags: countryEntry("QuizFlags", flagsQuiz, flagsView, isFlagViewPrompt),
   map: countryEntry("QuizMap", mapQuiz, mapView, isMapViewPrompt),
   capitals: capitalsEntry,
+  cities: citiesEntry,
 } as const satisfies Record<string, QuizEntry>;
 
 export type QuizId = keyof typeof QUIZ_REGISTRY;

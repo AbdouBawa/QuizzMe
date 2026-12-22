@@ -12,11 +12,13 @@ Stand: 2026-12-22. Kurz halten (etwa eine Bildschirmseite). Ältere Details: Git
 - Sprachen: Deutsch, Englisch und Arabisch (T9, `/ar`, von rechts nach links). Umschalten über den Sprach-Knopf oben auf der Startseite.
 - Lernmodus (T10, `/de/learn`): merkt sich Fehler aus Duellen, zeigt Verwechslungen und den schwächsten Kontinent, übt sie in kurzen Runden.
 - GitHub-Prüfung: `.github/workflows/ci.yml` (npm ci, lint, typecheck, test, build, format:check, Node aus `.nvmrc`).
+- T11 Städte-Quiz (ADR-0022): viertes Quiz überall (Bot, online, Revanche, Lernen, de/en/ar). Karte mit Punkt, Zoom und Ziehen.
+
+- T12 Lobby für 2 bis 8 Spieler (ADR-0023): `/de/party` erstellt sie, Freunde kommen über `/p/<Code>` oder tippen den Code auf der Startseite ein. Rangliste nach jeder Frage und am Ende, „Nochmal“ mit gleichem Code. Mit drei getrennten Browsern durchgespielt.
 
 ## In Arbeit
 
-- T11 Städte-Quiz: Prototyp fertig (`docs/prototype/staedte-quiz.html`, Liste und Quellen in `docs/research/staedte-liste.md`). Wartet auf das Urteil des Nutzers, ist nicht in der App.
-- T12 Lobby für mehrere Spieler: Bauplan fertig (`docs/research/lobby-plan.md`), kommt nach T11.
+- Nichts.
 
 Seit dem 2026-12-22 online: <https://quizz-me.vercel.app> (Vercel Hobby, Convex Free in Irland, Konten vom Nutzer). Jeder Push auf `main` geht dort live.
 
@@ -38,12 +40,16 @@ Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben
 - Arabisch: Texte, Länder- und Städtenamen hat die KI geschrieben, ein Muttersprachler sollte sie durchsehen. Zusätzliche Schrift Cairo, neue Pakete `@mui/stylis-plugin-rtl` und `stylis`. Der Joker-Buchstabe lässt „ال“ weg, sonst wäre er oft wertlos.
 - Lernmodus (ADR-0017): Abstände 1/3/7 Tage und die Steigerung 4 Antworten → 6 Antworten → Tippen hat die KI gewählt. Eine richtige Antwort mit Joker zählt nicht als gelernt. Wer mehr als zwei Fragen in Folge nicht antwortet, gilt als weg, diese Fragen zählen nicht als Fehler. Dasselbe gilt für eine Frage, die beim Aufgeben noch offen war.
 - Karte und Hauptstädte online (ADR-0019): Wer die Daten im Browser mitliest, kann dort schummeln, bei Hauptstädten am leichtesten. Auf dem Bildschirm wird die Lösung vorher nicht verraten.
+- Lobby (ADR-0023): höchstens 8 Spieler, abwesend nach 2 verpassten Fragen, „Nochmal“ nach 30 Sekunden auch ohne Host. Wer am Ende abwesend ist, bekommt keinen Bonus für gesparte Joker (im Duell schon).
 - Expressive-Formen (cookie, clover, sunny) kommen aus `ExpressiveShape` in `packages/ui`.
 - Deploy-Anleitung `docs/DEPLOY.md` und Build-Skript `scripts/vercel-build.mjs`. Ohne `CONVEX_DEPLOY_KEY` baut Vercel nur die Web-App. Mit den echten Konten ausprobiert: Online-Duell mit zwei Browsern bis zum Ende gespielt.
 
 ## Als Nächstes
 
 Tickets in der Reihenfolge von `docs/TICKETS.md`. Beim Online-Duell fehlen noch: Teilen-Menü am Handy, Name des Gastgebers und Bild in der Link-Vorschau.
+
+- Lobby, bekannte Lücke: Schließt der Host im Warteraum den Tab, kann niemand starten, die anderen brauchen eine neue Lobby. Wer im letzten Spiel den Tab geschlossen hat, steht nach „Nochmal“ wieder in der Liste und belegt einen Platz, bis der Host ihn entfernt. Es wartet aber niemand auf ihn, und er wird nicht Host. Arabische Texte der Lobby sollte ein Muttersprachler ansehen. Verbrauch nach den ersten Spielen im Convex-Dashboard messen.
+- Städte-Quiz: Stufen nach Bekanntheit (40/40/40), falsche Antworten mindestens 150 km entfernt, Hongkong zählt als China, kein Kameraflug. Auf sehr kleinen Karten (Vergleich im Lernmodus) gibt es weder Zoom noch Ziehen, damit die Seite dort normal scrollt.
 
 ## Offene Fragen an den Nutzer
 

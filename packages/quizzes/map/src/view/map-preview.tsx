@@ -1,5 +1,5 @@
 import { Box } from "@quizzme/ui";
-import { mapColors } from "./map-colors";
+import { mapColors } from "./world";
 
 /** A few simple land blobs with one highlighted, for the quiz tile in the setup. Decorative only. */
 export function MapPreview() {

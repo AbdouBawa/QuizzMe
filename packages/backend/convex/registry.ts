@@ -13,6 +13,7 @@ import {
   type QuizItem,
 } from "@quizzme/quiz-core";
 import { capitalsQuiz, type CapitalPrompt } from "@quizzme/quiz-capitals";
+import { citiesQuiz, getCity, type CityPointPrompt, type CityPrompt } from "@quizzme/quiz-cities";
 import { flagsQuiz, type FlagPrompt } from "@quizzme/quiz-flags";
 import { mapQuiz, mapShapeRef, type MapPrompt } from "@quizzme/quiz-map";
 import { FLAG_ASSETS } from "./assets";
@@ -21,12 +22,13 @@ import type { QuizId } from "./validators";
 /**
  * Prompt as sent to clients. Flags: an opaque asset id, never the country code (ADR-0015).
  * Map: the number of the marked shape, never the country id. Capitals: the country, because it is
- * the question itself (ADR-0019).
+ * the question itself (ADR-0019). Cities: the position of the marker, never the city (ADR-0022).
  */
 export type WirePrompt =
   | { readonly kind: "flag-asset"; readonly asset: string }
   | { readonly kind: "map-shape"; readonly shape: string }
-  | CapitalPrompt;
+  | CapitalPrompt
+  | CityPointPrompt;
 
 /** One duel question on the server: solution, public part and answer check. */
 export interface DuelQuestion {
@@ -59,6 +61,12 @@ const toCapitalWire = ({ countryId }: CapitalPrompt): WirePrompt => ({
   countryId,
 });
 
+function toCityWire({ cityId }: CityPrompt): WirePrompt {
+  const city = getCity(cityId);
+  if (city === undefined) throw new Error(`No city ${cityId}`);
+  return { kind: "city-point", lon: city.lon, lat: city.lat };
+}
+
 type QuestionSource = (seed: number, count: number, settings: QuestionSettings) => DuelQuestion[];
 
 /** Adapts a quiz: same questions for the same seed, with the prompt a client may see. */
@@ -83,6 +91,7 @@ const QUIZZES: Readonly<Record<QuizId, QuestionSource>> = {
   flags: sourceOf(flagsQuiz, toFlagWire),
   map: sourceOf(mapQuiz, toMapWire),
   capitals: sourceOf(capitalsQuiz, toCapitalWire),
+  cities: sourceOf(citiesQuiz, toCityWire),
 };
 
 /** What fixes the questions of a duel (a subset of the duel document). */

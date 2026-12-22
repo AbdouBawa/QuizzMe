@@ -21,5 +21,5 @@ export {
   type TypographyProps,
 } from "./components";
 export { ExpressiveShape, type ExpressiveShapeProps } from "./components/expressive-shape";
-export type { Theme } from "@mui/material/styles";
+export { useTheme, type Theme } from "@mui/material/styles";
 export { QuizzMeThemeProvider } from "./theme-provider";

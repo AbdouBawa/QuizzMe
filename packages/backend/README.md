@@ -29,11 +29,26 @@ Für die Web-App (T7):
 | `rematch.begin`  | `token`, `inviteCode`                                                         | `null`; startet das neue Duell nur in der ersten Minute nach der Zusage, danach bleibt es in der Lobby; Fehler wie `duels.start`                                                                                                                                                                               |
 | `clock.now`      | `token`                                                                       | Serverzeit in ms, nur für die Anzeige der Restzeit. Eine Mutation, weil Queries gespeicherte Ergebnisse liefern dürfen                                                                                                                                                                                         |
 
+Für die Lobby (T12, ADR-0023), in `convex/party/`:
+
+| Funktion                                     | Argumente                                                                | Ergebnis                                                                                                             |
+| -------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `party.lobby.create`                         | `token`, `quizId`, `difficulty`                                          | `{ inviteCode }`; wer erstellt, ist Host                                                                             |
+| `party.lobby.join`                           | `token`, `inviteCode`                                                    | `null`; auch im laufenden Spiel, dann ab der nächsten Frage; sonst Fehler `party-full`, `removed`, `party-not-found` |
+| `party.lobby.leave`                          | `token`, `inviteCode`                                                    | `null`; geht der Host, wird der Nächste Host                                                                         |
+| `party.lobby.remove`, `.configure`, `.start` | dazu `seat` oder `quizId`, `difficulty`                                  | `null`; nur der Host und nur im Warteraum; sonst Fehler `not-host`, `already-started`, `not-enough-players`          |
+| `party.lobby.again`                          | `token`, `inviteCode`                                                    | `null`; zurück in den Warteraum, 30 Sekunden nach dem Spiel darf das jeder                                           |
+| `party.play.submitAnswer`, `.requestHint`    | `token`, `inviteCode`, `game`, `roundIndex`, dazu `answer` oder `locale` | wie im Duell; `game` zählt die Spiele einer Lobby                                                                    |
+| `party.play.wake`                            | `token`, `inviteCode`                                                    | `null`; ein abwesender Spieler ist wieder da                                                                         |
+| `party.view.me`                              | `token`, `inviteCode`                                                    | eigene Ansicht mit dem Schlüssel für `board`, oder Vorschau für Besucher                                             |
+| `party.view.board`                           | `inviteCode`, `key`                                                      | was alle sehen, ohne Lösung und Punkte der offenen Runde; `null` mit falschem Schlüssel                              |
+
 ## Aufbau
 
 - `duels.ts`: die öffentlichen Duell-Funktionen, dünn. Logik in `lobby.ts`, `play.ts`, `view.ts`.
 - `rounds.ts`: interne Funktionen `open` und `close` für den Scheduler. Beide tun nichts, wenn die Runde schon weiter ist.
 - `registry.ts`: baut die Fragen eines Duells aus dem Seed neu und macht aus dem Prompt des Quiz den `WirePrompt` für den Client (ADR-0015, ADR-0019).
+- `party/`: die Lobby. `data.ts` (lesen und Rechte prüfen), `lobby.ts` (Warteraum), `play.ts` (Antworten, Joker), `rounds.ts` (Scheduler), `view.ts` mit `shapes.ts` (was der Client sieht).
 - `assets.ts`: erzeugt von `scripts/flag-assets.mjs`, nicht von Hand ändern.
 - `guest.ts`, `players.ts`, `validators.ts`: Gast-Token, Spieler, Eingabeprüfung.
 

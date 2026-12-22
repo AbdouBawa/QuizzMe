@@ -70,6 +70,7 @@ const ALLOWED_PATHS: Readonly<Record<QuizId, RegExp>> = {
   flags: IN_OPTIONS,
   map: IN_OPTIONS,
   capitals: /^\.round\.question\.(?:options\[\d+\]|prompt\.countryId)$/,
+  cities: IN_OPTIONS,
 };
 /** Exactly what the prompt of a quiz looks like for a client. */
 const wirePrompt = (quizId: QuizId, itemId: string): unknown =>
@@ -77,6 +78,12 @@ const wirePrompt = (quizId: QuizId, itemId: string): unknown =>
     flags: { kind: "flag-asset", asset: expect.stringMatching(/^[A-Za-z0-9_-]{12}$/) as unknown },
     map: { kind: "map-shape", shape: expect.stringMatching(/^\d{3}$/) as unknown },
     capitals: { kind: "capital", countryId: itemId },
+    // Only the position: no id and no name of the city (ADR-0022).
+    cities: {
+      kind: "city-point",
+      lon: expect.any(Number) as unknown,
+      lat: expect.any(Number) as unknown,
+    },
   })[quizId];
 
 /** The player's own choice, shown back after a reload. Its value is still compared below. */

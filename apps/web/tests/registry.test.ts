@@ -4,6 +4,7 @@ import { flagsView } from "@quizzme/quiz-flags/view";
 import { describe, expect, test } from "vitest";
 import { resolveTypedAnswer } from "@/quiz/resolve-typed-answer";
 import { getQuizEntry, QUIZ_IDS, QUIZ_REGISTRY } from "@/quiz/registry";
+import ar from "../messages/ar.json";
 import de from "../messages/de.json";
 import en from "../messages/en.json";
 
@@ -30,8 +31,8 @@ describe("quiz registry", () => {
 });
 
 describe("three quizzes are playable (T6 + user decision)", () => {
-  test("flags, map and capitals are in the registry", () => {
-    expect(QUIZ_IDS.toSorted()).toEqual(["capitals", "flags", "map"]);
+  test("all four quizzes are in the registry", () => {
+    expect(QUIZ_IDS.toSorted()).toEqual(["capitals", "cities", "flags", "map"]);
   });
 
   test("every quiz has a tile preview and a question text, label and typing label in de and en", () => {
@@ -45,6 +46,13 @@ describe("three quizzes are playable (T6 + user decision)", () => {
         }
         expect(messages.Quizzes[id]).toBeTruthy();
       }
+    }
+  });
+
+  test("the zoom buttons of the city map are labelled in every language", () => {
+    for (const { QuizCities } of [de, en, ar]) {
+      expect(QuizCities.zoomIn).toBeTruthy();
+      expect(QuizCities.zoomOut).toBeTruthy();
     }
   });
 
@@ -121,7 +129,8 @@ describe("Israel (IL) is not in the pool (user decision)", () => {
 
   test("countries that had Israel as neighbour or look-alike still get a full option set", () => {
     const easyMix = { easy: 60, medium: 30, hard: 10 };
-    for (const id of QUIZ_IDS) {
+    // The city quiz asks for cities, not countries.
+    for (const id of QUIZ_IDS.filter((quizId) => quizId !== "cities")) {
       for (const difficulty of ["easy", "medium"] as const) {
         const preset = DUEL_PRESETS[difficulty];
         const questions = QUIZ_REGISTRY[id].definition.buildQuestions(

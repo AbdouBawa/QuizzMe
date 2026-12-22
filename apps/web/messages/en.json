@@ -22,7 +22,8 @@
   "Quizzes": {
     "flags": "Flags",
     "map": "Map",
-    "capitals": "Capitals"
+    "capitals": "Capitals",
+    "cities": "Cities"
   },
   "Levels": {
     "easy": "Easy",
@@ -71,6 +72,7 @@
     "hintRemoved": "Removed: {answers}",
     "hintBadge": "Joker",
     "hintPrice": "Costs {cost} points. Saving it earns {bonus}.",
+    "hintCostOnly": "Costs {cost} points.",
     "hintCost": "Joker −{cost}",
     "pointsParts": "{base} + {speed} speed"
   },
@@ -99,6 +101,13 @@
     "question": "What is the capital?",
     "typeLabel": "Type the capital",
     "promptLabel": "Country whose capital is asked"
+  },
+  "QuizCities": {
+    "question": "Which city is this?",
+    "typeLabel": "Type the city",
+    "promptLabel": "World map with a marked city",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "QuizFlags": {
     "question": "Which country is this?",
@@ -160,6 +169,67 @@
       "no-opponent": "Your opponent is not here yet.",
       "not-joinable": "You can no longer join this duel.",
       "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "Party": {
+    "homeTitle": "Play with several friends",
+    "homeText": "Up to 8 people, same questions, one ranking.",
+    "create": "Create a lobby",
+    "code": "Lobby code",
+    "enter": "Join",
+    "createTitle": "New lobby",
+    "createText": "Choose a quiz. Then you get a code for your friends.",
+    "joinTitle": "Join in!",
+    "joinHost": "⁨{name}⁩ invites you to a lobby.",
+    "joinRunning": "The game is already running. You play from the next question on.",
+    "playersHere": "{count, plural, one {{count} person is here} other {{count} people are here}}.",
+    "title": "Lobby",
+    "shareText": "Your friends get in with this code:",
+    "share": "Invite friends",
+    "players": "Players",
+    "playersCount": "{count} of {max} places taken",
+    "host": "Host",
+    "remove": "Remove",
+    "removeName": "Remove ⁨{name}⁩",
+    "removeTitle": "Remove ⁨{name}⁩?",
+    "removeText": "This person cannot come back to this lobby.",
+    "chooseDone": "Done",
+    "needPlayers": "Waiting for at least one more person.",
+    "canStart": "Ready to go.",
+    "start": "Start the game",
+    "hostStarts": "⁨{name}⁩ starts the game.",
+    "countdown": "The game starts in",
+    "standings": "Ranking",
+    "podium": "The top places",
+    "placeShort": "{place}.",
+    "place": "Place {place} of {count}",
+    "sharedFirst": "Shared first place!",
+    "answered": "{answered} of {expected} have answered",
+    "nextQuestion": "You play from the next question on.",
+    "nextGame": "You are in for the next game.",
+    "hintBonus": "+{bonus} for saved jokers",
+    "left": "left",
+    "again": "Play again",
+    "hostContinues": "⁨{name}⁩ can open a new game.",
+    "leave": "Leave the lobby",
+    "leaveShort": "Leave",
+    "leaveTitle": "Really leave?",
+    "leaveText": "The game goes on without you.",
+    "previewTitle": "Join my quiz lobby!",
+    "previewText": "Everybody gets the same questions. Who knows the world best?",
+    "errors": {
+      "already-started": "The game is already running.",
+      "answered": "You have already answered, so no joker any more.",
+      "invalid-code": "This code is not right. Check it again.",
+      "invalid-name": "The name must be 1 to 24 characters long.",
+      "late": "Too late, the time was already up.",
+      "no-hints-left": "You have no jokers left.",
+      "not-enough-players": "At least one more person is needed.",
+      "not-host": "Only the host can do that.",
+      "party-full": "This lobby is full.",
+      "party-not-found": "This lobby does not exist. Check the code.",
+      "removed": "The host removed you from this lobby.",
+      "unknown": "Something went wrong. Try again."
     }
   },
   "Learn": {

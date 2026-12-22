@@ -42,7 +42,12 @@ export const roundStatusValidator = v.union(
 );
 
 /** The quizzes that can be played online. */
-export const quizIdValidator = v.union(v.literal("flags"), v.literal("map"), v.literal("capitals"));
+export const quizIdValidator = v.union(
+  v.literal("flags"),
+  v.literal("map"),
+  v.literal("capitals"),
+  v.literal("cities"),
+);
 export type QuizId = Infer<typeof quizIdValidator>;
 
 const modeValidator = v.union(

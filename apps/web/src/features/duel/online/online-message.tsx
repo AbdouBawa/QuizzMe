@@ -2,7 +2,7 @@
 
 import { Button, Container, Stack, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useConnected } from "@/convex/duel-client";
 import { errorCode } from "@/convex/error-code";
 import { Link } from "@/i18n/navigation";
@@ -31,10 +31,12 @@ export function errorKey(error: unknown): ErrorKey {
 export interface OnlineMessageProps {
   readonly title: string;
   readonly text?: string;
+  /** The first way out; a new duel if missing. */
+  readonly action?: ReactNode;
 }
 
-/** A full page with one message and the ways out: another duel or the start page. */
-export function OnlineMessage({ title, text }: OnlineMessageProps) {
+/** A full page with one message and the ways out. */
+export function OnlineMessage({ title, text, action }: OnlineMessageProps) {
   const t = useTranslations("Online");
   return (
     <Container component="main" maxWidth="sm" sx={{ py: 3 }}>
@@ -43,9 +45,11 @@ export function OnlineMessage({ title, text }: OnlineMessageProps) {
           {title}
         </Typography>
         {text === undefined ? null : <Typography>{text}</Typography>}
-        <Button component={Link} href="/play" variant="contained" sx={{ minHeight: 56 }}>
-          {t("newDuel")}
-        </Button>
+        {action ?? (
+          <Button component={Link} href="/play" variant="contained" sx={{ minHeight: 56 }}>
+            {t("newDuel")}
+          </Button>
+        )}
         <Button component={Link} href="/" variant="outlined" sx={{ minHeight: 56 }}>
           {t("home")}
         </Button>

@@ -1,10 +1,8 @@
 import type { PublicQuestion } from "@quizzme/quiz-core";
 import { useMemo } from "react";
 import { focusOn } from "./focus";
-import { mapColors } from "./map-colors";
 import { targetShapeKey, type MapViewPrompt } from "./map-view-prompt";
-import { useWorld } from "./use-world";
-import { toViewBoxAttribute } from "./zoom";
+import { mapColors, toViewBoxAttribute, useWorld } from "./world";
 
 export interface MapQuestionPromptProps {
   readonly question: PublicQuestion<MapViewPrompt>;

@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     "@quizzme/quiz-flags",
     "@quizzme/quiz-map",
     "@quizzme/quiz-capitals",
+    "@quizzme/quiz-cities",
   ],
 };
 

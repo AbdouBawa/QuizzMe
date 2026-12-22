@@ -14,6 +14,8 @@ export interface HintButtonProps {
   readonly removedLabels: readonly string[];
   /** Hints that may still be taken in this duel. */
   readonly left: number;
+  /** False if saved hints bring no points, so the price does not promise any. */
+  readonly earnsBonus?: boolean;
   readonly timeLeftMs: number;
   readonly onHint: () => void;
 }
@@ -39,6 +41,15 @@ function Dots({ left }: { left: number }) {
   );
 }
 
+/** What the joker costs and what saving it brings; nothing once all are used. */
+function usePrice({ left, earnsBonus = true }: Pick<HintButtonProps, "left" | "earnsBonus">) {
+  const t = useTranslations("Question");
+  if (left === 0) return null;
+  return earnsBonus
+    ? t("hintPrice", { cost: HINT_COST, bonus: UNUSED_HINT_BONUS })
+    : t("hintCostOnly", { cost: HINT_COST });
+}
+
 /** What the joker did, for screen readers; everyone else sees it at the answers themselves. */
 function HintNews({ hint, removedLabels }: Pick<HintButtonProps, "hint" | "removedLabels">) {
   const t = useTranslations("Question");
@@ -59,7 +70,7 @@ export function HintButton(props: HintButtonProps) {
   const t = useTranslations("Question");
   const { hint, left } = props;
   const priceId = useId();
-  const price = left > 0 ? t("hintPrice", { cost: HINT_COST, bonus: UNUSED_HINT_BONUS }) : null;
+  const price = usePrice(props);
   const blocked = props.timeLeftMs <= 0 || hint !== null || left === 0;
   const label = props.kind === "choice" ? t("hintButton") : t("hintLetterButton");
   return (
