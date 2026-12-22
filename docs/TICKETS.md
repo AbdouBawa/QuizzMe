@@ -46,6 +46,12 @@ Nutzerwunsch vom 2026-12-22: Die ganze App ist auf Arabisch spielbar (`/ar`), vo
 ## T10 Lernmodus ✅ (offen: Lernstand auf mehreren Geräten, braucht Konten)
 Nutzerwunsch vom 2026-12-22: Die App merkt sich, wo der Spieler Fehler macht, erkennt Muster und lässt ihn genau das üben. Eigener Bereich `/learn`, erreichbar über die Karte auf der Startseite und den Knopf „Fehler üben“ im Ergebnis. Fehler aus Bot- und Online-Duellen fließen ein. Übungsrunden mit bis zu 10 Fragen ohne Uhr, direkter Vergleich nach einem Fehler, Wiederholung nach 1, 3 und 7 Tagen (ADR-0017). „Neues lernen“ zeigt Items, die noch nie dran waren.
 
+## T11 Städte-Quiz 🔄 (Prototyp)
+Nutzeridee vom 2026-12-22: Auf der Karte ist eine Stadt markiert, der Spieler sagt, welche es ist. Pool: die größten Weltstädte nach Wirtschaft, Tourismus, Einwohnern und Fläche, dazu besonders bekannte Städte eines Landes. Höchstens 5 Städte pro Land, höchstens 120 insgesamt. Prototyp: `docs/prototype/staedte-quiz.html` (nicht in der App). Liste, Regeln und Quellen: `docs/research/staedte-liste.md`. Einbau erst nach dem OK des Nutzers.
+
+## T12 Lobby für mehrere Spieler ⬜ (nach T11)
+Nutzerwunsch vom 2026-12-22: Eine Person erstellt eine Lobby, andere treten bei, der Host startet, wann er will. Mindestens eine Person muss drin sein (gelesen als: Host plus eine weitere). Am Ende ein Ranking mit den Punkten aller Spieler. Bauplan mit drei Teil-Tickets (T12a bis T12c) und offenen Fragen: `docs/research/lobby-plan.md`.
+
 ## Später (nur Vorschläge, erst nach Rückfrage)
 - Konten (Gast wird Konto), Rangliste, Blitz-Modus, weitere Quizze, Capacitor.
 - „Schnelles Spiel“: zufälliger Gegner mit gleichem Quiz und gleicher Schwierigkeit (offene Frage).

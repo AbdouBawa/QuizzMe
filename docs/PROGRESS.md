@@ -15,7 +15,10 @@ Stand: 2026-12-22. Kurz halten (etwa eine Bildschirmseite). Ältere Details: Git
 
 ## In Arbeit
 
-Nichts. Seit dem 2026-12-22 online: <https://quizz-me.vercel.app> (Vercel Hobby, Convex Free in Irland, Konten vom Nutzer). Jeder Push auf `main` geht dort live.
+- T11 Städte-Quiz: Prototyp fertig (`docs/prototype/staedte-quiz.html`, Liste und Quellen in `docs/research/staedte-liste.md`). Wartet auf das Urteil des Nutzers, ist nicht in der App.
+- T12 Lobby für mehrere Spieler: Bauplan fertig (`docs/research/lobby-plan.md`), kommt nach T11.
+
+Seit dem 2026-12-22 online: <https://quizz-me.vercel.app> (Vercel Hobby, Convex Free in Irland, Konten vom Nutzer). Jeder Push auf `main` geht dort live.
 
 Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben (Zeitrahmen etwa 1 Stunde) und korrigiert im Nachhinein. Accounts, Keys und Deploy bleiben bei ihm.
 
