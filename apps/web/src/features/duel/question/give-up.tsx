@@ -16,7 +16,7 @@ export interface GiveUpProps {
   readonly onForfeit: () => void;
 }
 
-/** "Give up" button with a confirmation dialog. The game keeps running while the dialog is open. */
+/** Small "give up" button (it is not a game action, so it stays in the header) with a confirmation dialog. The game keeps running while the dialog is open. */
 export function GiveUp({ onForfeit }: GiveUpProps) {
   const t = useTranslations("Question");
   const [confirming, setConfirming] = useState(false);
@@ -27,11 +27,11 @@ export function GiveUp({ onForfeit }: GiveUpProps) {
     <>
       <Button
         variant="text"
-        color="error"
+        size="small"
         onClick={() => {
           setConfirming(true);
         }}
-        sx={{ alignSelf: "center" }}
+        sx={{ minHeight: 36, color: "text.secondary" }}
       >
         {t("giveUp")}
       </Button>

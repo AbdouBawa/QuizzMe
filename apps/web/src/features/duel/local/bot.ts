@@ -7,13 +7,15 @@ export interface BotProfile {
   /** The bot answers between these shares of the round time. */
   readonly minShare: number;
   readonly maxShare: number;
+  /** Chance that the bot takes a hint in a round. */
+  readonly hintChance: number;
 }
 
 /** The bot gets more accurate and faster with the chosen duel difficulty. */
 export const BOT_PROFILES: Readonly<Record<Level, BotProfile>> = {
-  easy: { accuracy: 0.5, minShare: 0.6, maxShare: 0.95 },
-  medium: { accuracy: 0.7, minShare: 0.4, maxShare: 0.8 },
-  hard: { accuracy: 0.85, minShare: 0.25, maxShare: 0.6 },
+  easy: { accuracy: 0.5, minShare: 0.6, maxShare: 0.95, hintChance: 0.4 },
+  medium: { accuracy: 0.7, minShare: 0.4, maxShare: 0.8, hintChance: 0.25 },
+  hard: { accuracy: 0.85, minShare: 0.25, maxShare: 0.6, hintChance: 0.1 },
 };
 
 /** What the bot will do in one round, decided when the round is built. */

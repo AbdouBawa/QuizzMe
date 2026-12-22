@@ -14,6 +14,10 @@ export interface ResultScreenProps {
   readonly opponentName: string;
   /** The player gave up: always a loss, marked as given up. */
   readonly forfeited?: boolean;
+  /** The opponent gave up: always a win, whatever the score. */
+  readonly opponentForfeited?: boolean;
+  /** Text of the main button (default: rematch). */
+  readonly rematchLabel?: string;
   readonly onRematch: () => void;
 }
 
@@ -70,11 +74,14 @@ export function ResultScreen({
   scores,
   opponentName,
   forfeited = false,
+  opponentForfeited = false,
+  rematchLabel,
   onRematch,
 }: ResultScreenProps) {
   const t = useTranslations("Result");
   const q = useTranslations("Question");
-  const result = forfeited ? "lost" : outcome(scores);
+  const byForfeit = opponentForfeited ? "won" : outcome(scores);
+  const result = forfeited ? "lost" : byForfeit;
   return (
     <Container component="main" maxWidth="sm" sx={{ py: 3 }}>
       <Stack spacing={2.5}>
@@ -91,6 +98,9 @@ export function ResultScreen({
             {t(result)}
           </Typography>
           {forfeited ? <Typography>{t("forfeited")}</Typography> : null}
+          {opponentForfeited ? (
+            <Typography>{t("opponentForfeited", { name: opponentName })}</Typography>
+          ) : null}
           <Typography
             sx={{ fontSize: "2rem", fontWeight: 850, fontVariationSettings: '"wdth" 120' }}
           >
@@ -103,7 +113,7 @@ export function ResultScreen({
         <LevelStats results={results} />
         <Missed entry={entry} results={results} />
         <Button variant="contained" onClick={onRematch} sx={{ minHeight: 56, fontWeight: 800 }}>
-          {t("rematch")}
+          {rematchLabel ?? t("rematch")}
         </Button>
         <Button component={Link} href="/" variant="outlined" sx={{ minHeight: 56 }}>
           {t("home")}

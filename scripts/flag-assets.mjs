@@ -2,19 +2,13 @@
 // URL of a flag does not spell out the country code. Writes packages/backend/convex/assets.ts
 // (committed). Existing ids are kept, only missing countries get a new one.
 // Usage: node scripts/flag-assets.mjs [--copy-svgs <dir>]
-//   --copy-svgs <dir>  also copies flag-icons/flags/4x3/<code>.svg to <dir>/<id>.svg
+//   --copy-svgs <dir>  also writes flag-icons/flags/4x3/<code>.svg, without country names, to <dir>/<id>.svg
 import { randomBytes } from "node:crypto";
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  readdirSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeNeutralFlags } from "./neutral-svg.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const countriesDir = join(repoRoot, "packages", "geo-data", "src", "data", "countries");
@@ -80,10 +74,7 @@ function writeAssets(ids) {
 function copySvgs(ids, outDir) {
   const require = createRequire(join(repoRoot, "packages", "quizzes", "flags", "package.json"));
   const flagsDir = join(dirname(require.resolve("flag-icons/package.json")), "flags", "4x3");
-  mkdirSync(outDir, { recursive: true });
-  for (const [code, id] of ids) {
-    copyFileSync(join(flagsDir, `${code.toLowerCase()}.svg`), join(outDir, `${id}.svg`));
-  }
+  writeNeutralFlags(ids, flagsDir, outDir);
 }
 
 const known = existingIds();

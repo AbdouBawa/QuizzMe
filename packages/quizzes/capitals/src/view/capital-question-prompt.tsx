@@ -15,7 +15,7 @@ export interface CapitalQuestionPromptProps {
 export function CapitalQuestionPrompt({ question, label }: CapitalQuestionPromptProps) {
   const code = question.prompt.countryId.toLowerCase();
   return (
-    <Stack spacing={2} sx={{ alignItems: "center" }}>
+    <Stack spacing={1} sx={{ alignItems: "center", height: "100%" }}>
       <Box
         component="img"
         src={`${FLAG_ASSET_BASE}/${code}.svg`}
@@ -23,13 +23,23 @@ export function CapitalQuestionPrompt({ question, label }: CapitalQuestionPrompt
         draggable={false}
         sx={{
           display: "block",
-          width: 160,
-          aspectRatio: "4 / 3",
+          // Takes the room that the name leaves free.
+          flex: "1 1 0",
+          minHeight: 0,
+          maxWidth: "100%",
           objectFit: "contain",
           filter: "drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3))",
         }}
       />
-      <Typography variant="h3" component="p" sx={{ textAlign: "center" }}>
+      <Typography
+        component="p"
+        sx={{
+          textAlign: "center",
+          fontWeight: 800,
+          fontSize: { xs: "1.5rem", sm: "2rem" },
+          lineHeight: 1.15,
+        }}
+      >
         {label}
       </Typography>
     </Stack>

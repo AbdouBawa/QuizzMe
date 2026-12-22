@@ -8,7 +8,7 @@
     "greeting": "Hi! Challenge your friends to a quiz duel.",
     "playBot": "Play against the bot",
     "tagline": "Spot the flag, be faster, win.",
-    "botHint": "Practice against the bot now. Duels with friends are coming soon."
+    "botHint": "Practice against the bot or invite a friend with a link."
   },
   "LanguageSwitcher": {
     "label": "Change language",
@@ -35,8 +35,8 @@
     "rules": "{count} questions · {seconds} seconds each",
     "playBot": "Play against the bot",
     "inviteFriend": "Invite a friend",
-    "soon": "soon",
-    "bot": "Bot"
+    "bot": "Bot",
+    "onlineFlagsOnly": "Online play is only available for flags so far."
   },
   "Question": {
     "progress": "Question {round} of {total}",
@@ -58,7 +58,14 @@
     "giveUpTitle": "Really give up?",
     "giveUpText": "The duel counts as lost.",
     "giveUpCancel": "Cancel",
-    "giveUpConfirm": "Give up"
+    "giveUpConfirm": "Give up",
+    "hintButton": "Joker 50:50",
+    "hintLetterButton": "Joker letter",
+    "hintsLeft": "{left} left",
+    "hintTaken": "Joker played",
+    "hintLetter": "Starts with {letter}",
+    "hintRemoved": "Removed: {answers}",
+    "hintBadge": "Joker"
   },
   "Result": {
     "won": "You won!",
@@ -71,7 +78,8 @@
     "noMissed": "All correct, great!",
     "rematch": "Rematch",
     "home": "Home",
-    "forfeited": "You gave up."
+    "forfeited": "You gave up.",
+    "opponentForfeited": "{name} gave up."
   },
   "QuizMap": {
     "question": "Which country is highlighted?",
@@ -87,5 +95,51 @@
     "question": "Which country is this?",
     "typeLabel": "Type the country",
     "promptLabel": "Flag"
+  },
+  "Online": {
+    "inviteTitle": "Invite a friend",
+    "inviteText": "Flag duel, difficulty {level}. What is your name?",
+    "name": "Your name",
+    "create": "Create duel",
+    "joinTitle": "You have been challenged!",
+    "joinText": "Enter your name and play. You do not need an account.",
+    "joinHost": "{name} challenges you to a flag duel.",
+    "join": "Join",
+    "lobbyTitle": "Almost ready",
+    "lobbyLevel": "Flags · {level}",
+    "shareText": "Send this link to your friend:",
+    "link": "Invite link",
+    "copy": "Copy link",
+    "copied": "Copied!",
+    "copyFailed": "Copying did not work. Select the link and copy it yourself.",
+    "waiting": "Waiting for your opponent …",
+    "opponentHere": "{name} is here!",
+    "start": "Start duel",
+    "hostStarts": "Your opponent starts the duel.",
+    "countdown": "Duel against {name} starts in",
+    "newDuel": "New duel",
+    "home": "Back to start",
+    "loading": "Connecting …",
+    "reconnecting": "Connection lost, reconnecting …",
+    "offlineTitle": "No connection",
+    "offlineText": "The game server does not answer. Check your internet connection. You can still play against the bot.",
+    "unavailableTitle": "Online duels are not available here yet",
+    "unavailableText": "Online duels are not set up yet. You can already play against the bot.",
+    "errorTitle": "That did not work",
+    "previewTitle": "You have been challenged to a quiz duel!",
+    "previewText": "Spot the flags, be faster, win. Tap the link and play right away.",
+    "errors": {
+      "already-started": "The duel is already running.",
+      "answered": "You have already answered, so a joker is no longer possible.",
+      "duel-full": "This duel already has two players.",
+      "duel-not-found": "This duel does not exist. Check the link.",
+      "invalid-code": "This invite link is not correct. Check the link.",
+      "invalid-name": "The name must be 1 to 24 characters long.",
+      "late": "Too late, the time was already up.",
+      "no-hints-left": "You have no jokers left.",
+      "no-opponent": "Your opponent is not here yet.",
+      "not-joinable": "You can no longer join this duel.",
+      "unknown": "Something went wrong. Please try again."
+    }
   }
 }

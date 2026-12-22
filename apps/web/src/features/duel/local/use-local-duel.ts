@@ -3,13 +3,19 @@
 import { DUEL_CONFIG, toPublicQuestion, type Answer } from "@quizzme/quiz-core";
 import { NO_ANSWER, type OwnAnswerState } from "@/features/duel/question/own-answer";
 import { useCallback, useEffect, useMemo, useReducer } from "react";
-import { localDuelReducer, totalScores, type LocalDuelState } from "./local-duel-reducer";
+import {
+  botHintShown,
+  localDuelReducer,
+  myHintsLeft,
+  totalScores,
+  type LocalDuelState,
+} from "./local-duel-reducer";
 
 const TICK_MS = 200;
 
 /**
  * Runs a local duel against the bot: reducer plus a clock that ticks while a question is open.
- * `initial` is a new game (initLocalDuel) or a restored one (restoreLocalDuel).
+ * `initial` is a new game (initLocalDuel) or a restored one (resumeGame).
  */
 export function useLocalDuel(initial: LocalDuelState) {
   const [state, dispatch] = useReducer(localDuelReducer, initial);
@@ -34,6 +40,10 @@ export function useLocalDuel(initial: LocalDuelState) {
 
   const forfeit = useCallback(() => {
     dispatch({ type: "forfeit", now: Date.now() });
+  }, []);
+
+  const takeHint = useCallback(() => {
+    dispatch({ type: "hint", now: Date.now() });
   }, []);
 
   const question = state.questions[state.round];
@@ -61,6 +71,10 @@ export function useLocalDuel(initial: LocalDuelState) {
     state,
     results: state.results,
     scores: totalScores(state.results),
+    hint: state.hint,
+    hintsLeft: myHintsLeft(state),
+    opponentHintUsed: botHintShown(state),
+    takeHint,
     answer,
     next,
     forfeit,

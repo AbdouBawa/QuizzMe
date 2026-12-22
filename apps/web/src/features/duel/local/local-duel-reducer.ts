@@ -1,9 +1,14 @@
 import {
   DUEL_CONFIG,
   DUEL_PRESETS,
+  HINTS_PER_DUEL,
+  createHint,
   createSeededRng,
+  evaluateHintRequest,
+  hintsLeft,
   scoreAnswer,
   type Answer,
+  type Hint,
   type Question,
   type QuizDefinition,
 } from "@quizzme/quiz-core";
@@ -13,7 +18,7 @@ import {
   type RoundResult,
   type Scores,
 } from "@/features/duel/types";
-import { planBot, type BotPlan } from "./bot";
+import { BOT_PROFILES, planBot, type BotPlan } from "./bot";
 
 export type LocalDuelPhase = "question" | "reveal" | "finished";
 
@@ -23,6 +28,9 @@ export interface LocalDuelState {
   readonly limitMs: number;
   readonly questions: readonly Question[];
   readonly botPlans: readonly BotPlan[];
+  /** Per round: whether the bot takes a hint. */
+  readonly botHints: readonly boolean[];
+  readonly seed: number;
   readonly phase: LocalDuelPhase;
   /** Index of the current round. */
   readonly round: number;
@@ -33,6 +41,8 @@ export interface LocalDuelState {
   readonly now: number;
   readonly me: PlayerAnswer | null;
   readonly opponent: PlayerAnswer | null;
+  /** The own hint of the current round. */
+  readonly hint: Hint | null;
   readonly results: readonly RoundResult[];
   /** The player gave up: the duel is over and counts as lost, whatever the score. */
   readonly forfeited: boolean;
@@ -40,6 +50,7 @@ export interface LocalDuelState {
 
 export type LocalDuelAction =
   | { readonly type: "answer"; readonly answer: Answer; readonly now: number }
+  | { readonly type: "hint"; readonly now: number }
   | { readonly type: "tick"; readonly now: number }
   | { readonly type: "next"; readonly now: number }
   | { readonly type: "forfeit"; readonly now: number };
@@ -69,9 +80,15 @@ export function initLocalDuel({
   const botPlans = questions.map((question) =>
     planBot(rng, question, itemIds, limitMs, settings.difficulty),
   );
+  // Drawn after all answer plans, so hints never change the questions or answers of a seed.
+  const { hintChance } = BOT_PROFILES[settings.difficulty];
+  let botHintsLeft = HINTS_PER_DUEL;
+  const botHints = questions.map(() => rng.next() < hintChance && botHintsLeft-- > 0);
   return {
     definition,
     locale,
+    seed,
+    botHints,
     limitMs,
     questions,
     botPlans,
@@ -82,12 +99,13 @@ export function initLocalDuel({
     now,
     me: null,
     opponent: null,
+    hint: null,
     results: [],
     forfeited: false,
   };
 }
 
-function botAnswer(plan: BotPlan, limitMs: number): PlayerAnswer {
+export function botAnswer(plan: BotPlan, limitMs: number): PlayerAnswer {
   return {
     answer: { kind: "choice", itemId: plan.itemId },
     correct: plan.correct,
@@ -120,6 +138,7 @@ function closeRound(state: LocalDuelState, closedAt: number): LocalDuelState {
     level: question.level,
     me: state.me,
     opponent: state.opponent,
+    hints: { me: state.hint !== null, opponent: state.botHints[state.round] ?? false },
   };
   return {
     ...state,
@@ -135,16 +154,56 @@ function answer(state: LocalDuelState, given: Answer, now: number): LocalDuelSta
   const elapsedMs = Math.max(0, now - state.roundStartedAt);
   // Too late: the round closes on this tick without the answer.
   if (elapsedMs >= state.limitMs) return advance(state, now);
-  const correct = state.definition.check(question, given, state.locale);
-  const points = scoreAnswer({ correct, elapsedMs, limitMs: state.limitMs });
-  return advance({ ...state, me: { answer: given, correct, elapsedMs, points } }, now);
+  return advance({ ...state, me: judge(state, question, given, elapsedMs) }, now);
+}
+
+/** Checks and scores an answer of the player. */
+export function judge(
+  { definition, locale, limitMs }: LocalDuelState,
+  question: Question,
+  given: Answer,
+  elapsedMs: number,
+): PlayerAnswer {
+  const correct = definition.check(question, given, locale);
+  return {
+    answer: given,
+    correct,
+    elapsedMs,
+    points: scoreAnswer({ correct, elapsedMs, limitMs }),
+  };
+}
+
+/** Hints the player may still take in this duel. */
+export function myHintsLeft({ phase, hint, results }: LocalDuelState): number {
+  const closed = results.filter((result) => result.hints.me).length;
+  return hintsLeft(closed + (phase === "question" && hint !== null ? 1 : 0));
+}
+
+function takeHint(state: LocalDuelState, now: number): LocalDuelState {
+  const question = state.questions[state.round];
+  if (state.phase !== "question" || state.hint !== null || !question) return state;
+  if (myHintsLeft(state) === 0) return state;
+  const { roundStartedAt: startsAt, limitMs } = state;
+  if (now - startsAt >= limitMs) return advance(state, now);
+  const round = { status: "open", startsAt, deadline: startsAt + limitMs } as const;
+  if (!evaluateHintRequest({ round, alreadyAnswered: state.me !== null, now }).ok) return state;
+  const name = state.definition.itemName(question.itemId, state.locale);
+  return { ...state, now, hint: createHint(question, name, state.seed) };
+}
+
+/** Whether the bot's hint is visible: halfway to its answer, and once the round is over. */
+export function botHintShown(state: LocalDuelState): boolean {
+  const plan = state.botPlans[state.round];
+  if (!plan || !state.botHints[state.round]) return false;
+  return state.phase !== "question" || state.now - state.roundStartedAt >= plan.elapsedMs / 2;
 }
 
 function nextRound(state: LocalDuelState, now: number): LocalDuelState {
   if (state.phase !== "reveal") return state;
   const round = state.round + 1;
   if (round >= state.questions.length) return { ...state, phase: "finished", now };
-  return { ...state, phase: "question", round, roundStartedAt: now, now, me: null, opponent: null };
+  const cleared = { me: null, opponent: null, hint: null };
+  return { ...state, ...cleared, phase: "question", round, roundStartedAt: now, now };
 }
 
 function forfeit(state: LocalDuelState, now: number): LocalDuelState {
@@ -178,6 +237,8 @@ export function localDuelReducer(state: LocalDuelState, action: LocalDuelAction)
   switch (action.type) {
     case "answer":
       return answer(state, action.answer, action.now);
+    case "hint":
+      return takeHint(state, action.now);
     case "tick":
       return advance(state, action.now);
     case "next":

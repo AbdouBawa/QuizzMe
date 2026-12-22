@@ -5,28 +5,36 @@ Stand: 2026-12-22. Kurz halten (etwa eine Bildschirmseite). Ältere Details: Git
 ## Stand
 
 - Fertig: T1–T5, T7 Teil A (Duell-Backend), T8 (Karte), T8b (Hauptstädte), T6b (verwechselbare Antworten). Sperren gehärtet (Commit 68bf493).
-- T6 im Browser spielbar gegen den Bot: `/de/play`. Flaggen, Karte und Hauptstädte, Leicht/Mittel/Schwer.
+- Gegen den Bot spielbar: `/de/play`. Flaggen, Karte und Hauptstädte, Leicht/Mittel/Schwer, mit zwei Jokern pro Duell (T6c).
+- T7 Online-Duell mit Einladungslink (nur Flaggen): `/de/invite`, der Freund öffnet `/d/<Code>`. Mit zwei getrennten Browsern komplett durchgespielt.
+- Spielbildschirm nach Rückmeldung umgebaut: alles passt ohne Scrollen auf den Bildschirm, Karte mit klar markiertem Land.
 - GitHub-Prüfung: `.github/workflows/ci.yml` (npm ci, lint, typecheck, test, build, format:check, Node aus `.nvmrc`).
 
 ## In Arbeit
 
-T6c (Hinweis-Knopf) und T7 Teil B (Online-Duell mit Einladungslink). Die offenen Prüfpunkte nach T6 sind erledigt.
+Nichts. Der Nutzer kann deployen (`docs/DEPLOY.md`), er legt die Konten bei Vercel und Convex selbst an.
 
 Der Nutzer hat am 2026-12-22 ausnahmsweise alle Entscheidungen an die KI gegeben (Zeitrahmen etwa 1 Stunde) und korrigiert im Nachhinein. Accounts, Keys und Deploy bleiben bei ihm.
 
 ## Entscheidungen der KI zum Nachprüfen
 
 - Test-Werkzeuge jsdom und @testing-library/react für Klick-Tests in `apps/web` (vom Nutzer erlaubt).
-- Verlassen der Spielseite beendet das Spiel gegen den Bot, nur Neuladen stellt es wieder her.
+- Verlassen der Spielseite beendet das Spiel gegen den Bot, nur Neuladen dieser Seite stellt es wieder her.
+- Joker: kein Punktabzug, dafür nur zwei pro Duell. Gestrichene Antworten bleiben blass stehen, damit nichts springt. Der Bot kann trotz Joker eine gestrichene Antwort wählen.
+- Aufgeben im Online-Duell heißt verloren, auch mit mehr Punkten.
+- Karte: Bei einsamen Inseln zoomt sie heraus, bis zwei größere Länder zu sehen sind.
+- Online behält der Anfangsbuchstabe die Sprache vom ersten Klick, sonst gäbe es zwei Joker.
+- Deploy-Anleitung `docs/DEPLOY.md` und Build-Skript `scripts/vercel-build.mjs`. Ohne `CONVEX_DEPLOY_KEY` baut Vercel nur die Web-App. Mit echten Konten noch nicht ausprobiert.
 
 ## Als Nächstes
 
-Danach dem Nutzer sagen, dass er deployen kann (Vercel Hobby + Convex Free, er legt die Konten an), dann Tickets in der Reihenfolge von `docs/TICKETS.md`.
+Tickets in der Reihenfolge von `docs/TICKETS.md`. Beim Online-Duell fehlen noch: Teilen-Menü am Handy, Name des Gastgebers und Bild in der Link-Vorschau, Revanche, Karte und Hauptstädte online.
 
 ## Offene Fragen an den Nutzer
 
 - `.claude/worktrees/**` in `.oxlintrc.json` ignorieren? Sonst prüft `eslint .` die Helfer-Kopien mit und stürzt bei mehreren ab.
 - Node: Auf dem Mac läuft Node 26, `.nvmrc` sagt 22. Lokal auf 22 wechseln (nvm/fnm) oder `.nvmrc` anheben?
+- Zeit nach mehrfachem Neuladen: Der Nutzer sah sie stehen bleiben, im Test mit 9 Neuladungen lief sie weiter. Beim nächsten Mal genaue Schritte notieren.
 - „Schnelles Spiel“ gegen fremde Gegner? Bisher nur Einladungslink.
 - Kein Convex Auth, sondern eigenes Gast-Token (ADR-0014). In Ordnung?
 - Flaggen-IDs im Duell sind fest (ADR-0015), mit viel Aufwand erratbar. Für Spiele unter Freunden in Ordnung?

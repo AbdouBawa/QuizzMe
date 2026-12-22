@@ -25,10 +25,10 @@ Nutzerauftrag vom 2026-12-22: Platzhalter-Tabelle `examples` und Beispiel-Query 
 ## T6 Flaggen-Quiz ✅
 `packages/quizzes/flags` (logic + view mit `flag-icons`), Screens Start, Duell einrichten, Frage (4/6 Optionen, Tippen mit Autocomplete), Ergebnis nach Prototyp, lokal gegen einen Bot.
 
-## T6c Hinweis-Knopf ⬜
-Nutzeridee vom 2026-12-22, Reihenfolge vom Nutzer an die KI übergeben: direkt nach T6. Ein Hinweis pro Frage. Leicht und Mittel: zwei falsche Antworten verschwinden. Schwer: der Anfangsbuchstabe wird gezeigt. Mit Hinweis gibt es höchstens die halbe Punktzahl. Beide Spieler sehen, wer einen Hinweis genommen hat (auch der Bot nimmt manchmal einen). Logik in `quiz-core`, Duell-Backend bekommt den Hinweis gleich mit, damit T7 Teil B ihn ohne Zusatzarbeit hat. Plan (geprüft): `quiz-core/src/hint/hint.ts` (`createHint`, Punkte `round(normal/2)` über `scoreAnswer({hintUsed})`, `evaluateHintRequest`), `QuizDefinition.itemName(id, locale)` in allen drei Quizzen, Convex-Tabelle `hints` (pro Runde und Spieler, einmal gewählt und gespeichert, Wiederholung liefert denselben Hinweis), Mutation `duels.requestHint`, nur offen, vor Frist und vor dem Antworten; `view.ts` zeigt eigenen Hinweis, vom Gegner nur ja/nein. Bot: Hinweis-Chance leicht 0,4, mittel 0,25, schwer 0,1, gezogen als letztes aus dem Zufall.
+## T6c Joker ✅
+Nutzeridee vom 2026-12-22, zuerst als Hinweis-Knopf mit halben Punkten gebaut, am selben Tag nach Rückmeldung umgebaut. Zwei Joker pro Duell (Vorgabe des Nutzers), kein Punktabzug. Leicht und Mittel: 50:50, die Hälfte der Antworten fällt weg. Schwer: der Anfangsbuchstabe steht am Eingabefeld. Der Knopf liegt direkt unter den Antworten und zeigt, wie viele Joker übrig sind; „Aufgeben“ sitzt klein oben rechts. Beide Spieler sehen, wer einen Joker gespielt hat (auch der Bot). Logik in `quiz-core/src/hint`, online prüft der Server (`duels.requestHint`, Tabelle `hints`).
 
-## T7 Echtzeit-Duell 🔄 (Teil A Backend ✅, Teil B Web offen)
+## T7 Echtzeit-Duell ✅ (nur Flaggen; offen: Teilen-Menü, Name und Bild in der Link-Vorschau, Revanche)
 Duell-Zustandsautomat in `packages/quiz-core/src/duel`, Convex-Funktionen in `packages/backend/convex` (Mutations mit Serverzeit, Scheduler schließt Runden zur Deadline, Live-Query nur mit `PublicQuestion`, Lösung erst nach Ende der Runde), Gast-Token statt Convex Auth (ADR-0014), Tests mit `convex-test`, Einladungslink `/d/[code]` mit Open-Graph-Vorschau. Kein Deploy.
 
 ## T8 Karten-Quiz ✅

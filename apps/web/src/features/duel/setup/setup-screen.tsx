@@ -1,12 +1,13 @@
 "use client";
 
 import { DUEL_CONFIG } from "@quizzme/quiz-core";
-import { Button, Chip, Container, Stack, Typography } from "@quizzme/ui";
+import { Button, Container, Stack, Typography } from "@quizzme/ui";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { DuelSettings } from "@/features/duel/types";
 import { Link } from "@/i18n/navigation";
 import { DifficultyCards } from "./difficulty-cards";
+import { InviteButton } from "./invite-button";
 import { QuizTiles } from "./quiz-tiles";
 
 export interface SetupScreenProps {
@@ -65,7 +66,11 @@ export function SetupScreen({ initial, onStart }: SetupScreenProps) {
         <Typography color="text.secondary" sx={{ textAlign: "center" }}>
           {t("rules", { count: DUEL_CONFIG.roundCount, seconds: DUEL_CONFIG.roundMs / 1000 })}
         </Typography>
-        <Stack spacing={1.5}>
+        {/* Stays in view on small phones, where the page is taller than the screen. */}
+        <Stack
+          spacing={1.5}
+          sx={{ position: "sticky", bottom: 0, zIndex: 1, py: 1.5, bgcolor: "background.default" }}
+        >
           <Button
             variant="contained"
             size="large"
@@ -76,10 +81,7 @@ export function SetupScreen({ initial, onStart }: SetupScreenProps) {
           >
             {t("playBot")}
           </Button>
-          <Button variant="outlined" size="large" disabled sx={{ minHeight: 56, gap: 1 }}>
-            {t("inviteFriend")}
-            <Chip size="small" label={t("soon")} />
-          </Button>
+          <InviteButton settings={settings} />
         </Stack>
       </Stack>
     </Container>

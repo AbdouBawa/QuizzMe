@@ -35,6 +35,8 @@ export interface RoundResult {
   readonly level: Level;
   readonly me: PlayerAnswer | null;
   readonly opponent: PlayerAnswer | null;
+  /** Who took a hint in this round, with or without answering. */
+  readonly hints: { readonly me: boolean; readonly opponent: boolean };
 }
 
 export interface Scores {

@@ -1,5 +1,12 @@
 import { describe, expect, test } from "vitest";
-import { computeViewBox, ringRadius, toViewBoxAttribute, type Bounds } from "../src/view/zoom";
+import {
+  computeViewBox,
+  needsDot,
+  needsRing,
+  ringRadius,
+  toViewBoxAttribute,
+  type Bounds,
+} from "../src/view/zoom";
 
 const world = { width: 960, height: 720 };
 
@@ -12,13 +19,13 @@ describe("computeViewBox", () => {
       ],
       world,
     );
-    expect(box.width).toBeCloseTo(960 * 0.12);
+    expect(box.width).toBeCloseTo(960 * 0.14);
     expect(box.width / box.height).toBeCloseTo(4 / 3);
     expect(box.x + box.width / 2).toBeCloseTo(481);
     expect(box.y + box.height / 2).toBeCloseTo(361);
   });
 
-  test("medium target: three times its size", () => {
+  test("medium target: 2.4 times its size", () => {
     const box = computeViewBox(
       [
         [400, 300],
@@ -26,8 +33,8 @@ describe("computeViewBox", () => {
       ],
       world,
     );
-    expect(box.width).toBeCloseTo(300);
-    expect(box.height).toBeCloseTo(225);
+    expect(box.width).toBeCloseTo(240);
+    expect(box.height).toBeCloseTo(180);
   });
 
   test("tall target: height decides", () => {
@@ -38,8 +45,8 @@ describe("computeViewBox", () => {
       ],
       world,
     );
-    expect(box.height).toBeCloseTo(300);
-    expect(box.width).toBeCloseTo(400);
+    expect(box.height).toBeCloseTo(240);
+    expect(box.width).toBeCloseTo(320);
   });
 
   test("clamped inside the world near the edge", () => {
@@ -92,6 +99,25 @@ describe("ringRadius", () => {
     ];
     const box = computeViewBox(target, world);
     expect(ringRadius(target, box)).toBeGreaterThan(Math.hypot(100, 40) / 2);
+  });
+});
+
+const square = (size: number): Bounds => [
+  [400, 300],
+  [400 + size, 300 + size],
+];
+
+describe("markers", () => {
+  // The smallest view is 134 wide, so these are about 0.7 %, 7 % and 25 % of the picture.
+  test.each([
+    [1, true, true],
+    [10, true, false],
+    [100, false, false],
+  ])("a country %i wide: ring %s, dot %s", (size, ring, dot) => {
+    const target = square(size);
+    const box = computeViewBox(target, world);
+    expect(needsRing(target, box)).toBe(ring);
+    expect(needsDot(target, box)).toBe(dot);
   });
 });
 

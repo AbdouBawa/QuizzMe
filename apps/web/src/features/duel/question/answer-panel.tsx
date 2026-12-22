@@ -100,8 +100,12 @@ export function AnswerPanel({
   if (!ownAnswer(own) && !reveal) return null;
   const solutionId = own.kind === "judged" ? own.solutionId : (reveal?.itemId ?? null);
   return (
-    <Stack spacing={1.5}>
-      <Paper elevation={0} aria-live="polite" sx={{ p: 2, display: "grid", gap: 0.75 }}>
+    <Stack direction="row" spacing={1.25} sx={{ alignItems: "stretch" }}>
+      <Paper
+        elevation={0}
+        aria-live="polite"
+        sx={{ flex: 1, minWidth: 0, px: 2, py: 1, display: "grid", alignContent: "center" }}
+      >
         <OwnSection entry={entry} own={own} solutionId={solutionId} />
         <OpponentSection entry={entry} reveal={reveal} name={opponentName} />
       </Paper>

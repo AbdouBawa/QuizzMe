@@ -1,10 +1,13 @@
-// Answer handling behind duels.submitAnswer (plain helpers, no endpoints).
+// Answer and hint handling behind duels.submitAnswer and duels.requestHint (plain helpers, no endpoints).
 import {
+  HINTS_PER_DUEL,
   PLAYERS_PER_DUEL,
+  evaluateHintRequest,
   evaluateSubmission,
   scoreAnswer,
   shouldCloseEarly,
   type Answer,
+  type Hint,
 } from "@quizzme/quiz-core";
 import { ConvexError } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -37,6 +40,17 @@ async function hasAnswered(
     .withIndex("by_round_player", (q) => q.eq("roundId", roundId).eq("playerId", playerId))
     .first();
   return existing !== null;
+}
+
+async function findHint(
+  ctx: MutationCtx,
+  roundId: Id<"rounds">,
+  playerId: Id<"players">,
+): Promise<Doc<"hints"> | null> {
+  return await ctx.db
+    .query("hints")
+    .withIndex("by_round_player", (q) => q.eq("roundId", roundId).eq("playerId", playerId))
+    .unique();
 }
 
 async function answerCount(ctx: MutationCtx, roundId: Id<"rounds">): Promise<number> {
@@ -76,7 +90,8 @@ export async function submitAnswer(
   assertAnswerShape(question, input.answer);
   const correct = question.check(input.answer);
   const { elapsedMs } = verdict;
-  const points = scoreAnswer({ correct, elapsedMs, limitMs: duel.config.roundMs });
+  const limitMs = duel.config.roundMs;
+  const points = scoreAnswer({ correct, elapsedMs, limitMs });
   await ctx.db.insert("answers", {
     duelId,
     roundId,
@@ -87,4 +102,35 @@ export async function submitAnswer(
     elapsedMs,
   });
   if (shouldCloseEarly(await answerCount(ctx, roundId))) await closeRound(ctx, round);
+}
+
+/** The player's hint for the open round: created once, a repeated request returns the same. Limited per duel. */
+export async function requestHint(
+  ctx: MutationCtx,
+  duel: Doc<"duels">,
+  playerId: Id<"players">,
+  input: { roundIndex: number; locale: string },
+): Promise<Hint> {
+  const { _id: duelId } = duel;
+  const round = await findRound(ctx, duelId, input.roundIndex);
+  if (round === null) throw new ConvexError("not-open");
+  const { _id: roundId } = round;
+  const verdict = evaluateHintRequest({
+    round,
+    alreadyAnswered: await hasAnswered(ctx, roundId, playerId),
+    now: Date.now(),
+  });
+  if (!verdict.ok) throw new ConvexError(verdict.reason);
+  const stored = await findHint(ctx, roundId, playerId);
+  if (stored !== null) return stored.hint;
+  const taken = await ctx.db
+    .query("hints")
+    .withIndex("by_duel_player", (q) => q.eq("duelId", duelId).eq("playerId", playerId))
+    .take(HINTS_PER_DUEL);
+  if (taken.length >= HINTS_PER_DUEL) throw new ConvexError("no-hints-left");
+  const created = roundQuestion(duel, round).hint(input.locale);
+  const hint =
+    created.kind === "remove" ? { ...created, removed: [...created.removed] } : { ...created };
+  await ctx.db.insert("hints", { duelId, roundId, playerId, hint });
+  return hint;
 }

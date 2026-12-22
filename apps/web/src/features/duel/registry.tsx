@@ -95,7 +95,7 @@ function countryEntry<P>(
     Prompt: erasePrompt(view, isPrompt),
     Preview: view.Preview ?? null,
     promptLabel: (_question, _locale, neutral) => neutral,
-    itemLabel: (id, locale) => countryName(id, locale),
+    itemLabel: (id, locale) => definition.itemName(id, locale),
     search: countrySearch,
   };
 }
@@ -109,7 +109,7 @@ const capitalsEntry: QuizEntry = {
   // The prompt shows the country, so its label is the localized country name.
   promptLabel: ({ prompt }, locale, neutral) =>
     isCapitalPrompt(prompt) ? countryName(prompt.countryId, locale) : neutral,
-  itemLabel: (id, locale) => capitalName(id, locale),
+  itemLabel: (id, locale) => capitalsQuiz.itemName(id, locale),
   search: (input, locale, limit) =>
     capitalNameIndex()
       .search(input, limit)

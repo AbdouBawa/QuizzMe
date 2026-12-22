@@ -21,6 +21,14 @@ export {
   type SearchHit,
 } from "./answer/name-index";
 export { checkAnswer } from "./answer/check";
+export {
+  HINTS_PER_DUEL,
+  createHint,
+  evaluateHintRequest,
+  hintsLeft,
+  type Hint,
+  type HintRequestResult,
+} from "./hint/hint";
 export { CORRECT_POINTS, MAX_TIME_BONUS, scoreAnswer, type ScoreInput } from "./scoring/score";
 export { createSeededRng, randomInt, shuffle, type Rng } from "./ports/rng";
 export { createFixedClock, type Clock } from "./ports/clock";

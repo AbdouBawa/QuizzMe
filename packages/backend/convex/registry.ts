@@ -1,9 +1,11 @@
 // Quizzes the duel can play, adapted to what the server needs: questions rebuilt from a seed,
 // a client-safe prompt (WirePrompt) and a per-question answer check.
 import {
+  createHint,
   createSeededRng,
   toPublicQuestion,
   type Answer,
+  type Hint,
   type PublicQuestion,
   type Question,
   type QuestionSettings,
@@ -24,6 +26,8 @@ export interface DuelQuestion {
   readonly itemId: string;
   readonly publicQuestion: PublicQuestion<WirePrompt>;
   check(answer: Answer): boolean;
+  /** The hint of this question; the locale picks the language of a first letter. */
+  hint(locale: string): Hint;
 }
 
 export function flagAssetId(code: string): string {
@@ -37,12 +41,13 @@ const toFlagWire = (prompt: FlagPrompt): WirePrompt => ({
   asset: flagAssetId(prompt.code),
 });
 
-function toDuelQuestion(question: Question<FlagPrompt>): DuelQuestion {
+function toDuelQuestion(question: Question<FlagPrompt>, seed: number): DuelQuestion {
   return {
     itemId: question.itemId,
     publicQuestion: toPublicQuestion({ ...question, prompt: toFlagWire(question.prompt) }),
     // Names in every language count, so the locale is informational only.
     check: (answer) => flagsQuiz.check(question, answer, "en"),
+    hint: (locale) => createHint(question, flagsQuiz.itemName(question.itemId, locale), seed),
   };
 }
 
@@ -50,7 +55,9 @@ type QuestionSource = (seed: number, count: number, settings: QuestionSettings) 
 
 const QUIZZES: Readonly<Record<QuizId, QuestionSource>> = {
   flags: (seed, count, settings) =>
-    flagsQuiz.buildQuestions({ count, ...settings }, createSeededRng(seed)).map(toDuelQuestion),
+    flagsQuiz
+      .buildQuestions({ count, ...settings }, createSeededRng(seed))
+      .map((question) => toDuelQuestion(question, seed)),
 };
 
 /** What fixes the questions of a duel (a subset of the duel document). */

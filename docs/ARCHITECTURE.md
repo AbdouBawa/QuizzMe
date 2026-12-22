@@ -36,7 +36,7 @@ QuizzMe/
   packages/
     backend/                    @quizzme/backend: Convex
       convex/
-        schema.ts               Tabellen: duels, rounds, answers, players, progress, …
+        schema.ts               Tabellen: duels, rounds, answers, hints, players, progress, …
         duels.ts                öffentliche Queries und Mutations fürs Duell
         rounds.ts               interne Funktionen: Runde starten, Runde schließen (Scheduler)
         auth.ts                 Convex Auth (anonymer Gast, später Konto)
@@ -113,6 +113,7 @@ interface QuizDefinition<TItem extends QuizItem = QuizItem, TPrompt = unknown> {
   prompt(item: TItem, rng: Rng): TPrompt             // undurchsichtige Nutzlast, z. B. die Flagge
   buildQuestions(config: QuestionConfig, rng: Rng): Question<TPrompt>[]  // meist über buildQuestions() aus quiz-core
   check(question: Question<TPrompt>, answer: Answer, locale: string): boolean  // meist über checkAnswer()
+  itemName(id: string, locale: string): string       // Anzeigename, z. B. für den Joker
 }
 // QuestionConfig = { count, mix (z. B. 40/30/30), answerModes (pro Stufe: choice mit optionCount oder type) }
 // Question = { index, itemId, level, mode, prompt, options (Item-IDs, gemischt, oder null) }
@@ -147,6 +148,10 @@ Spieler B ─┘   useMutation          │ Mutations: anlegen, beitreten, antwo
 4. **Antworten:** `duels.answer` prüft mit `check`, misst die Zeit mit der Serveruhr und vergibt 500 Punkte plus bis zu 500 Zeitbonus. Antworten nach der Deadline zählen nicht.
 5. **Schließen:** Eine Runde schließt, wenn beide geantwortet haben (sofort in der Mutation) oder wenn der Scheduler zur Deadline läuft. Mutations laufen transaktional, deshalb kann eine Runde nicht doppelt geschlossen werden. Erst eine geschlossene Runde zeigt in `duels.view` Lösung und Punkte. Danach startet die nächste Runde.
 
+**Joker (im Code `hint`):** `duels.requestHint` erzeugt den Joker (`Hint` aus `quiz-core/src/hint`) auf dem Server und speichert ihn in der Tabelle `hints`. Er geht nur in der offenen Runde, vor der eigenen Antwort und höchstens zweimal pro Duell und Spieler (`HINTS_PER_DUEL`). Punkte kostet er nicht. Der Gegner sieht nur, dass ein Joker gespielt wurde.
+
+**Spielstand gegen den Bot:** Er liegt im Browser (`sessionStorage`) und wird beim Neuladen nachgerechnet (`recheck-progress.ts`): Punkte, richtig/falsch und Bot-Antworten zählen nur, wenn sie zum Seed passen, die Startzeit bleibt stehen. Ganz fälschungssicher ist ein Spiel im Browser nie. Online entscheidet allein der Server.
+
 **Sicherheitsregel:** Keine öffentliche Query gibt eine Lösung oder `Question` einer offenen Runde zurück. Jede öffentliche Funktion prüft selbst, wer aufruft und ob er zum Duell gehört (bei Bedarf mit `convex-helpers`). Rechenintensive oder geheime Schritte laufen als `internal`-Funktionen.
 
 Der Zustandsautomat (Phasen, Deadlines, wann schließt eine Runde) ist eine reine Funktion in `quiz-core/src/duel` und wird ohne Convex getestet. Die Convex-Funktionen werden mit `convex-test` und Vitest getestet, ebenfalls ohne laufendes Backend.
@@ -169,14 +174,14 @@ Gäste bekommen ein eigenes Gast-Token (ADR-0014), weil Convex Auth 2.1 keinen a
 - **Lokales Convex-Backend:** `CONVEX_AGENT_MODE=anonymous npx convex dev` startet ein lokales Backend ohne Account (geprüft mit Convex 1.52 am 2026-12-21: Port 3210, schreibt `.env.local` mit `CONVEX_URL`). Es lädt ein Programm von etwa 170 MB nach `~/.cache/convex`. Weil nichts außerhalb des Projekts geändert werden darf, setzt das Skript `npm run backend:dev` dafür `HOME` auf den ignorierten Ordner `.local/convex-home/`. Ob das Programm stattdessen normal im Benutzerordner liegen darf, entscheidet der Nutzer (Offene Frage in `docs/PROGRESS.md`).
 - **`npm run build` braucht keine Keys:** Der Ordner `convex/_generated` wird committet. Die Web-App liest die Convex-URL nur im Convex-Provider. Fehlt sie beim Build, bricht der Build nicht ab.
 - Achtung: `convex dev` legt im Paketordner `CLAUDE.md` und `AGENTS.md` mit Convex-Hinweisen an. Sie bleiben in `packages/backend` und verweisen auf die Convex-Doku in `node_modules`. `convex dev` schreibt dort außerdem `.gitignore` (mit `.env.local`), `.env.local` (lokale URL) und den Ordner `.convex/` (lokale Daten). Beide sind ignoriert; `convex dev` legt die Dateien bei jedem Lauf wieder an.
-- Stand T1: Die Web-App spricht Convex noch nicht an. Den Convex-Provider in `apps/web/src/convex/` gibt es erst ab T7.
+- Stand T7: Nur `/invite` und `/d/[code]` sprechen Convex an, über `apps/web/src/convex/`. Das Spiel gegen den Bot läuft ganz im Browser.
 - Die Schrift Roboto Flex kommt über `next/font/google`. `next build` lädt sie beim Bauen einmal herunter, braucht dafür also Internet (Vercel hat das).
 
 ## Deploy (später, nur mit dem Nutzer)
 
-- Vercel: Root Directory `apps/web`. Build-Befehl ruft `npx convex deploy` im Backend-Paket auf und baut danach die Web-App mit der richtigen Convex-URL (`--cmd`, `--cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL`).
+- Schritte für den Nutzer: `docs/DEPLOY.md`. Vercel hat als Root Directory `apps/web`; `apps/web/vercel.json` startet `scripts/vercel-build.mjs`, das erst `npx convex deploy` ausführt und dann die Web-App mit der richtigen Convex-URL baut. Ohne `CONVEX_DEPLOY_KEY` baut es nur die Web-App.
 - Convex-Account, Projekt und `CONVEX_DEPLOY_KEY` legt der Nutzer selbst an.
-- Einladungslinks `/d/[code]` bekommen serverseitig eine Open-Graph-Vorschau (`generateMetadata`, `opengraph-image`). Die Daten dafür holt Next per `fetchQuery` aus Convex.
+- Einladungslinks `/d/[code]` bekommen serverseitig eine Open-Graph-Vorschau (`generateMetadata`). Stand T7: allgemeiner Text ohne Abfrage. Name des Gastgebers (per `fetchQuery`) und eigenes Bild fehlen noch.
 
 ## Was „mobile“ hier für einen Web-Entwickler bedeutet
 

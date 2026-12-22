@@ -9,13 +9,15 @@ import { resolveTypedAnswer } from "./resolve-typed-answer";
 export interface TypeAnswerProps {
   readonly entry: QuizEntry;
   readonly disabled: boolean;
+  /** First letter of the solution, once the joker was played. */
+  readonly letter: string | null;
   readonly onSubmit: (text: string) => void;
 }
 
 const SUGGESTION_LIMIT = 5;
 
 /** Free text with autocomplete (accents, typos and aliases in other languages are fine). */
-export function TypeAnswer({ entry, disabled, onSubmit }: TypeAnswerProps) {
+export function TypeAnswer({ entry, disabled, letter, onSubmit }: TypeAnswerProps) {
   const t = useTranslations("Question");
   const texts = useTranslations(entry.messages);
   const locale = useLocale();
@@ -26,8 +28,9 @@ export function TypeAnswer({ entry, disabled, onSubmit }: TypeAnswerProps) {
   };
 
   return (
-    <Stack spacing={1.25}>
+    <Stack direction="row" spacing={1.25} sx={{ alignItems: "flex-start" }}>
       <Autocomplete<Suggestion, false, false, true>
+        sx={{ flex: 1, minWidth: 0 }}
         freeSolo
         disabled={disabled}
         options={options}
@@ -51,7 +54,14 @@ export function TypeAnswer({ entry, disabled, onSubmit }: TypeAnswerProps) {
           <TextField
             {...params}
             label={texts("typeLabel")}
-            helperText={t("typeHint")}
+            helperText={letter === null ? t("typeHint") : t("hintLetter", { letter })}
+            slotProps={{
+              ...params.slotProps,
+              formHelperText:
+                letter === null
+                  ? {}
+                  : { sx: { fontSize: "1.125rem", fontWeight: 850, color: "primary.main" } },
+            }}
             autoComplete="off"
           />
         )}

@@ -1,11 +1,15 @@
 // What a client may see of a duel (behind duels.view). Built from an explicit allowlist:
 // no ids, no seed, no token hash; solution and answers only for closed rounds.
 import {
+  HINTS_PER_DUEL,
+  PLAYERS_PER_DUEL,
+  hintsLeft,
   totals,
   winner,
   type Answer,
   type DuelDifficulty,
   type DuelPhase,
+  type Hint,
   type PublicQuestion,
 } from "@quizzme/quiz-core";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -29,6 +33,11 @@ export interface RoundView {
   readonly question: PublicQuestion<WirePrompt> | null;
   readonly myAnswered: boolean;
   readonly opponentAnswered: boolean;
+  readonly myHint: Hint | null;
+  /** Only whether, never what: the opponent's hint content stays on the server. */
+  /** Hints this player may still take in the duel. */
+  readonly myHintsLeft: number;
+  readonly opponentHintUsed: boolean;
   /** Only for closed rounds. */
   readonly result: {
     readonly solutionItemId: string;
@@ -68,12 +77,18 @@ const toResult = (answer: Doc<"answers"> | undefined): AnswerResult | null =>
     ? null
     : { answer: answer.answer, correct: answer.correct, points: answer.points };
 
-function roundView(
-  duel: Doc<"duels">,
-  round: Doc<"rounds">,
-  mine: Doc<"answers"> | undefined,
-  theirs: Doc<"answers"> | undefined,
-): RoundView {
+interface RoundEntries {
+  readonly mine: Doc<"answers"> | undefined;
+  readonly theirs: Doc<"answers"> | undefined;
+  /** All hints of the duel, not only of this round. */
+  readonly hints: readonly Doc<"hints">[];
+  readonly myId: Id<"players">;
+}
+
+function roundView(duel: Doc<"duels">, round: Doc<"rounds">, entries: RoundEntries): RoundView {
+  const { mine, theirs, hints, myId } = entries;
+  const { _id: roundId } = round;
+  const roundHints = hints.filter((row) => row.roundId === roundId);
   const closed = round.status === "closed";
   const question =
     round.status === "pending" ? null : duelQuestion(duel, round.index).publicQuestion;
@@ -85,10 +100,20 @@ function roundView(
     question,
     myAnswered: mine !== undefined,
     opponentAnswered: theirs !== undefined,
+    myHint: roundHints.find((row) => row.playerId === myId)?.hint ?? null,
+    myHintsLeft: hintsLeft(hints.filter((row) => row.playerId === myId).length),
+    opponentHintUsed: roundHints.some((row) => row.playerId !== myId),
     result: closed
       ? { solutionItemId: round.itemId, mine: toResult(mine), theirs: toResult(theirs) }
       : null,
   };
+}
+
+async function duelHints(ctx: QueryCtx, duelId: Id<"duels">) {
+  return await ctx.db
+    .query("hints")
+    .withIndex("by_duel_player", (q) => q.eq("duelId", duelId))
+    .take(PLAYERS_PER_DUEL * HINTS_PER_DUEL);
 }
 
 async function closedRoundIds(ctx: QueryCtx, duelId: Id<"duels">): Promise<Set<Id<"rounds">>> {
@@ -156,7 +181,15 @@ export async function memberView(
       opponent === null || opponentId === null
         ? null
         : { name: opponent.name, score: scores[opponentId] ?? 0 },
-    round: round === null ? null : roundView(duel, round, forPlayer(myId), forPlayer(opponentId)),
+    round:
+      round === null
+        ? null
+        : roundView(duel, round, {
+            mine: forPlayer(myId),
+            theirs: forPlayer(opponentId),
+            hints: await duelHints(ctx, duelId),
+            myId,
+          }),
     outcome: outcome(duel.phase, myId, scores, opponentId),
   };
 }

@@ -11,10 +11,10 @@ import {
   browserStorage,
   clearGame,
   newLocalDuel,
-  resumeGame,
   saveGame,
   type RunningGame,
 } from "./local-duel-storage";
+import { resumeAfterReload } from "./resume-after-reload";
 import { useLocalDuel } from "./use-local-duel";
 
 /**
@@ -24,16 +24,26 @@ import { useLocalDuel } from "./use-local-duel";
 export function LocalDuelPage() {
   const locale = useLocale();
   const [running, setRunning] = useState<RunningGame | null>(() =>
-    resumeGame(browserStorage(), locale, Date.now()),
+    resumeAfterReload(locale, Date.now()),
   );
 
-  // A reload does not unmount, so this only runs when the player goes to another page.
-  useEffect(
-    () => () => {
+  // A reload does not unmount, so the cleanup only runs when the player goes to another page.
+  // The browser can also freeze the whole page and show it again later (pageshow, persisted).
+  useEffect(() => {
+    const endGame = () => {
       clearGame(browserStorage());
-    },
-    [],
-  );
+    };
+    const onShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      endGame();
+      setRunning(null);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => {
+      window.removeEventListener("pageshow", onShow);
+      endGame();
+    };
+  }, []);
 
   const start = (settings: DuelSettings) => {
     const now = Date.now();
@@ -58,7 +68,7 @@ function LocalDuel({ running, onRematch }: { running: RunningGame; onRematch: ()
   const { game, initial } = running;
   const entry = getQuizEntry(game.settings.quizId);
   const duel = useLocalDuel(initial);
-  const { phase, round, roundStartedAt, revealStartedAt, me, opponent, results } = duel.state;
+  const { phase, round, roundStartedAt, revealStartedAt, me, opponent, hint, results } = duel.state;
   const { forfeited } = duel;
 
   // Keep the game for a reload; giving up ends it for good. The clock is not a dependency,
@@ -68,9 +78,9 @@ function LocalDuel({ running, onRematch }: { running: RunningGame; onRematch: ()
       clearGame(browserStorage());
       return;
     }
-    const progress = { phase, round, roundStartedAt, revealStartedAt, me, opponent, results };
-    saveGame(browserStorage(), game, progress);
-  }, [game, forfeited, phase, round, roundStartedAt, revealStartedAt, me, opponent, results]);
+    const times = { phase, round, roundStartedAt, revealStartedAt };
+    saveGame(browserStorage(), game, { ...times, me, opponent, hint, results });
+  }, [game, forfeited, phase, round, roundStartedAt, revealStartedAt, me, opponent, hint, results]);
 
   if (duel.phase === "finished" || !duel.question) {
     return (
@@ -98,6 +108,10 @@ function LocalDuel({ running, onRematch }: { running: RunningGame; onRematch: ()
       difficulty={game.settings.difficulty}
       reveal={duel.reveal}
       revealMsLeft={duel.revealMsLeft}
+      hint={duel.hint}
+      hintsLeft={duel.hintsLeft}
+      opponentHintUsed={duel.opponentHintUsed}
+      onHint={duel.takeHint}
       onAnswer={duel.answer}
       onNext={duel.next}
       onForfeit={duel.forfeit}

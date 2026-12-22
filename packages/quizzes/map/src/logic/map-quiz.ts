@@ -1,4 +1,4 @@
-import { countries, countryNameEntries, type Country } from "@quizzme/geo-data";
+import { countries, countryName, countryNameEntries, type Country } from "@quizzme/geo-data";
 import {
   buildQuestions,
   checkAnswer,
@@ -47,6 +47,7 @@ const byContinent = (item: Country): string => item.continent;
 export const mapQuiz: QuizDefinition<Country, MapPrompt> = {
   id: MAP_QUIZ_ID,
   items: mapCountries,
+  itemName: countryName,
   prompt: mapPrompt,
   buildQuestions: (config, rng) =>
     buildQuestions({

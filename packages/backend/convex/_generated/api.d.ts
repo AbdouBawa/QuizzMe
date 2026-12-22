@@ -9,9 +9,12 @@
  */
 
 import type * as assets from "../assets.js";
+import type * as clock from "../clock.js";
 import type * as duels from "../duels.js";
+import type * as forfeit from "../forfeit.js";
 import type * as guest from "../guest.js";
 import type * as lobby from "../lobby.js";
+import type * as online from "../online.js";
 import type * as play from "../play.js";
 import type * as players from "../players.js";
 import type * as registry from "../registry.js";
@@ -27,9 +30,12 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   assets: typeof assets;
+  clock: typeof clock;
   duels: typeof duels;
+  forfeit: typeof forfeit;
   guest: typeof guest;
   lobby: typeof lobby;
+  online: typeof online;
   play: typeof play;
   players: typeof players;
   registry: typeof registry;

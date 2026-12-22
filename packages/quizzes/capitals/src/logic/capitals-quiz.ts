@@ -6,7 +6,7 @@ import {
   type NameIndex,
   type QuizDefinition,
 } from "@quizzme/quiz-core";
-import { capitalNameEntries } from "./capitals";
+import { capitalName, capitalNameEntries } from "./capitals";
 
 /**
  * Prompt of a capital question: the country whose capital is asked (ISO alpha-2, upper case).
@@ -44,6 +44,7 @@ const capitalPrompt = (item: Country): CapitalPrompt => ({ kind: "capital", coun
 export const capitalsQuiz: QuizDefinition<Country, CapitalPrompt> = {
   id: CAPITALS_QUIZ_ID,
   items: countries,
+  itemName: capitalName,
   prompt: capitalPrompt,
   buildQuestions: (config, rng) =>
     // Wrong options are capitals of the same continent, which are easier to mix up.

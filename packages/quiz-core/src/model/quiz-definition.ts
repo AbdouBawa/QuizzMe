@@ -20,6 +20,8 @@ export interface QuestionConfig {
 export interface QuizDefinition<TItem extends QuizItem = QuizItem, TPrompt = unknown> {
   readonly id: string;
   readonly items: readonly TItem[];
+  /** Display name of an item's answer in the given language (option label, solution, hint). */
+  itemName(id: string, locale: string): string;
   /** Builds the opaque prompt payload for an item. Must not be needed to reveal the solution. */
   prompt(item: TItem, rng: Rng): TPrompt;
   buildQuestions(config: QuestionConfig, rng: Rng): Question<TPrompt>[];

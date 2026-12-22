@@ -1,0 +1,88 @@
+"use client";
+
+import { HINTS_PER_DUEL, type Hint } from "@quizzme/quiz-core";
+import { Box, Button } from "@quizzme/ui";
+import { useTranslations } from "next-intl";
+import { VISUALLY_HIDDEN } from "./visually-hidden";
+
+export interface HintButtonProps {
+  /** Choice questions lose half of the answers, typed ones show the first letter. */
+  readonly kind: "choice" | "type";
+  readonly hint: Hint | null;
+  /** Labels of the answers the hint took away, read out to screen readers. */
+  readonly removedLabels: readonly string[];
+  /** Hints that may still be taken in this duel. */
+  readonly left: number;
+  readonly timeLeftMs: number;
+  readonly onHint: () => void;
+}
+
+/** One dot per joker of the duel; used ones are empty. */
+function Dots({ left }: { left: number }) {
+  return (
+    <Box component="span" aria-hidden sx={{ display: "inline-flex", gap: 0.5 }}>
+      {Array.from({ length: HINTS_PER_DUEL }, (_, index) => (
+        <Box
+          key={index}
+          component="span"
+          sx={{
+            width: 10,
+            height: 10,
+            borderRadius: "50%",
+            border: "2px solid currentColor",
+            bgcolor: index < left ? "currentColor" : "transparent",
+          }}
+        />
+      ))}
+    </Box>
+  );
+}
+
+/** What the joker did, for screen readers; everyone else sees it at the answers themselves. */
+function HintNews({ hint, removedLabels }: Pick<HintButtonProps, "hint" | "removedLabels">) {
+  const t = useTranslations("Question");
+  return (
+    <Box aria-live="polite" sx={VISUALLY_HIDDEN}>
+      {hint?.kind === "letter" ? t("hintLetter", { letter: hint.letter }) : null}
+      {hint?.kind === "remove" ? t("hintRemoved", { answers: removedLabels.join(", ") }) : null}
+    </Box>
+  );
+}
+
+/**
+ * The joker: limited per duel, once per question, no cost in points. It sits right below the
+ * answers it acts on, far away from "give up".
+ */
+export function HintButton(props: HintButtonProps) {
+  const t = useTranslations("Question");
+  const { hint, left } = props;
+  const blocked = props.timeLeftMs <= 0 || hint !== null || left === 0;
+  const label = props.kind === "choice" ? t("hintButton") : t("hintLetterButton");
+  return (
+    <Box sx={{ position: "relative", justifySelf: "center" }}>
+      {/* Not `disabled`: keyboard users would lose the focus in the middle of the round. */}
+      <Button
+        variant="contained"
+        color="warning"
+        aria-disabled={blocked}
+        onClick={() => {
+          if (!blocked) props.onHint();
+        }}
+        sx={{
+          gap: 1.25,
+          px: 3,
+          fontWeight: 800,
+          opacity: blocked ? 0.55 : 1,
+          pointerEvents: blocked ? "none" : undefined,
+        }}
+      >
+        {hint ? t("hintTaken") : label}
+        <Dots left={left} />
+        <Box component="span" sx={VISUALLY_HIDDEN}>
+          {t("hintsLeft", { left })}
+        </Box>
+      </Button>
+      <HintNews hint={hint} removedLabels={props.removedLabels} />
+    </Box>
+  );
+}

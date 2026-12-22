@@ -19,6 +19,14 @@ export const answerValidator = v.union(
   v.object({ kind: v.literal("text"), text: v.string() }),
 );
 
+export const hintValidator = v.union(
+  v.object({ kind: v.literal("remove"), removed: v.array(v.string()) }),
+  v.object({ kind: v.literal("letter"), letter: v.string() }),
+);
+
+/** App languages; decides the language of a hint's first letter. */
+export const localeValidator = v.union(v.literal("de"), v.literal("en"));
+
 export const phaseValidator = v.union(
   v.literal("lobby"),
   v.literal("countdown"),

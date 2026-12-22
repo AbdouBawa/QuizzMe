@@ -42,9 +42,9 @@ export function FlagPrompt({ question, label }: FlagPromptProps) {
       draggable={false}
       sx={{
         display: "block",
+        // Fills the room the game screen gives it.
         width: "100%",
-        maxWidth: 320,
-        aspectRatio: "4 / 3",
+        height: "100%",
         // Whole flag, never cropped: some flags (Nepal) are not rectangular, so the shadow follows
         // the shape of the image instead of a rounded frame.
         objectFit: "contain",

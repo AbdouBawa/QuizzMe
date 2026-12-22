@@ -8,7 +8,7 @@
     "greeting": "Hallo! Fordere deine Freunde zum Quiz-Duell heraus.",
     "playBot": "Gegen Bot spielen",
     "tagline": "Flaggen erkennen, schneller sein, gewinnen.",
-    "botHint": "Übe jetzt gegen den Bot. Duelle mit Freunden kommen bald."
+    "botHint": "Übe gegen den Bot oder lade einen Freund per Link ein."
   },
   "LanguageSwitcher": {
     "label": "Sprache wechseln",
@@ -35,8 +35,8 @@
     "rules": "{count} Fragen · {seconds} Sekunden pro Frage",
     "playBot": "Gegen Bot spielen",
     "inviteFriend": "Freund einladen",
-    "soon": "bald",
-    "bot": "Bot"
+    "bot": "Bot",
+    "onlineFlagsOnly": "Online gibt es bisher nur Flaggen."
   },
   "Question": {
     "progress": "Frage {round} von {total}",
@@ -58,7 +58,14 @@
     "giveUpTitle": "Wirklich aufgeben?",
     "giveUpText": "Das Duell zählt als verloren.",
     "giveUpCancel": "Abbrechen",
-    "giveUpConfirm": "Aufgeben"
+    "giveUpConfirm": "Aufgeben",
+    "hintButton": "Joker 50:50",
+    "hintLetterButton": "Joker Buchstabe",
+    "hintsLeft": "noch {left}",
+    "hintTaken": "Joker gespielt",
+    "hintLetter": "Beginnt mit {letter}",
+    "hintRemoved": "Fällt weg: {answers}",
+    "hintBadge": "Joker"
   },
   "Result": {
     "won": "Gewonnen!",
@@ -71,7 +78,8 @@
     "noMissed": "Alles richtig, stark!",
     "rematch": "Revanche",
     "home": "Zum Start",
-    "forfeited": "Du hast aufgegeben."
+    "forfeited": "Du hast aufgegeben.",
+    "opponentForfeited": "{name} hat aufgegeben."
   },
   "QuizMap": {
     "question": "Welches Land ist markiert?",
@@ -87,5 +95,51 @@
     "question": "Welches Land ist das?",
     "typeLabel": "Land eintippen",
     "promptLabel": "Flagge"
+  },
+  "Online": {
+    "inviteTitle": "Freund einladen",
+    "inviteText": "Flaggen-Duell, Schwierigkeit {level}. Wie heißt du?",
+    "name": "Dein Name",
+    "create": "Duell erstellen",
+    "joinTitle": "Du wurdest herausgefordert!",
+    "joinText": "Gib deinen Namen ein und spiel mit. Du brauchst kein Konto.",
+    "joinHost": "{name} fordert dich zum Flaggen-Duell heraus.",
+    "join": "Mitspielen",
+    "lobbyTitle": "Gleich geht es los",
+    "lobbyLevel": "Flaggen · {level}",
+    "shareText": "Schick diesen Link an deinen Freund:",
+    "link": "Einladungslink",
+    "copy": "Link kopieren",
+    "copied": "Kopiert!",
+    "copyFailed": "Kopieren ging nicht. Markiere den Link und kopiere ihn selbst.",
+    "waiting": "Warte auf deinen Gegner …",
+    "opponentHere": "{name} ist da!",
+    "start": "Duell starten",
+    "hostStarts": "Dein Gegner startet das Duell.",
+    "countdown": "Duell gegen {name} startet in",
+    "newDuel": "Neues Duell",
+    "home": "Zum Start",
+    "loading": "Verbinde …",
+    "reconnecting": "Verbindung weg, wird wiederhergestellt …",
+    "offlineTitle": "Keine Verbindung",
+    "offlineText": "Der Spielserver antwortet nicht. Prüfe deine Internetverbindung. Gegen den Bot kannst du trotzdem spielen.",
+    "unavailableTitle": "Online-Duelle gibt es hier noch nicht",
+    "unavailableText": "Online-Duelle sind noch nicht eingerichtet. Gegen den Bot kannst du schon spielen.",
+    "errorTitle": "Das hat nicht geklappt",
+    "previewTitle": "Du wurdest zum Quiz-Duell herausgefordert!",
+    "previewText": "Flaggen erkennen, schneller sein, gewinnen. Tippe auf den Link und spiel sofort mit.",
+    "errors": {
+      "already-started": "Das Duell läuft schon.",
+      "answered": "Du hast schon geantwortet, ein Joker geht nicht mehr.",
+      "duel-full": "Dieses Duell hat schon zwei Spieler.",
+      "duel-not-found": "Dieses Duell gibt es nicht. Prüfe den Link.",
+      "invalid-code": "Dieser Einladungslink ist nicht richtig. Prüfe den Link.",
+      "invalid-name": "Der Name muss 1 bis 24 Zeichen lang sein.",
+      "late": "Zu spät, die Zeit war schon um.",
+      "no-hints-left": "Du hast keine Joker mehr.",
+      "no-opponent": "Dein Gegner ist noch nicht da.",
+      "not-joinable": "Diesem Duell kannst du nicht mehr beitreten.",
+      "unknown": "Etwas ist schiefgegangen. Versuch es noch einmal."
+    }
   }
 }

@@ -12,10 +12,12 @@ export interface ChoiceOptionsProps {
   /** Known only when correctness may be shown (bot mode, or after the round closed). */
   readonly solutionId: string | null;
   readonly disabled: boolean;
+  /** Wrong options taken away by a hint. */
+  readonly removed: readonly string[];
   readonly onPick: (itemId: string) => void;
 }
 
-type Look = "idle" | "locked" | "right" | "wrong" | "solution" | "muted";
+type Look = "removed" | "idle" | "locked" | "right" | "wrong" | "solution" | "muted";
 
 function lookOf(id: string, picked: string | null, solutionId: string | null): Look {
   if (solutionId !== null) {
@@ -38,6 +40,11 @@ const SHAKE = {
 } as const;
 
 const LOOK_PROPS = {
+  removed: {
+    variant: "outlined",
+    color: "primary",
+    sx: { opacity: 0.4, textDecoration: "line-through" },
+  },
   idle: { variant: "outlined", color: "primary", sx: { bgcolor: "background.paper" } },
   locked: { variant: "contained", color: "primary", sx: {} },
   right: { variant: "contained", color: "success", sx: {} },
@@ -58,11 +65,12 @@ export function ChoiceOptions(props: ChoiceOptionsProps) {
           xs: "repeat(2, minmax(0, 1fr))",
           sm: options.length > 4 ? "repeat(3, minmax(0, 1fr))" : "repeat(2, minmax(0, 1fr))",
         },
-        gap: 1.25,
+        gap: { xs: 1, sm: 1.25 },
       }}
     >
       {options.map((id) => {
-        const look = lookOf(id, picked, solutionId);
+        const removed = props.removed.includes(id);
+        const look = removed ? "removed" : lookOf(id, picked, solutionId);
         const { variant, color, sx } = LOOK_PROPS[look];
         return (
           <Button
@@ -70,13 +78,14 @@ export function ChoiceOptions(props: ChoiceOptionsProps) {
             variant={variant}
             color={color}
             aria-pressed={id === picked}
+            disabled={removed}
             aria-disabled={props.disabled}
             data-look={look}
             onClick={() => {
               if (!props.disabled) props.onPick(id);
             }}
             sx={{
-              minHeight: 56,
+              minHeight: { xs: 48, sm: 56 },
               fontSize: "1rem",
               lineHeight: 1.2,
               px: 1.5,

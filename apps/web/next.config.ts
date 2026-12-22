@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   // Workspace packages are consumed as TypeScript source (exports -> src).
   transpilePackages: [
     "@quizzme/ui",
+    "@quizzme/backend",
     "@quizzme/quiz-core",
     "@quizzme/geo-data",
     "@quizzme/quiz-flags",

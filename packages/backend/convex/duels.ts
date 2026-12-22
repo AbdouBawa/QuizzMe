@@ -1,13 +1,19 @@
 // Public duel API. Every function first resolves the caller from the guest token
 // (requirePlayer) and checks membership itself. Logic lives in lobby.ts, play.ts and view.ts.
-import { DEFAULT_DUEL_DIFFICULTY } from "@quizzme/quiz-core";
+import { DEFAULT_DUEL_DIFFICULTY, type Hint } from "@quizzme/quiz-core";
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { requirePlayer } from "./guest";
 import { createDuel, findDuel, isMember, joinDuel, requireDuel, startDuel } from "./lobby";
-import { submitAnswer as submit } from "./play";
+import { requestHint as hint, submitAnswer as submit } from "./play";
 import { duelView, type MemberView, type VisitorView } from "./view";
-import { answerValidator, codeValidator, difficultyValidator, tokenValidator } from "./validators";
+import {
+  answerValidator,
+  codeValidator,
+  difficultyValidator,
+  localeValidator,
+  tokenValidator,
+} from "./validators";
 
 export const create = mutation({
   args: {
@@ -55,6 +61,21 @@ export const submitAnswer = mutation({
     if (!isMember(duel, playerId)) throw new ConvexError("not-a-member");
     await submit(ctx, duel, playerId, { roundIndex, answer });
     return { accepted: true };
+  },
+});
+
+export const requestHint = mutation({
+  args: {
+    token: tokenValidator,
+    inviteCode: codeValidator,
+    roundIndex: v.number(),
+    locale: localeValidator,
+  },
+  handler: async (ctx, { token, inviteCode, roundIndex, locale }): Promise<Hint> => {
+    const { _id: playerId } = await requirePlayer(ctx, token);
+    const duel = await requireDuel(ctx, inviteCode);
+    if (!isMember(duel, playerId)) throw new ConvexError("not-a-member");
+    return await hint(ctx, duel, playerId, { roundIndex, locale });
   },
 });
 

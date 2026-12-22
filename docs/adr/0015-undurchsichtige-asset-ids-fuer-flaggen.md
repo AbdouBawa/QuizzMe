@@ -21,4 +21,9 @@ Jede Flagge bekommt eine zufällige, feste ID aus 12 Zeichen. Der Client sieht n
 ## Folgen
 - **Restrisiko, bewusst akzeptiert:** Die IDs sind fest. Wer alle Flaggen einmal herunterlädt und mit den Originalen vergleicht, kann sich eine Nachschlagetabelle bauen. Gegen gezieltes Schummeln mit Werkzeugen schützt das nicht. Es verhindert nur, dass die Lösung im JSON oder im Dateinamen steht.
 - Die Lösung (Item-ID) steht vor dem Ende der Runde nie im JSON, außer als eine von mehreren Antwortmöglichkeiten bei Auswahlfragen. Das prüft `packages/backend/tests/duel-security.test.ts`.
-- Neues Land: Skript erneut laufen lassen, `assets.ts` und die kopierten SVGs einchecken.
+- Neues Land: Skript erneut laufen lassen, `assets.ts` einchecken.
+
+## Nachtrag T7 (2026-12-22)
+Die SVGs unter `apps/web/public/fa/` werden nicht eingecheckt. `scripts/copy-flags.mjs` kopiert sie vor `dev` und `build` nach den IDs aus `assets.ts`, wie schon die anderen Flaggen.
+
+Die Originale aus `flag-icons` nennen das Land auch im Inhalt: in den IDs (`id="flag-icons-sz"`, `url(#sz-a)`) und teils in `aria-label`. `scripts/neutral-svg.mjs` benennt die IDs samt Verweisen in `a0`, `a1` … um und entfernt `aria-label`. `copy-flags.mjs` und `flag-assets.mjs --copy-svgs` nutzen beide diese Funktion. `scripts/tests/neutral-svg.test.ts` prüft alle Flaggen. Das Bild selbst bleibt erkennbar, das Restrisiko von oben gilt weiter.

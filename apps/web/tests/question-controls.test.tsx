@@ -47,7 +47,9 @@ describe("giving up", () => {
 
 function typeAndPress(text: string, keys: readonly string[]) {
   const onSubmit = vi.fn();
-  renderGerman(<TypeAnswer entry={getQuizEntry("flags")} disabled={false} onSubmit={onSubmit} />);
+  renderGerman(
+    <TypeAnswer entry={getQuizEntry("flags")} disabled={false} letter={null} onSubmit={onSubmit} />,
+  );
   const input = screen.getByRole("combobox");
   fireEvent.change(input, { target: { value: text } });
   for (const key of keys) fireEvent.keyDown(input, { key });

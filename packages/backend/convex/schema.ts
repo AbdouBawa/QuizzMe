@@ -4,6 +4,7 @@ import {
   answerValidator,
   configValidator,
   difficultyValidator,
+  hintValidator,
   phaseValidator,
   roundStatusValidator,
   settingsValidator,
@@ -28,6 +29,8 @@ export default defineSchema({
     settings: settingsValidator,
     /** Index of the round the players currently see (advances when a round opens). */
     roundIndex: v.number(),
+    /** Set when a player gave up; decides the outcome regardless of points. */
+    forfeitedBy: v.optional(v.id("players")),
   }).index("by_invite_code", ["inviteCode"]),
   rounds: defineTable({
     duelId: v.id("duels"),
@@ -38,6 +41,15 @@ export default defineSchema({
     startsAt: v.number(),
     deadline: v.number(),
   }).index("by_duel_index", ["duelId", "index"]),
+  /** At most one per round and player, chosen on the first request. */
+  hints: defineTable({
+    duelId: v.id("duels"),
+    roundId: v.id("rounds"),
+    playerId: v.id("players"),
+    hint: hintValidator,
+  })
+    .index("by_round_player", ["roundId", "playerId"])
+    .index("by_duel_player", ["duelId", "playerId"]),
   answers: defineTable({
     duelId: v.id("duels"),
     roundId: v.id("rounds"),

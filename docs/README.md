@@ -11,6 +11,7 @@ Alle Dokumentation liegt hier in `docs/`. Sie ist das Gedächtnis des Projekts: 
 | `TICKETS.md` | Alle Tickets mit Status und Definition of Done | wenn ein Ticket startet oder fertig wird |
 | `ARCHITECTURE.md` | Wie die App aufgebaut ist (Überblick, Ordner, Datenfluss) | wenn sich die Struktur ändert |
 | `adr/` | Architektur-Entscheidungen (ADR = Architecture Decision Record), eine Datei pro Entscheidung | bei jeder neuen technischen Entscheidung |
+| `DEPLOY.md` | Anleitung für den Nutzer: Convex und Vercel einrichten | wenn sich der Build oder das Hosting ändert |
 | `AI-SETUP.md` | Wie die KI technisch eingehegt wird: Hooks, Sperren, Helfer-Agents, Modelle | wenn sich Hooks oder Settings ändern |
 | `GLOSSARY.md` | Feste Begriffe (Duell, Runde, Item …), damit Code und Doku dieselben Wörter benutzen | wenn ein neuer Fachbegriff entsteht |
 | `research/` | Recherchen mit Quellen | bei neuer Recherche |

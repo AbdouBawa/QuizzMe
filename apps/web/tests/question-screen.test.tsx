@@ -38,6 +38,10 @@ function render(
     onAnswer: () => undefined,
     onNext: () => undefined,
     onForfeit: () => undefined,
+    hint: null,
+    hintsLeft: 2,
+    onHint: () => undefined,
+    opponentHintUsed: false,
     ...props,
   };
   return renderToStaticMarkup(
