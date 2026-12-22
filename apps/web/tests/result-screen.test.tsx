@@ -46,6 +46,7 @@ test("saved jokers count for the result, and the screen says so", () => {
   const html = render(false, { me: 900, opponent: 950 }, { me: 200, opponent: 100 });
   expect(html).toContain("Gewonnen");
   expect(html).toContain("1100 : 1050");
-  expect(html).toContain("Für gesparte Joker: du +200, Bot +100");
+  // The name stands in Unicode isolates, so an Arabic name cannot reorder the numbers.
+  expect(html).toContain("Für gesparte Joker: du +200, \u2068Bot\u2069 +100");
   expect(render(true, { me: 900, opponent: 0 })).not.toContain("gesparte Joker");
 });

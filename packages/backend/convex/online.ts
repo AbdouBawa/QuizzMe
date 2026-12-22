@@ -26,6 +26,8 @@ export interface FinalRound {
   readonly opponent: FinalAnswer | null;
   /** Only whether a hint was taken, never its content. */
   readonly hints: { readonly me: boolean; readonly opponent: boolean };
+  /** Somebody gave up while the round was open: a missing answer is no mistake. */
+  readonly cutOff: boolean;
 }
 
 export interface MemberState extends MemberView {
@@ -68,7 +70,7 @@ async function finalRounds(
     .withIndex("by_duel_index", (q) => q.eq("duelId", duelId))
     .collect();
   const results: FinalRound[] = [];
-  for (const { _id: roundId, index, itemId, status } of rounds) {
+  for (const { _id: roundId, index, itemId, status, cutOff = false } of rounds) {
     const question = questions[index];
     if (status !== "closed" || question === undefined) continue;
     const { answers, hints } = await roundRows(ctx, roundId);
@@ -82,6 +84,7 @@ async function finalRounds(
         me: hints.some((row) => row.playerId === me),
         opponent: hints.some((row) => row.playerId !== me),
       },
+      cutOff,
     });
   }
   return results;

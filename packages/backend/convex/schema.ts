@@ -40,6 +40,8 @@ export default defineSchema({
     status: roundStatusValidator,
     startsAt: v.number(),
     deadline: v.number(),
+    /** Set when somebody gave up while the round was open, so not everyone could answer. */
+    cutOff: v.optional(v.boolean()),
   }).index("by_duel_index", ["duelId", "index"]),
   /** At most one per round and player, chosen on the first request. */
   hints: defineTable({

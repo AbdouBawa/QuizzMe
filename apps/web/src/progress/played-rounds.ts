@@ -8,6 +8,8 @@ export interface PlayedRound {
   readonly itemId: string;
   readonly me: { readonly answer: Answer; readonly correct: boolean } | null;
   readonly hints: { readonly me: boolean };
+  /** Somebody gave up while the round was open. */
+  readonly cutOff?: boolean;
 }
 
 /** The item an answer stands for; null if the typed text is no item's name. */
@@ -28,19 +30,17 @@ export interface PlayedDuel {
   /** Identifies the duel, so its rounds count only once. */
   readonly duelKey: string;
   readonly rounds: readonly PlayedRound[];
-  /** Somebody gave up, so the last round may have been cut off before the player answered. */
-  readonly forfeited: boolean;
   readonly locale: string;
   readonly at: number;
 }
 
 /** Turns the rounds of a duel into answers to learn from. */
 export function toRecordedAnswers(duel: PlayedDuel): RecordedAnswer[] {
-  const { entry, duelKey, forfeited, locale, at } = duel;
-  const cutOff = forfeited && duel.rounds.at(-1)?.me === null;
-  const rounds = cutOff ? duel.rounds.slice(0, -1) : duel.rounds;
+  const { entry, duelKey, locale, at } = duel;
   let unanswered = 0;
-  return rounds.flatMap(({ index, itemId, me, hints }) => {
+  return duel.rounds.flatMap(({ index, itemId, me, hints, cutOff = false }) => {
+    // The player had no full chance to answer.
+    if (cutOff && me === null) return [];
     unanswered = me === null ? unanswered + 1 : 0;
     if (unanswered > MAX_UNANSWERED_IN_ROW) return [];
     const correct = me?.correct ?? false;

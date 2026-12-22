@@ -193,6 +193,7 @@ describe("the end", () => {
         me: null,
         opponent: null,
         hints: { me: false, opponent: false },
+        cutOff: false,
       },
     ],
   };

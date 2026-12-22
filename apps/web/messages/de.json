@@ -80,7 +80,7 @@
     "lost": "Verloren",
     "draw": "Unentschieden",
     "score": "{me} : {opponent}",
-    "hintBonus": "Für gesparte Joker: du +{me}, {name} +{opponent}",
+    "hintBonus": "Für gesparte Joker: du +{me}, \u2068{name}\u2069 +{opponent}",
     "byLevel": "Richtig nach Schwierigkeit",
     "levelLine": "{correct} von {total}",
     "missed": "Das übst du noch",

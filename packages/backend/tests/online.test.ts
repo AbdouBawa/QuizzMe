@@ -191,6 +191,18 @@ describe("forfeit.giveUp", () => {
     );
   });
 
+  test.each([
+    ["round-open", true],
+    ["round-closed", false],
+  ] as const)("in phase %s the last round is cut off: %s", async (phase, cutOff) => {
+    const t = newConvex();
+    const inviteCode = await PHASES[phase](t);
+    await t.mutation(api.forfeit.giveUp, { token: HOST, inviteCode });
+    const { results } = await member(t, GUEST, inviteCode);
+    expect(results).toHaveLength(1);
+    expect(results?.[0]).toMatchObject({ me: null, cutOff });
+  });
+
   test("only the first one counts when both give up", async () => {
     const t = newConvex();
     const inviteCode = await openDuel(t);

@@ -40,12 +40,7 @@ export function OnlineDuel({ token, inviteCode, duel }: OnlineDuelProps) {
   const { start } = useDuelActions();
   const offset = useClockOffset(token);
   // The server sends all rounds once the duel is over. It accepts the code in any case.
-  useRecordRounds(
-    getQuizEntry(duel.quizId),
-    inviteCode.toUpperCase(),
-    duel.results ?? NO_ROUNDS,
-    duel.forfeited !== null,
-  );
+  useRecordRounds(getQuizEntry(duel.quizId), inviteCode.toUpperCase(), duel.results ?? NO_ROUNDS);
   // True once a question was on screen: then the last solution is shown before the result.
   // After a reload of a finished duel it stays false, and the result comes at once.
   const [played, setPlayed] = useState(false);

@@ -75,7 +75,7 @@ function LocalDuel({ running, onRematch }: { running: RunningGame; onRematch: ()
   const duel = useLocalDuel(initial);
   const { phase, round, roundStartedAt, revealStartedAt, me, opponent, hint, results } = duel.state;
   const { forfeited } = duel;
-  useRecordRounds(entry, String(game.seed), results, forfeited);
+  useRecordRounds(entry, String(game.seed), results);
 
   // Keep the game for a reload; giving up ends it for good. The clock is not a dependency,
   // so nothing is written while only time passes.

@@ -11,10 +11,9 @@ export function useRecordRounds(
   entry: QuizEntry,
   duelKey: string,
   rounds: PlayedDuel["rounds"],
-  forfeited: boolean,
 ): void {
   const locale = useLocale();
   useEffect(() => {
-    recordAnswers(toRecordedAnswers({ entry, duelKey, rounds, forfeited, locale, at: Date.now() }));
-  }, [entry, duelKey, rounds, forfeited, locale]);
+    recordAnswers(toRecordedAnswers({ entry, duelKey, rounds, locale, at: Date.now() }));
+  }, [entry, duelKey, rounds, locale]);
 }

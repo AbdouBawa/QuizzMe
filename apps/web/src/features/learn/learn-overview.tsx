@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useProgress } from "@/progress/use-progress";
 import { getQuizEntry, isQuizId, QUIZ_IDS, type QuizId } from "@/quiz/registry";
+import { FocusedHeading } from "./focused-heading";
 import { KnownByLevel } from "./known-by-level";
 import { MistakeList } from "./mistake-list";
 import { Patterns } from "./patterns";
@@ -15,6 +16,8 @@ import { StartCard } from "./start-card";
 
 export interface LearnOverviewProps {
   readonly quizId: QuizId;
+  /** Back from practising: the heading takes the focus, because the button for it is gone. */
+  readonly returned: boolean;
   readonly onQuiz: (quizId: QuizId) => void;
   readonly onStart: (kind: PracticeKind) => void;
 }
@@ -43,7 +46,7 @@ function QuizChoice({ quizId, onQuiz }: Pick<LearnOverviewProps, "quizId" | "onQ
 }
 
 /** What waits to be practised, which mistakes repeat, and how much is known already. */
-export function LearnOverview({ quizId, onQuiz, onStart }: LearnOverviewProps) {
+export function LearnOverview({ quizId, returned, onQuiz, onStart }: LearnOverviewProps) {
   const t = useTranslations("Learn");
   const setup = useTranslations("Setup");
   const progress = useProgress();
@@ -53,14 +56,20 @@ export function LearnOverview({ quizId, onQuiz, onStart }: LearnOverviewProps) {
   const known = new Set(pool.map((item) => item.id));
   const items = progress.items.filter((item) => item.quizId === quizId && known.has(item.itemId));
   const open = openMistakes(items);
+  const Title = returned ? FocusedHeading : Typography;
 
   return (
     <Container component="main" maxWidth="sm" sx={{ py: 3 }}>
       <Stack spacing={2.5}>
         <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
-          <Typography variant="h2" component="h1" color="primary" sx={{ fontSize: "2rem" }}>
+          <Title
+            variant="h2"
+            component="h1"
+            color="primary"
+            sx={{ fontSize: "2rem", outline: "none" }}
+          >
             {t("title")}
-          </Typography>
+          </Title>
           <Button component={Link} href="/" variant="text">
             {setup("back")}
           </Button>

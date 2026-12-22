@@ -80,7 +80,7 @@
     "lost": "You lost",
     "draw": "Draw",
     "score": "{me} : {opponent}",
-    "hintBonus": "For saved jokers: you +{me}, {name} +{opponent}",
+    "hintBonus": "For saved jokers: you +{me}, \u2068{name}\u2069 +{opponent}",
     "byLevel": "Correct by difficulty",
     "levelLine": "{correct} of {total}",
     "missed": "Worth practicing",

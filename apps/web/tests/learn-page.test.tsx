@@ -62,6 +62,14 @@ test("shows mixed-up pairs and the weakest continent", () => {
   expect(screen.getByText("Die meisten offenen Fehler: Europa (3)")).toBeTruthy();
 });
 
+test("the keyboard goes on at the heading after practising, but not on the first visit", () => {
+  renderGerman(<LearnPage />);
+  expect(document.activeElement).toBe(document.body);
+  click("Neues lernen");
+  click("Beenden");
+  expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
+});
+
 test("a right answer moves the mistake on and ends the session", () => {
   miss("NO");
   renderGerman(<LearnPage />);

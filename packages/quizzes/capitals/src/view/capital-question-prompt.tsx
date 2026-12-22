@@ -42,6 +42,8 @@ export function CapitalQuestionPrompt({ question, label }: CapitalQuestionPrompt
           // Follows the width of the picture, so long names also fit in small previews.
           fontSize: "clamp(0.875rem, 6.7cqi, 2rem)",
           lineHeight: 1.15,
+          maxWidth: "100%",
+          overflowWrap: "anywhere",
         }}
       >
         {label}

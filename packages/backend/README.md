@@ -21,11 +21,11 @@ Jede Funktion bekommt den Gast-Token (`token`, ADR-0014) und prüft zuerst mit `
 
 Für die Web-App (T7):
 
-| Funktion         | Argumente             | Ergebnis                                                                                                                                                    |
-| ---------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `online.state`   | `token`, `inviteCode` | wie `duels.view`, dazu `myAnswer` (eigene Antwort), `nextStartsAt`, `results` (erst am Ende, mit Lösungen), `forfeited` (`"me"`, `"opponent"` oder `null`)  |
-| `forfeit.giveUp` | `token`, `inviteCode` | `null`; beendet das Duell sofort, wer aufgibt, verliert auch mit mehr Punkten; sonst Fehler `not-started`, `not-a-member`. Ein zweiter Aufruf ändert nichts |
-| `clock.now`      | `token`               | Serverzeit in ms, nur für die Anzeige der Restzeit. Eine Mutation, weil Queries gespeicherte Ergebnisse liefern dürfen                                      |
+| Funktion         | Argumente             | Ergebnis                                                                                                                                                                                                 |
+| ---------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `online.state`   | `token`, `inviteCode` | wie `duels.view`, dazu `myAnswer` (eigene Antwort), `nextStartsAt`, `results` (erst am Ende, mit Lösungen; `cutOff`: Runde war beim Aufgeben noch offen), `forfeited` (`"me"`, `"opponent"` oder `null`) |
+| `forfeit.giveUp` | `token`, `inviteCode` | `null`; beendet das Duell sofort, wer aufgibt, verliert auch mit mehr Punkten; sonst Fehler `not-started`, `not-a-member`. Ein zweiter Aufruf ändert nichts                                              |
+| `clock.now`      | `token`               | Serverzeit in ms, nur für die Anzeige der Restzeit. Eine Mutation, weil Queries gespeicherte Ergebnisse liefern dürfen                                                                                   |
 
 ## Aufbau
 

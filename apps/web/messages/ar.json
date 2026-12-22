@@ -80,7 +80,7 @@
     "lost": "خسرت",
     "draw": "تعادل",
     "score": "{me} : {opponent}",
-    "hintBonus": "مقابل الجوكر الموفَّر: أنت \u200e+{me}، {name} \u200e+{opponent}",
+    "hintBonus": "مقابل الجوكر الموفَّر: أنت \u2066+{me}\u2069، \u2068{name}\u2069 \u2066+{opponent}\u2069",
     "byLevel": "الإجابات الصحيحة حسب الصعوبة",
     "levelLine": "{correct} من {total}",
     "missed": "تدرّب على هذه",

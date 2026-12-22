@@ -36,16 +36,20 @@ function planPractice(quizId: QuizId, kind: PracticeKind, now: number): Practice
 export function LearnPage({ quiz }: { quiz?: string | undefined }) {
   const [quizId, setQuizId] = useState(() => firstQuiz(quiz, Date.now()));
   const [plan, setPlan] = useState<PracticePlan | null>(null);
+  const [returned, setReturned] = useState(false);
   const start = (kind: PracticeKind) => {
     const next = planPractice(quizId, kind, Date.now());
     setPlan(next.itemIds.length > 0 ? next : null);
   };
-  if (!plan) return <LearnOverview quizId={quizId} onQuiz={setQuizId} onStart={start} />;
+  if (!plan) {
+    return <LearnOverview quizId={quizId} returned={returned} onQuiz={setQuizId} onStart={start} />;
+  }
   return (
     <PracticeScreen
       key={plan.seed}
       plan={plan}
       onExit={() => {
+        setReturned(true);
         setPlan(null);
       }}
     />

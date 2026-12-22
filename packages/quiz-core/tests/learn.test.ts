@@ -116,9 +116,12 @@ describe("choosing what to practise", () => {
     expect(picked).not.toContain("easy-1");
   });
 
-  test("once everything was asked there is still something to refresh", () => {
+  test("once everything was asked, all levels are refreshed", () => {
     const all = pool.map((item) => missed(item.id, { box: LEARNED_BOX }));
-    expect(pickNewItems(pool, all, createSeededRng(1))).toHaveLength(10);
+    const picked = pickNewItems(pool, all, createSeededRng(1));
+    expect(picked).toHaveLength(10);
+    const levels = new Set(picked.map((id) => id.split("-")[0]));
+    expect([...levels].toSorted()).toEqual(["easy", "hard", "medium"]);
   });
 });
 

@@ -22,7 +22,9 @@ export const giveUp = mutation({
     // The timers of these rounds stay scheduled. They ignore closed and missing rounds, so they
     // cannot bring the duel back; late answers and hint requests are rejected.
     for (const { _id: roundId, status } of rounds) {
-      if (status === "open") await ctx.db.patch("rounds", roundId, { status: "closed" });
+      if (status === "open") {
+        await ctx.db.patch("rounds", roundId, { status: "closed", cutOff: true });
+      }
       if (status === "pending") await ctx.db.delete("rounds", roundId);
     }
     await ctx.db.patch("duels", duelId, { phase: "finished", forfeitedBy: playerId });
