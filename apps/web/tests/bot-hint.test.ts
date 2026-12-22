@@ -12,7 +12,7 @@ const duel = () =>
   });
 
 describe("the bot's hint draws leave the duel of a seed unchanged", () => {
-  // Recorded before the bot could take hints.
+  // Picks recorded before the bot could take hints; times since the bot became faster.
   test("same questions and bot answers as before", () => {
     const { questions, botPlans } = duel();
     expect(questions.map((question) => question.itemId).join(" ")).toMatchInlineSnapshot(
@@ -21,7 +21,7 @@ describe("the bot's hint draws leave the duel of a seed unchanged", () => {
     expect(
       botPlans.map((plan) => `${plan.itemId} ${String(plan.elapsedMs)}`).join(", "),
     ).toMatchInlineSnapshot(
-      `"NA 7877, SE 11827, MK 11276, LY 9976, PT 10120, CI 7954, ZW 6716, DK 7456, AO 8375, FR 8811"`,
+      `"NA 3845, SE 5622, MK 5374, LY 4789, PT 4854, CI 3879, ZW 3322, DK 3655, AO 4069, FR 4265"`,
     );
   });
 });

@@ -37,6 +37,10 @@ describe("planBot", () => {
     }
   });
 
+  test.each(LEVELS)("nobody waits long for it on %s", (difficulty) => {
+    expect(BOT_PROFILES[difficulty].maxShare).toBeLessThan(0.5);
+  });
+
   test("wrong picks come from the options, correct picks are the solution", () => {
     const rng = createSeededRng(2);
     for (let i = 0; i < 200; i++) {

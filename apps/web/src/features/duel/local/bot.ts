@@ -11,11 +11,14 @@ export interface BotProfile {
   readonly hintChance: number;
 }
 
-/** The bot gets more accurate and faster with the chosen duel difficulty. */
+/**
+ * The bot gets more accurate and faster with the chosen duel difficulty. It answers within the
+ * first half of the round, so nobody sits waiting for it.
+ */
 export const BOT_PROFILES: Readonly<Record<Level, BotProfile>> = {
-  easy: { accuracy: 0.5, minShare: 0.6, maxShare: 0.95, hintChance: 0.4 },
-  medium: { accuracy: 0.7, minShare: 0.4, maxShare: 0.8, hintChance: 0.25 },
-  hard: { accuracy: 0.85, minShare: 0.25, maxShare: 0.6, hintChance: 0.1 },
+  easy: { accuracy: 0.5, minShare: 0.25, maxShare: 0.45, hintChance: 0.4 },
+  medium: { accuracy: 0.7, minShare: 0.2, maxShare: 0.38, hintChance: 0.25 },
+  hard: { accuracy: 0.85, minShare: 0.15, maxShare: 0.33, hintChance: 0.1 },
 };
 
 /** What the bot will do in one round, decided when the round is built. */

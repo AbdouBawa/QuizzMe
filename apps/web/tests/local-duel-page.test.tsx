@@ -117,8 +117,8 @@ describe("local duel page", () => {
   test("while only time passes nothing is written; an answer is", () => {
     startGame();
     const write = vi.spyOn(Storage.prototype, "setItem");
-    // Medium bot answers after 40 % of the round at the earliest.
-    pass(4_000);
+    // Medium bot answers after 20 % of the round at the earliest.
+    pass(2_500);
     expect(write).not.toHaveBeenCalled();
     answerFirstOption();
     expect(write).toHaveBeenCalledTimes(1);
